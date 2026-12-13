@@ -30,3 +30,6 @@ yarn-error.log*
 
 # Apache
 .htaccess
+
+# Local Herd driver
+LocalValetDriver.php
