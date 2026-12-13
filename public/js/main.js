@@ -9,7 +9,7 @@ let lenDepositItems = 0; //Total number of added deposit items rows
 let max_fields = 15; //Max number of services costs fields
 let max_meters = 5; //Max number of meters fields
 let max_coefficients = 3; //Max number of coefficient fields (global - the value is used in several functions)
-let max_deposit_items = 6;//Max number of deposit item fields
+let max_deposit_items = 10;//Max number of deposit item fields
 let pathSimplyEasyServices = '';//URL for requesting the list easy services costs
 let pathEasyServices = ''; //URL for requesting the list services costs
 
