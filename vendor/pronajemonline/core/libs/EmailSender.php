@@ -50,20 +50,19 @@ class EmailSender
         $mail->Subject = $subject;
         $mail->isHTML(true);
         $mail->Body = self::viewMailBody($view, $data);
-
         if(SMTP) {
-
             $mail->isSMTP();
-            $mail->Host = app::$app->getProperty('smtp_host');;
-            $mail->SMTPDebug = 0;
-            $mail->SMTPAuth = TRUE;
-            $mail->SMTPSecure = 'tls';
+            $mail->Host = app::$app->getProperty('smtp_host');
+            $mail->SMTPDebug = app::$app->getProperty('smtp_debug');
+            $mail->SMTPAuth = app::$app->getProperty('smtp_auth');
+            $mail->SMTPSecure = app::$app->getProperty('smtp_secure');
             $mail->Username = App::$app->getProperty('smtp_login');
             $mail->Password = App::$app->getProperty('smtp_password');
-            $mail->Port = 587;
+            $mail->Port = app::$app->getProperty('smtp_port');;
         }
-
+//        dd($mail);
         if($mail->Send()){
+            dd('sent');
             return true;
         };
         self::logEmailError($mail->ErrorInfo, $email, true);
