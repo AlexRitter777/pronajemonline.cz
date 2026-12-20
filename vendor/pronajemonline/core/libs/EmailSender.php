@@ -60,9 +60,7 @@ class EmailSender
             $mail->Password = App::$app->getProperty('smtp_password');
             $mail->Port = app::$app->getProperty('smtp_port');;
         }
-//        dd($mail);
         if($mail->Send()){
-            dd('sent');
             return true;
         };
         self::logEmailError($mail->ErrorInfo, $email, true);
