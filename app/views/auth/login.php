@@ -29,7 +29,7 @@
                     </div>
 
                     <div class="forgot-password-container">
-                        <a href="user/password-reset" class="forgot-password">Zapomněl jsem heslo</a>
+                        <a href="reset-password" class="forgot-password">Zapomněl jsem heslo</a>
                     </div>
 
                     <div class="register-account">

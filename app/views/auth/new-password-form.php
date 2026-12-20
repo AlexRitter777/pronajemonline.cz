@@ -4,10 +4,10 @@
             <h3>Zapomenuté heslo</h3>
         </div>
 
-        <div class="container login-form">
+        <div class="container">
 
             <div class="login-area">
-                <form method="POST" class="" name="changepassword">
+                <form method="POST" class="new-password-form" name="changepassword">
                     <?php //action="user/change-password"?>
                     <div class="password-container">
                         <label for="login_password" class="label_text">Heslo *</label>

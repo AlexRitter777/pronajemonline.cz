@@ -15,6 +15,7 @@
 use app\controllers\Ajax\FormValidatorController;
 use app\controllers\Ajax\MeterTypesOptionsListController;
 use app\controllers\Ajax\ServicesOptionsListController;
+use app\controllers\Ajax\ValidatorController;
 use app\controllers\DashboardController;
 use app\controllers\LandlordsController;
 use app\controllers\NewSettlementController;
@@ -23,9 +24,11 @@ use app\controllers\SettlementController;
 use app\controllers\AdminsController;
 use app\controllers\ElsuppliersController;
 use app\controllers\TenantsController;
+use app\controllers\UserController;
 use app\Middleware\AjaxMiddleware;
 use app\Middleware\Auth;
 use app\Middleware\CsrfMiddleware;
+use app\Middleware\Guest;
 use app\Middleware\PostMiddleware;
 
 //$router->add('^admin$', ['controller' => 'Main', 'action' => 'index', 'prefix' => 'admin']);
@@ -92,41 +95,96 @@ $router->add('settlements/store', [
 ]);
 
 
-
-
-
-$router->add('^settlements/destroy$', [
-    'controller' => 'Settlement',
-    'action' => 'destroy',
-    'view' => null,
-]);
-
-
-$router->add('^services-settlements/create$', [
-    'controller' => 'ServicesSettlement',
-    'action' => 'create',
-    'view' => 'services-settlements/create',
-]);
-
-$router->add('^login$', [
-    'controller' => 'User',
+//Auth
+$router->add('login', [
+    'controller' => UserController::class,
     'action' => 'login',
-    'view' => 'User/login',
+    'view' => 'auth/login',
+    'middleware' => [ Guest::class ],
 ]);
 
-$router->add('^check-user$', [
-    'controller' => 'Userajax',
-    'action' => 'checkuser',
-    'view' => null,
 
-]);
-
-$router->add('^authorization$', [
-    'controller' => 'User',
+$router->add('authorization', [
+    'controller' => UserController::class,
     'action' => 'authorization',
     'view' => null,
+    'middleware' => [ Guest::class ],
 
 ]);
+
+$router->add('reset-password', [
+    'controller' => UserController::class,
+    'action' => 'resetPassword',
+    'view' => 'auth/reset-password',
+    'middleware' => [ Guest::class ],
+
+]);
+
+$router->add('sendresetlink', [
+    'controller' => UserController::class,
+    'action' => 'sendPasswordResetLink',
+    'view' => null,
+    'middleware' => [ Guest::class ],
+
+]);
+
+$router->add('password-reset-auth', [
+    'controller' => UserController::class,
+    'action' => 'passwordResetLinkVerify',
+    'view' => null,
+    'middleware' => [ Guest::class ],
+
+]);
+
+$router->add('send-link-success', [
+    'controller' => UserController::class,
+    'action' => 'sentResetLinkSuccess',
+    'view' => 'auth/send-link-success',
+    'middleware' => [ Guest::class ],
+
+]);
+
+$router->add('new-password-form', [
+    'controller' => UserController::class,
+    'action' => 'passwordResetForm',
+    'view' => 'auth/new-password-form',
+    'middleware' => [ Guest::class ],
+
+]);
+
+$router->add('changepassword', [
+    'controller' => UserController::class,
+    'action' => 'changePassword',
+    'view' => null,
+    'middleware' => [ Guest::class ],
+]);
+
+$router->add('password-reset-result', [
+    'controller' => UserController::class,
+    'action' => 'passwordResetResult',
+    'view' => 'auth/password-reset-result',
+    'middleware' => [ Guest::class ],
+
+]);
+
+$router->add('authorization', [
+    'controller' => UserController::class,
+    'action' => 'authorize',
+    'view' => null,
+    'middleware' => [ Guest::class ],
+
+]);
+
+
+
+
+
+
+
+
+
+
+
 
 // Property
 
@@ -574,14 +632,69 @@ $router->add('elsuppliers/destroy', [
 ]);
 
 
+
+// Ajax validation
+
 //Login form validation
-$router->add('^validator/authorization-validation$', [
-    'controller' => 'Validator',
-    'action' => 'authorizationvalidation',
+$router->add('ajax/validation/authorization', [
+    'controller' => FormValidatorController::class,
+    'action' => 'validateAuthorizationForm',
+    'view' => null,
+    'middleware' =>[ AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
+//Reset password form validation
+$router->add('ajax/validation/sendresetlink', [
+    'controller' => FormValidatorController::class,
+    'action' => 'validateResetPasswordForm',
+    'view' => null,
+    'middleware' =>[ AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
+//New password form validation
+$router->add('ajax/validation/changepassword', [
+    'controller' => FormValidatorController::class,
+    'action' => 'validateChangePasswordForm',
+    'view' => null,
+    'middleware' =>[ AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
+
+
+// ------------------ Old ------------------- //
+
+$router->add('^settlements/destroy$', [
+    'controller' => 'Settlement',
+    'action' => 'destroy',
+    'view' => null,
+]);
+
+
+$router->add('^services-settlements/create$', [
+    'controller' => 'ServicesSettlement',
+    'action' => 'create',
+    'view' => 'services-settlements/create',
+]);
+
+//$router->add('^login$', [
+//    'controller' => 'User',
+//    'action' => 'login',
+//    'view' => 'User/login',
+//]);
+
+$router->add('^check-user$', [
+    'controller' => 'Userajax',
+    'action' => 'checkuser',
     'view' => null,
 
 ]);
 
+$router->add('^authorization$', [
+    'controller' => 'User',
+    'action' => 'authorization',
+    'view' => null,
+
+]);
 
 
 

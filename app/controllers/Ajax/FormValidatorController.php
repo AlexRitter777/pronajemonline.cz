@@ -5,8 +5,9 @@ namespace app\controllers\Ajax;
 use app\controllers\AppController;
 use app\Support\ReCaptcha;
 use app\Support\validation\Validation;
+use pronajem\base\Controller;
 
-class FormValidatorController extends AppController {
+class FormValidatorController extends Controller {
 
     public function servicesValidationAction() {
 
@@ -110,7 +111,7 @@ class FormValidatorController extends AppController {
     }
 
 
-    public function authorizationvalidationAction(){
+    public function validateAuthorizationForm(){
         $data = $_POST;
         $validate = new Validation();
         $validate->load($data);
@@ -121,7 +122,7 @@ class FormValidatorController extends AppController {
 
     }
 
-    public function sendresetlinkvalidationAction(){
+    public function validateResetPasswordForm(){
         $data = $_POST;
         $validate = new Validation();
         $validate->load($data);
@@ -132,7 +133,7 @@ class FormValidatorController extends AppController {
 
     }
 
-    public function changepasswordvalidationAction(){
+    public function validateChangePasswordForm(){
         $data = $_POST;
         $validate = new Validation();
         $validate->load($data);

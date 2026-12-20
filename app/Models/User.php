@@ -323,8 +323,7 @@ class User extends AppModel
 
     public function findUserTokenBySelector(string $selector, string $table): array
     {
-
-        return R::getAll("SELECT id, selector, hashed_validator, user_id, expiry FROM $table WHERE  selector =:selector AND expiry >= now() LIMIT 1", [':selector' => $selector]);
+        return R::getAll("SELECT id, selector, hashed_validator, user_id, expiry FROM $table WHERE  selector =:selector AND expiry >= :now LIMIT 1", [':selector' => $selector, ':now' =>date('Y-m-d H:i:s') ]);
 
     }
 
@@ -354,8 +353,8 @@ class User extends AppModel
             FROM users
             INNER JOIN $table ON user_id = users.id
             WHERE selector = :selector AND
-                expiry > now()
-            LIMIT 1", [':selector' => $tokens[0]]);
+                expiry >= :now
+            LIMIT 1", [':selector' => $tokens[0], ':now' => date('Y-m-d H:i:s')]);
 
 
     }
@@ -397,7 +396,7 @@ class User extends AppModel
 
     public function sendPasswordResetCode(string $email, string $resetCode)
     {
-        $resetLink = PATH . "/user/password-reset-auth?email=$email&reset_code=$resetCode";
+        $resetLink = PATH . "/password-reset-auth?email=$email&reset_code=$resetCode";
 
         EmailSender::sendEmail($email,'Pronajemonline.cz - Změna hesla', 'user_passwordreset', compact('resetLink'));
 

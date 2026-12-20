@@ -5,12 +5,211 @@ namespace app\controllers;
 use app\Models\User;
 use app\Support\Account;
 use Exception;
+use pronajem\base\Controller;
 use RedBeanPHP\R;
 
-class UserController extends AppController
+class UserController extends Controller
 {
 
 
+
+
+    public function login()
+    {
+        $this->setMeta('Přihlášení uživatele');
+    }
+
+
+
+    public function resetPassword(){
+
+        $this->setMeta('Zapomenuté heslo', 'Zapomenuté heslo' );
+
+    }
+
+
+
+    /**
+     * @throws Exception
+     */
+    public function sendPasswordResetLink(){
+
+        if(empty($_POST['userEmail'])){
+            redirect('login');
+        }
+
+        $email = $_POST['userEmail'];
+
+        $user = new User();
+        $resetUser = $user->findUserByEmail($email);
+
+        if ($resetUser && $user->isUserActiveByEmail($email)){
+
+            $user->deleteUserToken($resetUser[0]['id'],'usertokensreset');
+
+            [$selector, $validator, $token] = $user->generateTokens();
+
+            if($user->insertResetPasswordToken($resetUser[0]['id'], $selector, $validator, 60)){
+
+                $user->sendPasswordResetCode($email, $token);
+                $_SESSION['link_sent'] = true;
+                redirect('send-link-success');
+
+            }else{
+                throw new Exception('Chyba zápisu do DB!', 500);
+            }
+
+
+        }else{
+            redirect('/user/login');
+        }
+
+    }
+
+
+    public function passwordResetLinkVerify(){
+
+
+        if(!isset($_GET['reset_code'])){
+            redirect('/login');
+        }
+
+
+        $resetCode = $_GET['reset_code'];
+
+        $user = new User();
+
+        $resetUser = $user->verifyResetToken($resetCode);
+
+        if($resetUser){
+            $_SESSION['reset_user_id'] = $resetUser[0]['id'];
+            $_SESSION['reset_user_id'] = $resetUser[0]['id'];
+            $_SESSION['password_reset_form'] = true;
+            redirect('new-password-form');
+
+
+        }else{
+
+            $_SESSION['password_reset_result'] = 'Odkaz pro resetování hesla není validní!';
+            redirect('password-reset-result');
+
+        }
+
+
+    }
+
+    public function sentResetLinkSuccess(){
+
+        if(!isset($_SESSION['link_sent'])){
+            redirect('/login');
+        }
+
+        unset($_SESSION['link_sent']);
+
+        $this->setMeta('Zapomenuté heslo');
+
+    }
+
+
+
+    public function passwordResetResult(){
+
+        if (!isset($_SESSION['password_reset_result'])){
+            redirect('/login');
+        }
+
+        $passwordResetResult = $_SESSION['password_reset_result'];
+
+        $this->set(compact('passwordResetResult'));
+
+        unset($_SESSION['password_reset_result']);
+
+        $this->setMeta('Password reset result', 'Zapomenuté heslo' );
+
+    }
+
+    public function passwordResetForm(){
+
+
+        if(!isset($_SESSION['password_reset_form'])){
+            redirect('login');
+        }
+
+        unset($_SESSION['password_reset_form']);
+
+        $this->setMeta('Password reset', 'Zapomenuté heslo' );
+
+    }
+
+
+    /**
+     * @throws Exception
+     */
+    public function changePassword(){
+
+        if(!isset($_SESSION['reset_user_id'])){
+            redirect('/login');
+        }
+
+        if(!isset($_POST['userPassword'])){
+            redirect('/login');
+        }
+
+        $resetUserId = $_SESSION['reset_user_id'];
+        $newPassword = $_POST['userPassword'];
+        $user = new User();
+
+        if ($user->changePassword($resetUserId, $newPassword)) {
+
+            $user->deleteUserToken($resetUserId, 'usertokensreset');
+
+            $resetUser = $user->findUserById($resetUserId);
+
+            unset($_SESSION['reset_user_id']);
+
+            $_SESSION['password_reset_result'] = 'Vaše heslo bylo úspěšně změněno!';
+
+            $user->sendResetPasswordConfirmation($resetUser->email);
+
+            redirect('password-reset-result');
+
+        } else {
+            throw new Exception('Chyba zapisu do DB!', 500);
+        }
+
+
+    }
+
+
+
+    public function authorize(){
+
+        if($_POST && !empty($_POST['userEmail'] && !empty($_POST['userPassword']))) {
+            $userEmail = $_POST['userEmail'];
+            $userPassword = $_POST['userPassword'];
+            $rememberMe = isset($_POST['remember_me']);
+        } else {
+
+            redirect('/login');
+
+        }
+
+        $user = new User();
+
+        if (!$user->login($userEmail, $userPassword, $rememberMe)){
+
+            redirect('/login');
+
+        }
+
+        redirect('/dashboard');
+
+
+    }
+
+
+
+//-------------------------------------------
 
     public function signupAction() {
 
@@ -199,18 +398,7 @@ class UserController extends AppController
     }
 
 
-    public function loginAction()
-    {
 
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-
-        $this->setMeta('Přihlášení uživatele');
-
-
-    }
 
 
 
@@ -230,33 +418,6 @@ class UserController extends AppController
 
     }
 
-    public function authorizationAction(){
-
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-        if($_POST && !empty($_POST['userEmail'] && !empty($_POST['userPassword']))) {
-            $userEmail = $_POST['userEmail'];
-            $userPassword = $_POST['userPassword'];
-            $rememberMe = isset($_POST['remember_me']);
-        } else {
-
-            redirect('/user/login');
-
-        }
-
-        $user = new User();
-
-        if (!$user->login($userEmail, $userPassword, $rememberMe)){
-
-            redirect('/user/login');
-
-        }
-
-        redirect('/dashboard');
-
-
-    }
 
 
     public function authorizationajaxAction(){
@@ -298,195 +459,19 @@ class UserController extends AppController
 
 
 
-    public function passwordresetAction(){
 
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-        $this->layout = 'pronajemform';
 
-        $this->setMeta('Zapomenuté heslo', 'Zapomenuté heslo' );
 
-    }
 
-    /**
-     * @throws Exception
-     */
-    public function sendresetlinkAction(){
 
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
 
 
-        if (isset($_POST['userEmail'])) {
-            $email = $_POST['userEmail'];
 
-            $user = new User();
-            $resetUser = $user->findUserByEmail($email);
 
 
-            if ($resetUser && $user->isUserActiveByEmail($email)){
 
-                $user->deleteUserToken($resetUser[0]['id'],'usertokensreset');
 
-                [$selector, $validator, $token] = $user->generateTokens();
 
-                if($user->insertResetPasswordToken($resetUser[0]['id'], $selector, $validator, 60)){
-
-                     $user->sendPasswordResetCode($email, $token);
-                     $_SESSION['link_sent'] = true;
-                     redirect('send-link-success');
-
-                }else{
-                    throw new Exception('Chyba zápisu do DB!', 500);
-                };
-
-
-            }else{
-                redirect('/user/login');
-            }
-
-
-        }else{
-            redirect('/user/login');
-        }
-
-
-    }
-
-
-    public function sendlinksuccessAction(){
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if(!isset($_SESSION['link_sent'])){
-            redirect('/user/login');
-        }
-
-        unset($_SESSION['link_sent']);
-
-        $this->setMeta('Zapomenuté heslo');
-
-    }
-
-    public function passwordresetauthAction(){
-
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if(isset($_GET['reset_code'])){
-
-            $resetCode = $_GET['reset_code'];
-
-            $user = new User();
-
-            $resetUser = $user->verifyResetToken($resetCode);
-
-            if($resetUser){
-                $_SESSION['reset_user_id'] = $resetUser[0]['id'];
-                $_SESSION['password_reset_form'] = true;
-                redirect('password-reset-form');
-
-
-            }else{
-
-                $_SESSION['password_reset_result'] = 'Odkaz pro resetování hesla není validní!';
-                redirect('password-reset-result');
-
-            }
-
-        }else{
-            redirect('/user/login');
-        }
-
-
-    }
-
-    public function passwordresetformAction(){
-
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if(!isset($_SESSION['password_reset_form'])){
-            redirect('/user/login');
-        }
-
-        unset($_SESSION['password_reset_form']);
-
-        $this->layout = 'pronajemform';
-
-        $this->setMeta('Password reset', 'Zapomenuté heslo' );
-
-    }
-
-
-    public function passwordresetresultAction(){
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if (!isset($_SESSION['password_reset_result'])){
-            redirect('/user/login');
-        }
-
-        $passwordResetResult = $_SESSION['password_reset_result'];
-
-        $this->set(compact('passwordResetResult'));
-
-        unset($_SESSION['password_reset_result']);
-
-        $this->setMeta('Password reset result', 'Zapomenuté heslo' );
-
-    }
-
-    /**
-     * @throws Exception
-     */
-    public function changepasswordAction(){
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if(!isset($_SESSION['reset_user_id'])){
-            redirect('/user/login');
-        }
-
-        if (isset($_POST['userPassword'])) {
-
-            $resetUserId = $_SESSION['reset_user_id'];
-            $newPassword = $_POST['userPassword'];
-            $user = new User();
-
-            if ($user->changePassword($resetUserId, $newPassword)) {
-
-                $user->deleteUserToken($resetUserId, 'usertokensreset');
-
-                $resetUser = $user->findUserById($resetUserId);
-
-                unset($_SESSION['reset_user_id']);
-
-                $_SESSION['password_reset_result'] = 'Vaše heslo bylo úspěšně změněno!';
-
-                $user->sendResetPasswordConfirmation($resetUser->email);
-
-                redirect('password-reset-result');
-
-            } else {
-                throw new Exception('Chyba zapisu do DB!', 500);
-            }
-
-
-
-        }else{
-            redirect('/user/login');
-        }
-
-
-    }
 
 
     /**

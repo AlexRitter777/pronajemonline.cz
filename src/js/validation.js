@@ -3,12 +3,10 @@ import $ from 'jquery';
 
 $(document).ready(function (){
 
-    $('.calculation-form, .login-form').on('submit', async function (e) {
-
+    $('.calculation-form, .login-form, .reset-password-form, .new-password-form').on('submit', async function (e) {
         e.preventDefault();
 
         loaderSpinnerOn();
-
 
         $(".errors").remove();
 
@@ -18,7 +16,7 @@ $(document).ready(function (){
 
         var $form = $(form);
 
-        var name = $form.attr("name");
+        const name = $form.attr("name");
 
         await validator.ajaxValidation(name, $form);
 
