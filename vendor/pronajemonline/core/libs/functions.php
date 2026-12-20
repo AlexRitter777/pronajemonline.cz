@@ -114,7 +114,7 @@ function vite_asset(string $path): string
 
     if (defined('APP_ENV') && APP_ENV === 'local') {
         //run Vite server
-        return 'http://pronajemonline.local:5174/' . ltrim($path, '/');
+        return 'http://localhost:5174/' . ltrim($path, '/');
     }
 
     // Production: read manifest.json from public/assets
