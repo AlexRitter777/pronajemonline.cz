@@ -120,6 +120,8 @@ tr:last-child td{border-bottom:none;}
 .subtotals td{padding:5px 0;border:none;}
 .subtotals .num{width:90px;}
 .subtotals .unit{width:48px;padding-left:10px;font-size:.82rem;}
+.subtotals .meta-row{display:flex;justify-content:space-between;gap:20px;margin-top:8px;color:var(--muted);}
+.subtotals .meta-row b{color:var(--text);font-weight:500;text-align:right;}
 
 
 /* category rows = "order line items" with expandable detail */
@@ -139,7 +141,6 @@ tr:last-child td{border-bottom:none;}
 .line-detail{padding:2px 18px 14px 40px;}
 .line-detail table{margin-top:4px;}
 .line-detail td,.line-detail th{padding:6px 10px;font-size:.82rem;}
-.kor-tag{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:6px;}
 .line-detail th .th-sub{display:block;font-weight:400;font-size:.72rem;color:var(--muted);text-transform:none;letter-spacing:0;margin-top:1px;}
 
 .line-detail .price-adj{color:var(--color-accent);font-weight:600;}
@@ -219,7 +220,10 @@ details>summary::-webkit-details-marker{display:none;}
             </div>
             <div class="meta-row">
                 <span>Období správce</span>
-                <b><?= $result->calcMonths ;?> měs</b>
+                <b>
+                    <?= $result->input->calcStartDate->format('d.m.Y') ;?>–<?= $result->input->calcFinishDate->format('d.m.Y') ;?>
+                    (<?= number($result->calcMonths) ;?> měs)
+                </b>
             </div>
             <div class="meta-row">
                 <span>Náklady celkem</span>
@@ -232,6 +236,45 @@ details>summary::-webkit-details-marker{display:none;}
         </div>
         <?php
             $isNegative = $result->balance < 0;
+            $priceCorrectionRows = array_values(array_filter([
+                [
+                    'label' => 'Náklady na služby',
+                    'before' => $result->servicesCostRentTotal,
+                    'percent' => $result->input->servicesCostCorrection,
+                    'after' => $result->servicesCostRentCorrectionTotal['commonCosts'],
+                ],
+                [
+                    'label' => 'Teplá užitková voda (TUV)',
+                    'before' => $result->hotWaterTotal['commonCosts'],
+                    'percent' => $result->input->hotWaterCorrection,
+                    'after' => $result->hotWaterCorrectionTotal['commonCosts'],
+                ],
+                [
+                    'label' => 'Ústřední topení (ÚT)',
+                    'before' => $result->heatingTotal['commonCosts'],
+                    'percent' => $result->input->heatingCorrection,
+                    'after' => $result->heatingCorrectionTotal['commonCosts'],
+                ],
+                [
+                    'label' => 'Studená užitková voda (SUV)',
+                    'before' => $result->coldWaterTotal['commonCosts'],
+                    'percent' => $result->input->coldWaterCorrection,
+                    'after' => $result->coldWaterCorrectionTotal['commonCosts'],
+                ],
+            ], static fn(array $row): bool => $row['percent'] != 0.0));
+            $hasPriceCorrection = $priceCorrectionRows !== [];
+
+            $costsBeforeCorrection = $result->servicesCostRentTotal
+                + $result->hotWaterTotal['commonCosts']
+                + $result->heatingTotal['commonCosts']
+                + $result->coldWaterTotal['commonCosts'];
+            $priceCorrection = $result->allCostsCorrectionTotal['commonCosts'] - $costsBeforeCorrection;
+            $costsBeforeCorrectionPerMonth = $result->rentMonths > 0
+                ? round($costsBeforeCorrection / $result->rentMonths, 2)
+                : 0.0;
+            $priceCorrectionPerMonth = $result->rentMonths > 0
+                ? round($priceCorrection / $result->rentMonths, 2)
+                : 0.0;
         ?>
         <div
             class="result <?= $isNegative? 'is-neg' : 'is-pos' ;?>"
@@ -378,6 +421,16 @@ details>summary::-webkit-details-marker{display:none;}
                     </tr>
                     </tbody>
                 </table>
+                <?php if($result->input->originMeterStart || $result->input->originMeterEnd): ?>
+                    <div class="meta-row">
+                        <span>Zdroj počátečních stavů</span>
+                        <b><?= htmlspecialchars($result->input->originMeterStart ?: '—', ENT_QUOTES, 'UTF-8') ;?></b>
+                    </div>
+                    <div class="meta-row">
+                        <span>Zdroj konečných stavů</span>
+                        <b><?= htmlspecialchars($result->input->originMeterEnd ?: '—', ENT_QUOTES, 'UTF-8') ;?></b>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -391,8 +444,8 @@ details>summary::-webkit-details-marker{display:none;}
                     <summary class="line-head">
                         <span class="chev">▶</span>
                         <span class="name">Náklady na služby</span>
-                        <span class="per-month">    <?= number($result->servicesCostTotal['costsPerPeriod']) ;?> Kč / měs</span>
-                        <span class="total"> <?= number($result->servicesCostRentTotal) ;?></span>
+                        <span class="per-month"><?= number($result->servicesCostTotal['costsPerPeriod']) ;?> Kč / měs</span>
+                        <span class="total"><?= number($result->servicesCostRentTotal) ;?> Kč</span>
                     </summary>
                     <div class="line-detail">
                         <table>
@@ -406,15 +459,15 @@ details>summary::-webkit-details-marker{display:none;}
                             </thead>                            <tbody>
                                 <?php foreach($result->input->pausalniNaklad as $index => $expense): ?>
                                     <tr>
-                                        <td><?= $expense;?></td>
+                                        <td><?= htmlspecialchars($expense, ENT_QUOTES, 'UTF-8') ;?></td>
                                         <td class="num">
-                                            <?=number($result->input->servicesCost[$index]);?>
+                                            <?=number($result->input->servicesCost[$index]);?> Kč
                                         </td>
                                         <td class="num">
-                                            <?=number($result->oneCostPerPeriod[$index]);?>
+                                            <?=number($result->oneCostPerPeriod[$index]);?> Kč
                                         </td>
                                         <td class="num">
-                                            <?=number($result->oneCostRent[$index]);?>
+                                            <?=number($result->oneCostRent[$index]);?> Kč
                                         </td>
                                     </tr>
                                 <?php endforeach;?>
@@ -424,7 +477,7 @@ details>summary::-webkit-details-marker{display:none;}
                 </details>
 
                 <!--Hot water-->
-                <?php if($result->input->hotWaterPrice):?>
+                <?php if($result->input->constHotWaterPrice || $result->input->hotWaterPrice):?>
                 <details class="line">
                     <summary class="line-head">
                         <span class="chev">▶</span>
@@ -433,12 +486,13 @@ details>summary::-webkit-details-marker{display:none;}
                             <?=number($result->hotWaterTotal['costsPerPeriod']);?> Kč / měs
                         </span>
                         <span class="total">
-                            <?=number($result->hotWaterTotal['commonCosts']);?>
+                            <?=number($result->hotWaterTotal['commonCosts']);?> Kč
                         </span>
                     </summary>
                     <div class="line-detail">
                         <table>
                             <tbody>
+                                <?php if($result->input->constHotWaterPrice): ?>
                                 <tr>
                                     <td>Základní složka</td>
                                     <td class="num muted">
@@ -449,9 +503,11 @@ details>summary::-webkit-details-marker{display:none;}
                                         <?= number($result->rentMonths) ;?> měs
                                     </td>
                                     <td class="num">
-                                        <?= number($result->hotWaterConstRentTotal) ;?>
+                                        <?= number($result->hotWaterConstRentTotal) ;?> Kč
                                     </td>
                                 </tr>
+                                <?php endif; ?>
+                                <?php if($result->input->hotWaterPrice): ?>
                                 <tr>
                                     <td>Spotřební složka</td>
                                     <td class="num muted">
@@ -460,9 +516,10 @@ details>summary::-webkit-details-marker{display:none;}
                                         <?=number($result->input->hotWaterPrice);?> Kč
                                     </td>
                                     <td class="num">
-                                        <?= number($result->hotWaterVarTotal) ;?>
+                                        <?= number($result->hotWaterVarTotal) ;?> Kč
                                     </td>
                                 </tr>
+                                <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
@@ -470,7 +527,7 @@ details>summary::-webkit-details-marker{display:none;}
                 <?php endif;?>
 
                 <!--Cold water-->
-                <?php if($result->input->coldWaterPrice):?>
+                <?php if($result->input->coldWaterPrice || $result->input->coldForHotWaterPrice):?>
                 <details class="line">
                     <summary class="line-head">
                         <span class="chev">▶</span>
@@ -479,12 +536,13 @@ details>summary::-webkit-details-marker{display:none;}
                             <?= number($result->coldWaterTotal['costsPerPeriod']) ;?> Kč / měs
                         </span>
                         <span class="total">
-                            <?= number($result->coldWaterTotal['commonCosts']) ;?>
+                            <?= number($result->coldWaterTotal['commonCosts']) ;?> Kč
                         </span>
                     </summary>
                     <div class="line-detail">
                         <table>
                             <tbody>
+                                <?php if($result->input->coldWaterPrice): ?>
                                 <tr>
                                     <td>Spotřeba SUV</td>
                                     <td class="num muted">
@@ -493,11 +551,12 @@ details>summary::-webkit-details-marker{display:none;}
                                         <?=number($result->input->coldWaterPrice);?> Kč
                                     </td>
                                     <td class="num">
-                                        <?= number($result->coldWaterVarTotal) ;?>
+                                        <?= number($result->coldWaterVarTotal) ;?> Kč
                                     </td>
                                 </tr>
+                                <?php endif; ?>
 
-                                <?php if($result->input->hotWaterPrice && $result->input->coldForHotWaterPrice):?>
+                                <?php if($result->input->coldForHotWaterPrice):?>
                                     <tr>
                                         <td>SUV pro přípravu TUV</td>
                                         <td class="num muted">
@@ -506,7 +565,7 @@ details>summary::-webkit-details-marker{display:none;}
                                             <?= number($result->input->coldForHotWaterPrice) ;?> Kč
                                         </td>
                                         <td class="num">
-                                            <?= number($result->coldForHotWaterVarTotal) ;?>
+                                            <?= number($result->coldForHotWaterVarTotal) ;?> Kč
                                         </td>
                                     </tr>
                                 <?php endif;?>
@@ -518,33 +577,49 @@ details>summary::-webkit-details-marker{display:none;}
                 <?php endif;?>
 
                 <!--Heating-->
-                <?php if($result->input->constHeatingPrice):?>
+                <?php if($result->input->constHeatingPrice || $result->heatingPrice):?>
                 <details class="line">
                     <summary class="line-head">
                         <span class="chev">▶</span>
                         <span class="name">Ústřední topení (ÚT)</span>
-                        <span class="per-month">330,83 Kč / měs</span>
-                        <span class="total">3 821,07</span>
+                        <span class="per-month"><?= number($result->heatingTotal['costsPerPeriod']) ;?> Kč / měs</span>
+                        <span class="total"><?= number($result->heatingTotal['commonCosts']) ;?> Kč</span>
                     </summary>
 
                     <div class="line-detail">
                         <table>
                             <tbody>
-                                <tr><td>Základní složka</td><td class="num muted">3 319,60 / 12 × 11,55</td><td class="num">3 195,08</td></tr>
-                                <tr><td>Spotřební složka</td><td class="num muted">139,73 × 4,48</td><td class="num">625,99</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="line-detail">
-                        <table>
-                            <tbody>
-                            <tr><td>Základní složka</td><td class="num muted">3 319,60 / 12 × 11,55</td><td class="num">3 195,08</td></tr>
+                            <?php if($result->input->constHeatingPrice): ?>
                             <tr>
-                                <td>Spotřební složka <span class="tag-adj">upravená cena</span></td>
-                                <td class="num muted">139,73 × <span class="price-adj">4,48</span> <span class="price-src">(8&nbsp;543,40 / 1&nbsp;906)</span></td>
-                                <td class="num">625,99</td>
+                                <td>Základní složka</td>
+                                <td class="num muted">
+                                    <?= number($result->input->constHeatingPrice) ;?> Kč
+                                    / <?= number($result->calcMonths) ;?> měs
+                                    × <?= number($result->rentMonths) ;?> měs
+                                </td>
+                                <td class="num"><?= number($result->heatingConstRentTotal) ;?> Kč</td>
                             </tr>
+                            <?php endif; ?>
+                            <?php if($result->heatingPrice): ?>
+                            <tr>
+                                <td>
+                                    Spotřební složka
+                                    <?php if(!$result->input->heatingPrice && $result->input->changedHeatingCosts && $result->input->heatingYearSum): ?>
+                                        <span class="tag-adj">upravená cena</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="num muted">
+                                    <?= number($result->heatingSum) ;?> jedn.
+                                    × <span class="price-adj"><?= number($result->heatingPrice) ;?> Kč</span>
+                                    <?php if(!$result->input->heatingPrice && $result->input->changedHeatingCosts && $result->input->heatingYearSum): ?>
+                                        <span class="price-src">
+                                            (<?= number($result->input->changedHeatingCosts) ;?> / <?= number($result->input->heatingYearSum) ;?>)
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="num"><?= number($result->heatingVarTotal) ;?> Kč</td>
+                            </tr>
+                            <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
@@ -556,17 +631,63 @@ details>summary::-webkit-details-marker{display:none;}
             <!--Total-->
             <div class="grand">
                 <span class="label">Celkové náklady</span>
-                <span class="pm">3 021,62 Kč / měs</span>
-                <span class="total">34 899,71</span>
+                <span class="pm">
+                    <?= number($hasPriceCorrection ? $costsBeforeCorrectionPerMonth : $result->allCostsCorrectionTotal['costsPerPeriod']) ;?> Kč / měs
+                </span>
+                <span class="total">
+                    <?= number($hasPriceCorrection ? $costsBeforeCorrection : $result->allCostsCorrectionTotal['commonCosts']) ;?> Kč
+                </span>
             </div>
+            <?php if($hasPriceCorrection): ?>
+                <details class="line">
+                    <summary class="line-head">
+                        <span class="chev">▶</span>
+                        <span class="name">Korekce</span>
+                        <span class="per-month"><?= number($priceCorrectionPerMonth) ;?> Kč / měs</span>
+                        <span class="total"><?= number($priceCorrection) ;?> Kč</span>
+                    </summary>
+                    <div class="line-detail">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Položka</th>
+                                <th class="num">Před korekcí</th>
+                                <th class="num">Korekce</th>
+                                <th class="num">Částka korekce</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <?php foreach($priceCorrectionRows as $correction): ?>
+                                <tr>
+                                    <td><?= $correction['label'] ;?></td>
+                                    <td class="num"><?= number($correction['before']) ;?> Kč</td>
+                                    <td class="num"><?= number($correction['percent']) ;?> %</td>
+                                    <td class="num"><?= number($correction['after'] - $correction['before']) ;?> Kč</td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+                <div class="grand">
+                    <span class="label">Celkem po korekci</span>
+                    <span class="pm"><?= number($result->allCostsCorrectionTotal['costsPerPeriod']) ;?> Kč / měs</span>
+                    <span class="total"><?= number($result->allCostsCorrectionTotal['commonCosts']) ;?> Kč</span>
+                </div>
+            <?php endif; ?>
             <div class="settle">
                 <div class="settle-row">
                     <span class="label">Zálohy uhrazeno</span>
-                    <span class="total">− 34 500,00</span>
+                    <span class="total">− <?= number($result->input->advancedPayments) ;?> Kč</span>
                 </div>
-                <div class="settle-row settle-result is-neg">
-                    <span class="label">Výsledek vyúčtování <span class="badge">Nedoplatek</span></span>
-                    <span class="total">−399,71</span>
+                <?php if($result->input->advancedPaymentsDesc): ?>
+                    <div class="settle-row">
+                        <span class="label"><?= htmlspecialchars($result->input->advancedPaymentsDesc, ENT_QUOTES, 'UTF-8') ;?></span>
+                    </div>
+                <?php endif; ?>
+                <div class="settle-row settle-result <?= $isNegative ? 'is-neg' : 'is-pos' ;?>">
+                    <span class="label">Výsledek vyúčtování <span class="badge"><?= $result->balanceText ;?></span></span>
+                    <span class="total"><?= number($result->balance) ;?> Kč</span>
                 </div>
             </div>
         </div>
