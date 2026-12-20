@@ -9,10 +9,11 @@
     <meta name="csrf-token" content="<?= pronajem\libs\CSRF::createCsrfToken() ?>">
     <base href="/">
     <link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" type="text/css" href="css/user.css">
-    <link rel="stylesheet" type="text/css" href="css/includes.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
+    <?= vite_tags('src/css/app.css') ?>
+    <?php if(isset($settlementCalcPath)): ?>
+        <?= vite_tags('src/css/calculations.css') ?>
+    <?php endif; ?>
+    <?= vite_tags('src/js/app.js') ?>
     <link rel="stylesheet" type="text/css" href="fonts/Fontawesome/fontawesome-free/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/gh/StephanWagner/jBox@v1.3.3/dist/jBox.all.min.css" rel="stylesheet">
@@ -49,7 +50,6 @@
 
 
 
-<script type="module" src="<?= vite_asset('src/js/app.js')?>"></script>
 <script src="js/main.js"></script>
 <!--<script src="js/Validator.js"></script>-->
 <!--<script src="js/validation.js"></script>-->

@@ -13,10 +13,15 @@ export default defineConfig({
         },
     },
     build: {
+        manifest: true,
         outDir: 'public/assets',
         emptyOutDir: true,
         rollupOptions: {
-            input: 'src/js/app.js',
+            input: {
+                app: 'src/js/app.js',
+                appStyles: 'src/css/app.css',
+                calculations: 'src/css/calculations.css',
+            },
         },
     },
 })

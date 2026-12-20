@@ -111,27 +111,96 @@ function logErrors($message = '', $file = '', $line = ''){
  */
 function vite_asset(string $path): string
 {
-
     if (defined('APP_ENV') && APP_ENV === 'local') {
-        //run Vite server
         return 'http://localhost:5174/' . ltrim($path, '/');
     }
 
-    // Production: read manifest.json from public/assets
-    $manifestPath = __DIR__ . '/../public/assets/manifest.json';
-    if (!file_exists($manifestPath)) {
-        // Not found — connect directly (fallback)
+    $manifest = vite_manifest();
+
+    if (!isset($manifest[$path]['file'])) {
         return '/assets/' . ltrim($path, '/');
     }
 
-    $manifest = json_decode(file_get_contents($manifestPath), true);
+    return '/assets/' . ltrim($manifest[$path]['file'], '/');
+}
 
-    if (!isset($manifest[$path])) {
-        // If path not found in manifest - connect directly
-        return '/assets/' . ltrim($path, '/');
+/**
+ * Returns the Vite build manifest.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function vite_manifest(): array
+{
+    static $manifest;
+
+    if (is_array($manifest)) {
+        return $manifest;
     }
 
-    return '/assets/' . $manifest[$path]['file'];
+    $manifestPath = WWW . '/assets/.vite/manifest.json';
+
+    if (!is_file($manifestPath)) {
+        return $manifest = [];
+    }
+
+    $decoded = json_decode((string) file_get_contents($manifestPath), true);
+
+    return $manifest = is_array($decoded) ? $decoded : [];
+}
+
+/**
+ * Renders the development client or production JS and CSS tags for a Vite entry.
+ */
+function vite_tags(string $entry): string
+{
+    static $devClientRendered = false;
+    $isStylesheet = str_ends_with($entry, '.css');
+
+    if (defined('APP_ENV') && APP_ENV === 'local') {
+        $baseUrl = 'http://localhost:5174';
+
+        if ($isStylesheet) {
+            $href = $baseUrl . '/' . ltrim($entry, '/') . '?direct';
+
+            return '<link rel="stylesheet" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">';
+        }
+
+        $tags = [];
+
+        if (!$devClientRendered) {
+            $tags[] = '<script type="module" src="' . $baseUrl . '/@vite/client"></script>';
+            $devClientRendered = true;
+        }
+
+        $tags[] = '<script type="module" src="' . $baseUrl . '/' . ltrim($entry, '/') . '"></script>';
+
+        return implode(PHP_EOL, $tags);
+    }
+
+    $manifest = vite_manifest();
+    $chunk = $manifest[$entry] ?? null;
+
+    if (!is_array($chunk) || empty($chunk['file'])) {
+        return '';
+    }
+
+    if ($isStylesheet) {
+        $href = '/assets/' . ltrim((string) $chunk['file'], '/');
+
+        return '<link rel="stylesheet" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">';
+    }
+
+    $tags = [];
+
+    foreach (($chunk['css'] ?? []) as $css) {
+        $href = '/assets/' . ltrim((string) $css, '/');
+        $tags[] = '<link rel="stylesheet" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">';
+    }
+
+    $src = '/assets/' . ltrim((string) $chunk['file'], '/');
+    $tags[] = '<script type="module" src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"></script>';
+
+    return implode(PHP_EOL, $tags);
 }
 
 /**
