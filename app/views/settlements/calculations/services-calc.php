@@ -48,45 +48,12 @@
         </div>
         <?php
             $isNegative = $result->balance < 0;
-            $priceCorrectionRows = array_values(array_filter([
-                [
-                    'label' => 'Náklady na služby',
-                    'before' => $result->servicesCostRentTotal,
-                    'percent' => $result->input->servicesCostCorrection,
-                    'after' => $result->servicesCostRentCorrectionTotal['commonCosts'],
-                ],
-                [
-                    'label' => 'Teplá užitková voda (TUV)',
-                    'before' => $result->hotWaterTotal['commonCosts'],
-                    'percent' => $result->input->hotWaterCorrection,
-                    'after' => $result->hotWaterCorrectionTotal['commonCosts'],
-                ],
-                [
-                    'label' => 'Ústřední topení (ÚT)',
-                    'before' => $result->heatingTotal['commonCosts'],
-                    'percent' => $result->input->heatingCorrection,
-                    'after' => $result->heatingCorrectionTotal['commonCosts'],
-                ],
-                [
-                    'label' => 'Studená užitková voda (SUV)',
-                    'before' => $result->coldWaterTotal['commonCosts'],
-                    'percent' => $result->input->coldWaterCorrection,
-                    'after' => $result->coldWaterCorrectionTotal['commonCosts'],
-                ],
-            ], static fn(array $row): bool => $row['percent'] != 0.0));
-            $hasPriceCorrection = $priceCorrectionRows !== [];
-
-            $costsBeforeCorrection = $result->servicesCostRentTotal
-                + $result->hotWaterTotal['commonCosts']
-                + $result->heatingTotal['commonCosts']
-                + $result->coldWaterTotal['commonCosts'];
-            $priceCorrection = $result->allCostsCorrectionTotal['commonCosts'] - $costsBeforeCorrection;
-            $costsBeforeCorrectionPerMonth = $result->rentMonths > 0
-                ? round($costsBeforeCorrection / $result->rentMonths, 2)
-                : 0.0;
-            $priceCorrectionPerMonth = $result->rentMonths > 0
-                ? round($priceCorrection / $result->rentMonths, 2)
-                : 0.0;
+            $correctionLabels = [
+                'services' => 'Náklady na služby',
+                'hotWater' => 'Teplá užitková voda (TUV)',
+                'heating' => 'Ústřední topení (ÚT)',
+                'coldWater' => 'Studená užitková voda (SUV)',
+            ];
         ?>
         <div
             class="result <?= $isNegative? 'is-neg' : 'is-pos' ;?>"
@@ -444,19 +411,19 @@
             <div class="grand">
                 <span class="label">Celkové náklady</span>
                 <span class="pm">
-                    <?= number($hasPriceCorrection ? $costsBeforeCorrectionPerMonth : $result->allCostsCorrectionTotal['costsPerPeriod']) ;?> Kč / měs
+                    <?= number($result->allCostsTotal['costsPerPeriod']) ;?> Kč / měs
                 </span>
                 <span class="total">
-                    <?= number($hasPriceCorrection ? $costsBeforeCorrection : $result->allCostsCorrectionTotal['commonCosts']) ;?> Kč
+                    <?= number($result->allCostsTotal['commonCosts']) ;?> Kč
                 </span>
             </div>
-            <?php if($hasPriceCorrection): ?>
+            <?php if($result->hasPriceCorrection): ?>
                 <details class="line">
                     <summary class="line-head">
                         <span class="chev">▶</span>
                         <span class="name">Korekce</span>
-                        <span class="per-month"><?= number($priceCorrectionPerMonth) ;?> Kč / měs</span>
-                        <span class="total"><?= number($priceCorrection) ;?> Kč</span>
+                        <span class="per-month"><?= number($result->priceCorrectionTotal['costsPerPeriod']) ;?> Kč / měs</span>
+                        <span class="total"><?= number($result->priceCorrectionTotal['commonCosts']) ;?> Kč</span>
                     </summary>
                     <div class="line-detail">
                         <table>
@@ -469,12 +436,12 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <?php foreach($priceCorrectionRows as $correction): ?>
+                            <?php foreach($result->priceCorrectionRows as $correction): ?>
                                 <tr>
-                                    <td><?= $correction['label'] ;?></td>
+                                    <td><?= $correctionLabels[$correction['key']] ;?></td>
                                     <td class="num"><?= number($correction['before']) ;?> Kč</td>
                                     <td class="num"><?= number($correction['percent']) ;?> %</td>
-                                    <td class="num"><?= number($correction['after'] - $correction['before']) ;?> Kč</td>
+                                    <td class="num"><?= number($correction['correction']) ;?> Kč</td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>

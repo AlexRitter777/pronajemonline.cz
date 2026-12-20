@@ -76,18 +76,65 @@ final class ServicesSettlementCalculator extends Calculator
         $coldWaterTotalPerMonth       = round($coldWaterVarTotal / $rentMonths, 2);
         $coldForHotWaterTotalPerMonth = round($coldForHotWaterVarTotal / $rentMonths, 2);
 
+        $allCostsTotal = $this->costsPerPeriod($rentMonths, [
+            $servicesCostRentTotal,
+            $hotWaterTotal['commonCosts'],
+            $heatingTotal['commonCosts'],
+            $coldWaterTotal['commonCosts'],
+        ]);
+
         // Apply correction coefficients
-        $servicesCostRentCorrected = $servicesCostRentTotal + round($this->totalValue($d->servicesCostCorrection, $servicesCostRentTotal) / 100, 2);
+        $servicesCostCorrection = round($this->totalValue($d->servicesCostCorrection, $servicesCostRentTotal) / 100, 2);
+        $servicesCostRentCorrected = $servicesCostRentTotal + $servicesCostCorrection;
         $servicesCostRentCorrectionTotal = $this->costsPerPeriod($rentMonths, [$servicesCostRentCorrected]);
 
-        $hotWaterCorrected = $hotWaterTotal['commonCosts'] + round($this->totalValue($d->hotWaterCorrection, $hotWaterTotal['commonCosts']) / 100, 2);
+        $hotWaterCorrection = round($this->totalValue($d->hotWaterCorrection, $hotWaterTotal['commonCosts']) / 100, 2);
+        $hotWaterCorrected = $hotWaterTotal['commonCosts'] + $hotWaterCorrection;
         $hotWaterCorrectionTotal = $this->costsPerPeriod($rentMonths, [$hotWaterCorrected]);
 
-        $heatingCorrected = $heatingTotal['commonCosts'] + round($this->totalValue($d->heatingCorrection, $heatingTotal['commonCosts']) / 100, 2);
+        $heatingCorrection = round($this->totalValue($d->heatingCorrection, $heatingTotal['commonCosts']) / 100, 2);
+        $heatingCorrected = $heatingTotal['commonCosts'] + $heatingCorrection;
         $heatingCorrectionTotal = $this->costsPerPeriod($rentMonths, [$heatingCorrected]);
 
-        $coldWaterCorrected = $coldWaterTotal['commonCosts'] + round($this->totalValue($d->coldWaterCorrection, $coldWaterTotal['commonCosts']) / 100, 2);
+        $coldWaterCorrection = round($this->totalValue($d->coldWaterCorrection, $coldWaterTotal['commonCosts']) / 100, 2);
+        $coldWaterCorrected = $coldWaterTotal['commonCosts'] + $coldWaterCorrection;
         $coldWaterCorrectionTotal = $this->costsPerPeriod($rentMonths, [$coldWaterCorrected]);
+
+        $priceCorrectionRows = array_values(array_filter([
+            [
+                'key' => 'services',
+                'before' => $servicesCostRentTotal,
+                'percent' => $d->servicesCostCorrection,
+                'correction' => $servicesCostCorrection,
+                'after' => $servicesCostRentCorrected,
+            ],
+            [
+                'key' => 'hotWater',
+                'before' => $hotWaterTotal['commonCosts'],
+                'percent' => $d->hotWaterCorrection,
+                'correction' => $hotWaterCorrection,
+                'after' => $hotWaterCorrected,
+            ],
+            [
+                'key' => 'heating',
+                'before' => $heatingTotal['commonCosts'],
+                'percent' => $d->heatingCorrection,
+                'correction' => $heatingCorrection,
+                'after' => $heatingCorrected,
+            ],
+            [
+                'key' => 'coldWater',
+                'before' => $coldWaterTotal['commonCosts'],
+                'percent' => $d->coldWaterCorrection,
+                'correction' => $coldWaterCorrection,
+                'after' => $coldWaterCorrected,
+            ],
+        ], static fn(array $row): bool => $row['percent'] != 0.0));
+        $hasPriceCorrection = $priceCorrectionRows !== [];
+        $priceCorrectionTotal = $this->costsPerPeriod(
+            $rentMonths,
+            array_column($priceCorrectionRows, 'correction')
+        );
 
         // Totals after correction
         $allCostsCorrectionTotal = $this->costsPerPeriod($rentMonths, [
@@ -134,6 +181,10 @@ final class ServicesSettlementCalculator extends Calculator
             heatingCorrectionTotal:       $heatingCorrectionTotal,
             coldWaterCorrectionTotal:     $coldWaterCorrectionTotal,
             allCostsCorrectionTotal:      $allCostsCorrectionTotal,
+            allCostsTotal:                $allCostsTotal,
+            priceCorrectionTotal:         $priceCorrectionTotal,
+            priceCorrectionRows:          $priceCorrectionRows,
+            hasPriceCorrection:           $hasPriceCorrection,
             balance:                      $final['value'],
             balanceText:                  $final['text'],
         );

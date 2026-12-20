@@ -30,7 +30,7 @@ final class ServicesSettlementCalculatorTest extends TestCase
             'rentStartDate'  => '2026-01-01', 'rentFinishDate' => '2026-04-20',
 
             // meters
-            'appMeters'    => ['SUV (Studena voda)', 'SUV (Studena voda)', 'TUV (Tepla voda)', 'TUV (Tepla voda)', 'UT (Ustřední topení)'],
+            'appMeters'    => ['SUV (Studena voda)', 'SUV (Studena voda)', 'TUV (Tepla voda)', 'TUV (Tepla voda)', 'ÚT (Ústřední topení)'],
             'initialValue' => [22, 15, 1, 25, 2],
             'endValue'     => [36, 25, 25, 65, 34],
             'meterNumber'  => ['1', '2', '3', '4', '5'],
@@ -70,7 +70,7 @@ final class ServicesSettlementCalculatorTest extends TestCase
 
         // --- per-meter breakdown table (shown to the tenant as rows) ---
         $this->assertSame([14.0, 10.0, 24.0, 40.0, 32.0], $result->diffMetersValues['noCoeff']);
-        $this->assertSame(['-', '-', '-', '-', '0.72'],    $result->diffMetersValues['coeffView']);
+        $this->assertSame(['—', '—', '—', '—', '0,72'],   $result->diffMetersValues['coeffView']);
         $this->assertEqualsWithDelta(0.72,  $result->diffMetersValues['coeff'][4], 0.001);
         $this->assertEqualsWithDelta(23.04, $result->diffMetersValues['final'][4], 0.01);
 
@@ -111,6 +111,13 @@ final class ServicesSettlementCalculatorTest extends TestCase
         $this->assertEqualsWithDelta(3009.60,  $result->coldWaterCorrectionTotal['commonCosts'], 0.01);
         $this->assertEqualsWithDelta(8796.91,  $result->heatingCorrectionTotal['commonCosts'], 0.01);
         $this->assertEqualsWithDelta(23871.02, $result->allCostsCorrectionTotal['commonCosts'], 0.01);
+        $this->assertEqualsWithDelta(23149.90, $result->allCostsTotal['commonCosts'], 0.01);
+        $this->assertEqualsWithDelta(6307.87,  $result->allCostsTotal['costsPerPeriod'], 0.01);
+        $this->assertEqualsWithDelta(721.12,   $result->priceCorrectionTotal['commonCosts'], 0.01);
+        $this->assertEqualsWithDelta(196.49,   $result->priceCorrectionTotal['costsPerPeriod'], 0.01);
+        $this->assertTrue($result->hasPriceCorrection);
+        $this->assertSame(['services', 'hotWater', 'heating', 'coldWater'], array_column($result->priceCorrectionRows, 'key'));
+        $this->assertFloatArray([42.72, 259.54, 289.26, 129.60], array_column($result->priceCorrectionRows, 'correction'));
 
         // --- final settlement (Excel-verified) ---
         $this->assertEqualsWithDelta(26128.98, $result->balance, 0.01); // 50000 − 23871.02
@@ -155,7 +162,7 @@ final class ServicesSettlementCalculatorTest extends TestCase
             'rentStartDate'  => '2025-02-10', 'rentFinishDate' => '2025-12-20',
 
             // meters — only SUV and UT, no TUV
-            'appMeters'    => ['SUV (Studena voda)', 'UT (Ustřední topení)'],
+            'appMeters'    => ['SUV (Studena voda)', 'ÚT (Ústřední topení)'],
             'initialValue' => [22, 2],
             'endValue'     => [36, 34],
             'meterNumber'  => ['1', '2'],
@@ -196,7 +203,7 @@ final class ServicesSettlementCalculatorTest extends TestCase
         // --- per-meter breakdown table ---
         $this->assertSame([14.0, 32.0], $result->diffMetersValues['noCoeff']);
         $this->assertSame([1.0, 1.0],   $result->diffMetersValues['coeff']);
-        $this->assertSame(['-', '1'],   $result->diffMetersValues['coeffView']); // UT shows "1" when coeff = 1
+        $this->assertSame(['—', '1,00'], $result->diffMetersValues['coeffView']); // ÚT shows formatted coefficient
         $this->assertSame([14.0, 32.0], $result->diffMetersValues['final']);
 
         // CONTRACT: UT row(s) in the table must sum to heatingSum
@@ -236,6 +243,14 @@ final class ServicesSettlementCalculatorTest extends TestCase
         $this->assertEqualsWithDelta(1680.00,  $result->coldWaterCorrectionTotal['commonCosts'], 0.01);        // kor 0
         $this->assertEqualsWithDelta(12679.14, $result->heatingCorrectionTotal['commonCosts'], 0.01);         // +2.4%
         $this->assertEqualsWithDelta(19364.34, $result->allCostsCorrectionTotal['commonCosts'], 0.01);
+        $this->assertEqualsWithDelta(19067.17, $result->allCostsTotal['commonCosts'], 0.01);
+        $this->assertEqualsWithDelta(1847.59,  $result->allCostsTotal['costsPerPeriod'], 0.01);
+        $this->assertEqualsWithDelta(297.17,   $result->priceCorrectionTotal['commonCosts'], 0.01);
+        $this->assertEqualsWithDelta(28.80,    $result->priceCorrectionTotal['costsPerPeriod'], 0.01);
+        $this->assertTrue($result->hasPriceCorrection);
+        $this->assertCount(1, $result->priceCorrectionRows);
+        $this->assertSame('heating', $result->priceCorrectionRows[0]['key']);
+        $this->assertEqualsWithDelta(297.17, $result->priceCorrectionRows[0]['correction'], 0.01);
 
         // --- final settlement (Excel-verified) ---
         $this->assertEqualsWithDelta(-6861.34, $result->balance, 0.01); // 12503 − 19364.34

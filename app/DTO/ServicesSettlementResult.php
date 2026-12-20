@@ -74,6 +74,13 @@ final readonly class ServicesSettlementResult implements SettlementResult
         public array $coldWaterCorrectionTotal,
         /** @var array{commonCosts: float, costsPerPeriod: float} */
         public array $allCostsCorrectionTotal,
+        /** @var array{commonCosts: float, costsPerPeriod: float} */
+        public array $allCostsTotal,
+        /** @var array{commonCosts: float, costsPerPeriod: float} */
+        public array $priceCorrectionTotal,
+        /** @var array<int, array{key: string, before: float, percent: float, correction: float, after: float}> */
+        public array $priceCorrectionRows,
+        public bool $hasPriceCorrection,
 
         // Result
         public float $balance,        //  >0 přeplatek, 0 vyrovnáno, <0 nedoplatek
