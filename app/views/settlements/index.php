@@ -20,7 +20,6 @@
 
         <table class="calculations-table account-table" border="0">
             <tr class="row-1">
-                <th class="col-1">Název</th>
                 <th class="col-2">
                     <div class="title-order title-filter">
                         <span>Nemovitost</span>
@@ -71,8 +70,7 @@
 
 
             <?php foreach ($settlements as $settlement): ?>
-                <tr class="row-click" <!--data-href="/applications/<?php /*= $calcURL; */?>-calc?calculation_id=--><?php /*=$settlement->id;*/?>">
-                    <td class="col-1"><?= $settlement->calculation_name;?></td>
+                <tr class="row-click" data-href="/settlements/<?= $settlement->id; ?>?type=<?= $settlementType->value; ?>">
                     <td class="col-2"><?= $settlement->property_address;?></td>
                     <td class="col-3"><?= $settlement->tenant_name;?></td>
                     <?php if($settlementType === \app\Enums\SettlementType::DEPOSIT): ?>
