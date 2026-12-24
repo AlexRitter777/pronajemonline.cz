@@ -28,6 +28,9 @@ yarn-error.log*
 .vite/
 .cache/
 
+# Vite build output
+/public/assets/
+
 # Apache
 .htaccess
 
