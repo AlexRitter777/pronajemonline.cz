@@ -476,7 +476,8 @@ export class Validator {
                     )
                     {
 
-                        form.attr('action', `/settlements/store`).off('submit').submit();
+                        const action = form.attr('action') || '/settlements/store';
+                        form.attr('action', action).off('submit').submit();
 
                     }
 

@@ -3,21 +3,23 @@
 namespace app\controllers;
 
 use app\DTO\SettlementDataResolver;
+use app\DTO\Contracts\SettlementData;
 use app\Enums\SettlementType;
 use app\Enums\SortOrder;
 use app\Models\Depositcalc;
 use app\Models\Easyservicescalc;
 use app\Models\Electrocalc;
-use app\Models\Property;
 use app\Models\ServicesSettlement;
 use app\Models\Totalcalc;
 use app\Models\Universalcalc;
 use app\Services\Calculations\SaveCalculationService;
 use app\Support\Calculators\CalculatorFactory;
 use DI\Attribute\Inject;
+use DateTimeInterface;
+use pronajem\base\Controller;
 use pronajem\libs\CSRF;
 
-class SettlementController extends AppController
+class SettlementController extends Controller
 {
 
     #[Inject]
@@ -37,10 +39,6 @@ class SettlementController extends AppController
 
     #[Inject]
     private readonly Depositcalc $depositSettlement;
-
-    #[Inject]
-    private readonly Property $property;
-
 
     #[Inject]
     private readonly SaveCalculationService $saveCalculationService;
@@ -70,6 +68,8 @@ class SettlementController extends AppController
 
         $result = $this->$settlementEntity->getPaginatedRecords(
             perPage: 10,
+            userId: $userID,
+            orderBy: $sortOrder,
         );
 
         $settlements = $result->records;
@@ -84,13 +84,13 @@ class SettlementController extends AppController
     public function create()
     {
         if(empty($_GET['type'])){
-            redirect('/settlements/list');
+            redirect('/settlements');
         }
 
         $settlementType = SettlementType::tryFrom($_GET['type']);
 
         if($settlementType === null) {
-            redirect('/settlements/list');
+            redirect('/settlements');
         }
 
         $this->setMeta($settlementType->label());
@@ -98,8 +98,12 @@ class SettlementController extends AppController
         $formType = $settlementType->value;
 
         $settlementFormPath = "/forms/{$formType}-form.php";
+        $formAction = '/settlements/store';
+        $tokenInput = CSRF::createCsrfInput();
+        $data = [];
+        $isEdit = false;
 
-        $this->set(compact('settlementFormPath', 'formType'));
+        $this->set(compact('settlementFormPath', 'formType', 'formAction', 'tokenInput', 'data', 'isEdit'));
 
 
     }
@@ -136,30 +140,67 @@ class SettlementController extends AppController
     }
 
 
-    public function editAction(){
+    public function edit(int $settlementId): void
+    {
+        $settlementType = $this->resolveSettlementType();
+        $settlement = $this->findSettlement($settlementType, $settlementId);
+        $settlementData = $this->dataResolver->fromDatabase($settlementType, $settlement);
 
+        $data = $this->prepareFormData($settlementData);
+        $formType = $settlementType->value;
+        $settlementFormPath = "/forms/{$formType}-form.php";
+        $formAction = "/settlements/{$settlementId}/update?type={$formType}";
+        $tokenInput = CSRF::createCsrfInput();
+        $isEdit = true;
 
+        $this->setMeta($settlementType->label() . ' – úprava');
+        $this->set(compact(
+            'settlementFormPath',
+            'formType',
+            'formAction',
+            'tokenInput',
+            'data',
+            'isEdit',
+            'settlementId'
+        ));
     }
 
-    public function updateAction(){
+    public function update(int $settlementId): void
+    {
+        $settlementType = $this->resolveSettlementType();
+        $this->findSettlement($settlementType, $settlementId);
 
+        $data = sanitize($_POST);
+        $postedType = SettlementType::tryFrom($data['formType'] ?? '');
+
+        if ($postedType !== $settlementType) {
+            throw new \InvalidArgumentException('Settlement type does not match the edited record.');
+        }
+
+        $settlementData = $this->dataResolver->formArray($settlementType, $data);
+        $calculator = CalculatorFactory::create($settlementType->value);
+        $result = $calculator->calculate($settlementData);
+
+        $updatedId = $this->saveCalculationService->updateCalculation(
+            $settlementData->toArray(),
+            $result->balance,
+            $settlementId,
+            (int) $_SESSION['user_id']
+        );
+
+        if ($updatedId === null) {
+            flash('error', 'Vyúčtování se nepodařilo upravit.', 'error');
+            redirect('/settlements');
+        }
+
+        flash('success', 'Vyúčtování bylo úspěšně upraveno.', 'success');
+        redirect("/settlements/{$updatedId}?type={$settlementType->value}");
     }
 
     public function show(int $settlementId){
 
-        $settlementType = SettlementType::tryFrom($_GET['type']);
-
-        $userID = $_SESSION['user_id'];
-
-        $settlement = match ($settlementType) {
-            SettlementType::SERVICES => $this->servicesSettlement->getOneRecordAsArray($settlementId, $userID),
-            default => null
-        };
-
-
-        if($settlement === null){
-            redirect('/settlements');
-        }
+        $settlementType = $this->resolveSettlementType();
+        $settlement = $this->findSettlement($settlementType, $settlementId);
 
         $settlementData = $this->dataResolver->fromDatabase($settlementType, $settlement);
 
@@ -171,22 +212,12 @@ class SettlementController extends AppController
 
         $settlementCalcPath = "/calculations/{$settlementType->value}-calc.php";
 
-        $this->set(compact('result', 'settlementCalcPath'));
+        $this->set(compact('result', 'settlementCalcPath', 'settlementId', 'settlementType'));
 
     }
 
-    public function destroyAction(){
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/settlements');
-        }
-
-        if (empty($_POST['token']) || !CSRF::checkCsrfToken($_POST['token'])) {
-            flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/settlements');
-        }
-
+    public function destroy(): void
+    {
         if(empty($_POST['settlement'])){
             flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
             redirect('/settlements');
@@ -215,6 +246,47 @@ class SettlementController extends AppController
             redirect();
         }
 
+    }
+
+    private function resolveSettlementType(): SettlementType
+    {
+        $settlementType = SettlementType::tryFrom($_GET['type'] ?? '');
+
+        if ($settlementType === null) {
+            flash('error', 'Neznámý typ vyúčtování.', 'error');
+            redirect('/settlements');
+        }
+
+        return $settlementType;
+    }
+
+    private function findSettlement(SettlementType $type, int $settlementId): array
+    {
+        $entity = $type->entity();
+        $settlement = $this->$entity->getOneRecordAsArray(
+            (string) $settlementId,
+            (int) $_SESSION['user_id']
+        );
+
+        if ($settlement === null) {
+            flash('error', 'Vyúčtování nebylo nalezeno.', 'error');
+            redirect('/settlements');
+        }
+
+        return $settlement;
+    }
+
+    private function prepareFormData(SettlementData $settlementData): array
+    {
+        $data = $settlementData->toArray();
+
+        foreach ($data as $key => $value) {
+            if ($value instanceof DateTimeInterface) {
+                $data[$key] = $value->format('Y-m-d');
+            }
+        }
+
+        return $data;
     }
 
 

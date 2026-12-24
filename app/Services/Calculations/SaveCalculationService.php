@@ -28,6 +28,21 @@ final class SaveCalculationService
 
     }
 
+    public function updateCalculation(array $data, float $result, int $id, int $userId): ?int
+    {
+        $record = $this->servicescalc->getOneRecordById((string) $id, $userId);
+
+        if ($record === null) {
+            return null;
+        }
+
+        $prepared = $this->prepareData($data);
+        $prepared['updated_at'] = date('Y-m-d H:i:s');
+        $prepared['result'] = $result;
+
+        return $this->servicescalc->updateAll($prepared, $record);
+    }
+
     private function prepareData(array $data): array
     {
         foreach ($data as $key => $value) {

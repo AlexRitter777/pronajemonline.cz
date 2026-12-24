@@ -34,7 +34,7 @@
 
     <h1 class="title">Vyúčtování služeb spojených s užíváním bytu </h1>
 
-    <form method="POST" class="form calculation-form" name="services">
+    <form method="POST" action="<?= htmlspecialchars($formAction, ENT_QUOTES, 'UTF-8') ?>" class="form calculation-form" name="services">
 
         <?php require_once APP . "/views/Includes/common_calc_data.php"; ?>
 
@@ -393,7 +393,7 @@
                 <input type="radio" id="changedHeatingCostsNo" name="changedHeatingCostsButton" value="Ne">
             </div>
             <div class="changed_heating">
-                <?php if (isset($data['changedHeatingCosts'])):?>
+                <?php if (!empty($data['changedHeatingCosts']) && !empty($data['heatingYearSum'])):?>
                     <div class="spotrebni_slozka">
                         <label for="changedHeatingCosts" class="label_text">Celkové náklady na korigovanou spotřební složku</label>
                         <input type="number" class="field field-slozky" id="changedHeatingCosts" name="changedHeatingCosts" step="any" placeholder="Zadejte celkovou cenu" value="<?= $data['changedHeatingCosts']; ?>" />
@@ -405,7 +405,7 @@
                 <?php endif;?>
             </div>
             <div class="spotrebni_slozka" id="spotrebni_slozka_heating">
-                <?php if (!isset($data['changedHeatingCosts'])):?>
+                <?php if (empty($data['changedHeatingCosts']) || empty($data['heatingYearSum'])):?>
                 <label for="heatingPrice" class="label_text">Cena za jednotku ústředního topení (UT)</label>
                 <input type="number" class="field field-slozky" id="heatingPrice" name="heatingPrice" step="any" placeholder="Zadejte cenu jednotky" value="<?= $data['heatingPrice'] ?? ''; ?>" />
                 <?php endif;?>
@@ -439,7 +439,12 @@
                 <input type="radio" id="costCorrectionNo" name="costCorrection" value="Ne">
             </div>
             <div class="correction">
-                <?php if (isset($data['servicesCostCorrection']) || isset($data['hotWaterCorrection']) || isset($data['heatingCorrection']) || isset($data['coldWaterCorrection'])): ?>
+                <?php if (
+                    !empty($data['servicesCostCorrection'])
+                    || !empty($data['hotWaterCorrection'])
+                    || !empty($data['heatingCorrection'])
+                    || !empty($data['coldWaterCorrection'])
+                ): ?>
                 <div class="korekce">
                     <label for="servicesCostCorrection" class="label_text">Odhadovaná průměrná změna cen služeb a správy domu</label>
                     <input type="number" class="field field-slozky" id="servicesCostCorrection" name="servicesCostCorrection" step="any" placeholder="Zadejte %" value="<?= $data['servicesCostCorrection']?>" />
@@ -485,12 +490,17 @@
 
         <!--Buttons-->
         <div class="submit_button_div">
-            <input type="submit" class="form-btn btn-submit btn-calc-submit" id="btn_submit" value="Spočítat" />
-            <input type="button" class="form-btn btn-reset" id="btn_clear" value="Vymazat" />
+            <input type="submit" class="form-btn btn-submit btn-calc-submit" id="btn_submit" value="<?= $isEdit ? 'Uložit změny' : 'Spočítat' ?>" />
+            <?php if($isEdit): ?>
+                <a class="form-btn btn-reset" href="/settlements/<?= $settlementId ?>?type=<?= $formType ?>">Zpět</a>
+            <?php else: ?>
+                <input type="button" class="form-btn btn-reset" id="btn_clear" value="Vymazat" />
+            <?php endif; ?>
         </div>
         <!--End Buttons-->
 
         <input type="hidden" name="formType" value="<?= $formType ?>">
+        <?= $tokenInput ?>
     </form>
 </div>
 

@@ -72,6 +72,20 @@ $router->add('settlements/new', [
     'view' => 'new-settlement/index',
 ]);
 
+$router->add('settlements/(?P<id>\d+)/edit', [
+    'controller' => SettlementController::class,
+    'action' => 'edit',
+    'view' => 'settlements/edit',
+    'middleware' => [ Auth::class ],
+]);
+
+$router->add('settlements/(?P<id>\d+)/update', [
+    'controller' => SettlementController::class,
+    'action' => 'update',
+    'view' => null,
+    'middleware' => [ Auth::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
 $router->add('settlements/(?P<id>\d+)', [
     'controller' => SettlementController::class,
     'action' => 'show',
@@ -91,7 +105,14 @@ $router->add('settlements/store', [
     'controller' => SettlementController::class,
     'action' => 'store',
     'view' => null,
-    'middleware' => [ Auth::class ],
+    'middleware' => [ Auth::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
+$router->add('settlements/destroy', [
+    'controller' => SettlementController::class,
+    'action' => 'destroy',
+    'view' => null,
+    'middleware' => [ Auth::class, PostMiddleware::class, CsrfMiddleware::class ],
 ]);
 
 
@@ -662,13 +683,6 @@ $router->add('ajax/validation/changepassword', [
 
 
 // ------------------ Old ------------------- //
-
-$router->add('^settlements/destroy$', [
-    'controller' => 'Settlement',
-    'action' => 'destroy',
-    'view' => null,
-]);
-
 
 $router->add('^services-settlements/create$', [
     'controller' => 'ServicesSettlement',

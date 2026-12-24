@@ -266,7 +266,7 @@ class Validation extends AppModel {
 
 
         foreach ($this->attributes['appMeters'] as $meter){
-            if (preg_match('~UT~',$meter)){
+            if (preg_match('~ÚT|UT~u',$meter)){
                 $this->validateValue( 'constHeatingPrice');
             }
         }
@@ -300,7 +300,7 @@ class Validation extends AppModel {
 
 
         foreach ($this->attributes['appMeters'] as $meter){
-            if (preg_match('~UT~',$meter) && $this->attributes['heatingPrice'] !== null){
+            if (preg_match('~ÚT|UT~u',$meter) && $this->attributes['heatingPrice'] !== null){
                 $this->validateValue( 'heatingPrice');
             }
         }
@@ -310,7 +310,7 @@ class Validation extends AppModel {
 
 
         foreach ($this->attributes['appMeters'] as $meter){
-            if (preg_match('~UT~',$meter) && $this->attributes['changedHeatingCosts'] !==null) {
+            if (preg_match('~ÚT|UT~u',$meter) && $this->attributes['changedHeatingCosts'] !==null) {
                 $this->validateValue( 'changedHeatingCosts');
             }
         }
@@ -318,7 +318,7 @@ class Validation extends AppModel {
         $this->validateZero('changedHeatingCosts');
 
         foreach ($this->attributes['appMeters'] as $meter){
-            if (preg_match('~UT~',$meter) && $this->attributes['heatingYearSum'] !==null) {
+            if (preg_match('~ÚT|UT~u',$meter) && $this->attributes['heatingYearSum'] !==null) {
                 $this->validateValue( 'heatingYearSum');
             }
         }
