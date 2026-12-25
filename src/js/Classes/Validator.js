@@ -661,17 +661,17 @@ export class Validator {
 
     validateelectroForm(){
 
-        this.processResponse('propertyAddress');
+        this.processResponseOrSelect2('propertyAddress');
         this.processResponse('propertyType');
 
-        this.processResponse('landlordName');
+        this.processResponseOrSelect2('landlordName');
         this.processResponse('landlordAddress');
         this.processResponse('accountNumber');
 
-        this.processResponse('tenantName');
+        this.processResponseOrSelect2('tenantName');
         this.processResponse('tenantAddress');
 
-        this.processResponse('supplierName');
+        this.processResponseOrSelect2('supplierName');
 
         this.processResponse('rentStartDate');
         this.processResponse('rentFinishDate');
@@ -686,6 +686,7 @@ export class Validator {
         this.processResponse('electroPriceKWh');
         this.processResponse('electroPriceMonth');
         this.processResponse('electroPriceAdd');
+        this.processResponse('electroPrices');
         this.processResponse('electroPriceAddDesc');
 
         this.processResponse('advancedPayments');

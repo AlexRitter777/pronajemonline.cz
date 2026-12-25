@@ -113,26 +113,6 @@ $(document).ready(function () {
 
 
 
-// Electricity meter reading sources - start
-$(document).ready(function() {
-    $('.select-list-origin-electro-start').select2({
-      placeholder: "Vyberte ze seznamu",
-      minimumResultsForSearch: -1,
-      sorter: data => data.sort((a, b) => a.text.localeCompare(b.text))
-    });
-
-})
-
-// Electricity meter reading sources - end
-$(document).ready(function() {
-  $('.select-list-origin-electro-end').select2({
-      placeholder: "Vyberte ze seznamu",
-      minimumResultsForSearch: -1,
-      sorter: data => data.sort((a, b) => a.text.localeCompare(b.text))
-    });
-
-})
-
 // Reasons for ending the lease agreement
 $(document).ready(function() {
     $('.select-list-rent_finish_reason').select2({
@@ -175,39 +155,6 @@ for existing elements on the page after it loads (the first line + added via PHP
 
   
 //Sources of meter readings
-
-
-//Electric meter reading sources
-
-$(window).on('load', function() {
-    $.ajax({
-        type: "GET",
-        url: "/services/origins-electro",
-        dataType: "json",
-        encode: true,
-    })
-        .done(function (data) {
-            let countOrigins = data.length;
-
-            for (j=0; j<countOrigins; j++){
-                if (data[j] != $('#load_php_origin_electro_start').val())
-                {
-                    $('#load_php_origin_electro_start').append(
-                        '<option value="' + data[j] + '">' + data[j] + '</option>');
-                }
-            }
-
-            for (i=0; i<countOrigins; i++){
-                if (data[i] != $('#load_php_origin_electro_end').val())
-                {
-                    $('#load_php_origin_electro_end').append(
-                        '<option value="' + data[i] + '">' + data[i] + '</option>');
-                }
-            }
-
-        });
-
-})
 
 
 // Reasons for ending the contract

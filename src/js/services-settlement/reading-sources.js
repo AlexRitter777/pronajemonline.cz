@@ -22,6 +22,7 @@ function fillAllOriginLists() {
         url: "ajax/settlements/get-meter-sources",
         dataType: "json",
         encode: true,
+        data: {type: new URLSearchParams(window.location.search).get('type')},
     })
     .done(function (data) {
         let countOrigins = data.length;

@@ -13,6 +13,7 @@ final class CalculatorFactory
         return match ($type) {
             SettlementType::SERVICES->value => new ServicesSettlementCalculator(),
             SettlementType::EASY_SERVICES->value => new SimpleServicesSettlementCalculator(),
+            SettlementType::ELECTRO->value => new ElectricitySettlementCalculator(),
             default => throw new InvalidArgumentException('Unknown calculator type'),
         };
 

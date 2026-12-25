@@ -384,7 +384,7 @@ class Validation extends AppModel {
         $this->validateLength('tenantAddress',60);
         $this->validateChars('tenantAddress');
 
-        $this->validateLength('supplierName',10);
+        $this->validateLength('supplierName',70);
         $this->validateChars('supplierName');
 
         $this->validateValue( 'rentStartDate');
@@ -416,10 +416,17 @@ class Validation extends AppModel {
         $this->validateLength('electroPriceAdd',8);
         $this->validateZero('electroPriceAdd');
 
+        if (!array_filter(
+            ['electroPriceKWh', 'electroPriceMonth', 'electroPriceAdd'],
+            fn(string $name): bool => (float) $this->attributes[$name] > 0
+        )) {
+            $this->errors['electroPrices'] = 'Zadejte alespoň jednu cenu elektřiny nebo jiné náklady!';
+        }
+
         $this->validateLength('electroPriceAddDesc',80);
         $this->validateChars('electroPriceAddDesc');
 
-        $this->validateLength('advancedPayments',6);
+        $this->validateLength('advancedPayments',10);
         $this->validateZero('advancedPayments');
 
 

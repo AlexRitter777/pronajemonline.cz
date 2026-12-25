@@ -66,7 +66,9 @@ $(document).ready(function () {
 
         if(recordId === undefined) {
             $(`#${entity}Address`).val('');
-            $(`#accountNumber`).val('');
+            if(isEntityLandlord(entity)) {
+                $(`#accountNumber`).val('');
+            }
             return;
         }
 
@@ -85,11 +87,9 @@ $(document).ready(function () {
         //insert field value in the specific field
         $(`#${entity}Address`).val( record.address);
 
-        //insert account number only in case of landlord field
-        if(accountNumber && isEntityLandlord(entity)){
-            $(`#accountNumber`).val(record.account);
-        }else{
-            $(`#accountNumber`).val('');
+        //the account belongs to the landlord, other entities must not touch it
+        if(isEntityLandlord(entity)){
+            $(`#accountNumber`).val(record.account ?? '');
         }
     })
 
@@ -159,7 +159,15 @@ $(document).ready(function () {
             }))
         }
 
-        // El supplier later
+        const supplierNameElement = $('#supplierName');
+        if(property.elsupplier_id && supplierNameElement.length > 0) {
+            const supplier = await database.getOneRecordById(property.elsupplier_id, 'elsuppliers');
+            supplierNameElement.empty().append($('<option>', {
+                value: supplier.name,
+                text: supplier.name,
+                'data-record_id': supplier.id,
+            }))
+        }
 
     })
 
@@ -291,8 +299,18 @@ $(document).ready(function () {
                         $('.input-admin-list').empty().append($('<option>', {
                             value: newRecord['adminName'],
                             text: newRecord['adminName'],
-                            'data-record_id': newRecord['tenantID'],
+                            'data-record_id': newRecord['adminID'],
 
+                        }))
+                    }
+                    break;
+
+                case 'elsupplier':
+                    if(newRecord['elsupplierName']) {
+                        $('.input-elsupplier-list').empty().append($('<option>', {
+                            value: newRecord['elsupplierName'],
+                            text: newRecord['elsupplierName'],
+                            'data-record_id': newRecord['elsupplierID'],
                         }))
                     }
 

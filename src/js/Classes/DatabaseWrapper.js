@@ -128,6 +128,8 @@ export class DatabaseWrapper{
                 return 'ajax/tenants/store';
             case 'admin':
                 return 'ajax/admins/store';
+            case 'elsupplier':
+                return 'ajax/elsuppliers/store';
 
         }
 

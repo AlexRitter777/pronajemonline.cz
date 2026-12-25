@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DTO;
 
 use app\DTO\Contracts\SettlementData;
+use app\DTO\ElectricitySettlementData;
 use app\DTO\ServicesSettlementData;
 use app\DTO\SettlementDataResolver;
 use app\DTO\SimpleServicesSettlementData;
@@ -45,6 +46,19 @@ final class SettlementDataRoundTripTest extends TestCase
         ]);
 
         $this->assertEquals($data, ServicesSettlementData::fromDatabase($this->toRow($data)));
+    }
+
+    public function test_electricity(): void
+    {
+        $data = ElectricitySettlementData::fromArray(self::PARTIES + [
+            'supplierName' => 'PRE', 'rentStartDate' => '2025-01-01', 'rentFinishDate' => '2025-06-30',
+            'initialValueOne' => '100.5', 'endValueOne' => '350.75', 'meterNumberOne' => 'T1',
+            'originMeterStart' => 'a', 'originMeterEnd' => 'b',
+            'electroPriceKWh' => '6.45', 'electroPriceMonth' => '150.5',
+            'electroPriceAdd' => '99.9', 'electroPriceAddDesc' => 'faktura',
+        ]);
+
+        $this->assertEquals($data, ElectricitySettlementData::fromDatabase($this->toRow($data)));
     }
 
     public function test_simple_services_accepts_nullable_columns(): void

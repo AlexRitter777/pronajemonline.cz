@@ -419,6 +419,20 @@ $router->add('ajax/elsuppliers/get-list', [
     'middleware' =>[ Auth::class ],
 ]);
 
+$router->add('ajax/elsuppliers/(?P<id>\d+)/get-one', [
+    'controller' => app\controllers\Ajax\ElsuppliersController::class,
+    'action' => 'getOneRecord',
+    'view' => null,
+    'middleware' =>[ Auth::class ],
+]);
+
+$router->add('ajax/elsuppliers/store', [
+    'controller' => app\controllers\Ajax\ElsuppliersController::class,
+    'action' => 'store',
+    'view' => null,
+    'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
 $router->add('ajax/validate/(?P<form>[a-z0-9_-]+)', [
     'controller' => app\controllers\Ajax\ValidatorController::class,
     'action' => 'validate',
@@ -472,6 +486,13 @@ $router->add('ajax/settlements/get-meter-sources', [
 $router->add('ajax/validation/services', [
     'controller' => FormValidatorController::class,
     'action' => 'servicesValidationAction',
+    'view' => null,
+    'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
+]);
+
+$router->add('ajax/validation/electro', [
+    'controller' => FormValidatorController::class,
+    'action' => 'electrovalidationAction',
     'view' => null,
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
 ]);

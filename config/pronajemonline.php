@@ -43,6 +43,11 @@ return [
     'meter_reading_source' => [
         'Vyúčtování správce',
         'Předávací protokol'
+    ],
+
+    'electro_meter_reading_source' => [
+        'Vyúčtování dodavatele',
+        'Předávací protokol'
     ]
 
 

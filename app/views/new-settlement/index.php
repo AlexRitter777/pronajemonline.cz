@@ -22,7 +22,7 @@
         </div>
 
         <div class="app-block">
-            <a href="user/calculations/electro-form">
+            <a href="settlements/create?type=electro">
                 <p class="app-block-title">Vyúčtování spotřeby elektřiny</p>
                 <p class="app-block-desc">Umožňuje vypočítat náklady na elektřinu spotřebovanou nájemníkem na základě průměrných cen za měsíc a za kWh. <span class="calc-hidden">Průměrné ceny lze nalézt ve vaší faktuře od dodavatele elektřiny nebo v ceníku. Je možné zadat i vlastní náklady bez potřeby výpočtu.</span></p>
             </a>
