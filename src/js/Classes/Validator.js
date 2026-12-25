@@ -542,8 +542,7 @@ export class Validator {
         this.processResponseOrSelect2('tenantName');
         this.processResponse('tenantAddress');
 
-        this.processResponse('adminName');
-        this.processResponseSelect2('adminName');
+        this.processResponseOrSelect2('adminName');
 
         this.processResponseSelect2('rentYearDate');
 
@@ -776,10 +775,10 @@ export class Validator {
             );
         }
 
-        let fieldsCount =  $('[name="' + name + '[]"]').length;
+        let fieldsCount =  $('[name="' + startValues + '[]"]').length;
 
         for (let i=1; i <= fieldsCount; i++) {
-            if (this.data['errorsBool'][name][i]) {
+            if (this.data['errorsBool'][name]?.[i]) {
 
                 $("#" + startValues + i).addClass("error_field_form");
                 $("#" + finishValues + i).addClass("error_field_form");
