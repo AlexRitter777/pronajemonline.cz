@@ -72,7 +72,7 @@
 
                     <?php $type = $settlementTypes[$calcTypes[$name]]; ?>
                     <?php foreach ($calculation as $calc): ?>
-                    <tr class="row-click" data-href="/settlements<?= $type->isImplemented() ? "/{$calc->id}" : ''; ?>?type=<?= $type->value; ?>">
+                    <tr class="row-click" data-href="/settlements/<?= $calc->id; ?>?type=<?= $type->value; ?>">
                         <td class="col-2"><?= $calc->property_address; ?></td>
                         <td class="col-3"><?= $calc->tenant_name; ?></td>
                         <?php if($calcTypes[$name] === 'depositcalc'): ?>

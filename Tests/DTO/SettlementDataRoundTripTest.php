@@ -11,6 +11,7 @@ use app\DTO\ServicesSettlementData;
 use app\DTO\SettlementDataResolver;
 use app\DTO\SimpleServicesSettlementData;
 use app\DTO\TotalSettlementData;
+use app\DTO\UniversalSettlementData;
 use app\Enums\SettlementType;
 use PHPUnit\Framework\TestCase;
 
@@ -81,6 +82,21 @@ final class SettlementDataRoundTripTest extends TestCase
         $this->assertEquals($data, $restored);
         $this->assertSame(['', '2025-05-01', ''], $restored->itemsStartDate);
         $this->assertSame(['Rozbité okno', '', 'Klíče'], $restored->damageDesc);
+    }
+
+    public function test_universal(): void
+    {
+        $data = UniversalSettlementData::fromArray(self::PARTIES + [
+            'universalCalcType' => 'Vyúčtování spotřeby vody', 'universalSupplierName' => 'PVK',
+            'rentStartDate' => '2025-01-01', 'rentFinishDate' => '2025-06-30',
+            'initialValueUniversal' => '0', 'endValueUniversal' => '35.75', 'meterNumberUniversal' => '00A1',
+            'originMeterStart' => 'a', 'originMeterEnd' => 'b',
+            'universalPriceOne' => '6.45', 'universalPriceMonth' => '150.5',
+            'universalPriceAdd' => '99.9', 'universalPriceAddDesc' => 'faktura',
+            'advancedPayments' => '1200', 'advancedPaymentsDesc' => 'leden',
+        ]);
+
+        $this->assertEquals($data, UniversalSettlementData::fromDatabase($this->toRow($data)));
     }
 
     public function test_total(): void

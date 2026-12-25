@@ -45,9 +45,9 @@
         </div>
 
         <div class="app-block" >
-            <a href="user/calculations/universal-form">
+            <a href="settlements/create?type=universal">
                 <p class="app-block-title">Univerzální vyúčtování</p>
-                <p class="app-block-desc">Umožňuje vypočítat náklady na elektřinu, vodu, plyn nebo kanalizaci spotřebované nájemníkem na základě průměrných cen.<span class="calc-hidden"> Průměrné ceny lze nalézt na vaší faktuře od dodavatele energií nebo v ceníku. Je možné zadat i vlastní náklady bez potřeby výpočtu.</span></p>
+                <p class="app-block-desc">Umožňuje vypočítat náklady na vodu, plyn nebo kanalizaci spotřebované nájemníkem na základě průměrných cen.<span class="calc-hidden"> Průměrné ceny lze nalézt na vaší faktuře od dodavatele energií nebo v ceníku. Je možné zadat i vlastní náklady bez potřeby výpočtu.</span></p>
             </a>
         </div>
 

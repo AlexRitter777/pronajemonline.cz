@@ -48,10 +48,9 @@ class Services
     public $calculationType = array(
         'Vyúčtování spotřeby plynu',
         'Vyúčtování spotřeby vody',
-        'Vyúčtování stočného',
-        'Vyúčtování spotřeby elektřiny'
+        'Vyúčtování stočného'
 
-    ); //при добавлении, добавить условие в Aplication Model, universalCalcType method.
+    ); //при добавлении, добавить условие в UniversalSettlementCalculator, mediumAndUnit method.
 
 
 

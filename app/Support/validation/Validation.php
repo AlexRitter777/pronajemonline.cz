@@ -572,28 +572,28 @@ class Validation extends AppModel {
         $this->validateChars('landlordName');
 
         $this->validateValue('landlordAddress');
-        $this->validateLength('landlordAddress',50);
+        $this->validateLength('landlordAddress',60);
         $this->validateChars('landlordAddress');
 
         $this->validateAccNumber('accountNumber');
 
         $this->validateValue( 'propertyAddress');
-        $this->validateLength('propertyAddress',50);
+        $this->validateLength('propertyAddress',60);
         $this->validateChars('propertyAddress');
 
         $this->validateValue( 'propertyType');
-        $this->validateLength('propertyType',50);
+        $this->validateLength('propertyType',60);
         $this->validateChars('propertyType');
 
         $this->validateValue( 'tenantName');
-        $this->validateLength('tenantName',30);
+        $this->validateLength('tenantName',60);
         $this->validateChars('tenantName');
 
         $this->validateValue( 'tenantAddress');
-        $this->validateLength('tenantAddress',50);
+        $this->validateLength('tenantAddress',60);
         $this->validateChars('tenantAddress');
 
-        $this->validateLength('universalSupplierName',30);
+        $this->validateLength('universalSupplierName',70);
         $this->validateChars('universalSupplierName');
 
         $this->validateValue( 'universalCalcType');
@@ -602,12 +602,12 @@ class Validation extends AppModel {
         $this->validateValue('rentFinishDate');
         $this->comparingTwoDates('rentStartDate', 'rentFinishDate', 'rentDiffDates');
 
-        $this->validateValue( 'initialValueUniversal');
-        $this->validateLength('initialValueUniversal',6);
+        $this->validateValueNull( 'initialValueUniversal');
+        $this->validateLength('initialValueUniversal',8);
         $this->validateZero('initialValueUniversal');
 
         $this->validateValue( 'endValueUniversal');
-        $this->validateLength('endValueUniversal',6);
+        $this->validateLength('endValueUniversal',8);
         $this->validateZero('endValueUniversal');
 
         $this->comparingTwoValues('initialValueUniversal', 'endValueUniversal', 'diffValues');
@@ -617,20 +617,27 @@ class Validation extends AppModel {
         $this->validateZero('meterNumberUniversal');
 
         //$this->validateValue( 'universalPriceOne');
-        $this->validateLength('universalPriceOne',6);
+        $this->validateLength('universalPriceOne',9);
         $this->validateZero('universalPriceOne');
 
         //$this->validateValue( 'universalPriceMonth');
-        $this->validateLength('universalPriceMonth',6);
+        $this->validateLength('universalPriceMonth',9);
         $this->validateZero('universalPriceMonth');
 
         $this->validateLength('universalPriceAdd',10);
         $this->validateZero('universalPriceAdd');
 
+        if (!array_filter(
+            ['universalPriceOne', 'universalPriceMonth', 'universalPriceAdd'],
+            fn(string $name): bool => (float) $this->attributes[$name] > 0
+        )) {
+            $this->errors['universalPrices'] = 'Zadejte alespoň jednu cenu nebo jiné náklady!';
+        }
+
         $this->validateLength('universalPriceAddDesc',80);
         $this->validateChars('universalPriceAddDesc');
 
-        $this->validateLength('advancedPayments',6);
+        $this->validateLength('advancedPayments',10);
         $this->validateZero('advancedPayments');
 
 

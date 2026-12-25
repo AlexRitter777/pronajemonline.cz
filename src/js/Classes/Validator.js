@@ -344,10 +344,10 @@ export class Validator {
             meterNumberUniversal: $("#meterNumberUniversal").val(),
 
             //Prices
-            electroPriceKWh: $("#universalPriceOne").val(),
-            electroPriceMonth: $("#universalPriceMonth").val(),
-            electroPriceAdd: $("#universalPriceAdd").val(),
-            electroPriceAddDesc: $("#universalPriceAddDesc").val(),
+            universalPriceOne: $("#universalPriceOne").val(),
+            universalPriceMonth: $("#universalPriceMonth").val(),
+            universalPriceAdd: $("#universalPriceAdd").val(),
+            universalPriceAddDesc: $("#universalPriceAddDesc").val(),
 
             //Advanced payments
             advancedPayments: $('#advancedPayments').val(),
@@ -743,14 +743,14 @@ export class Validator {
 
     validateuniversalForm(){
 
-        this.processResponse('propertyAddress');
+        this.processResponseOrSelect2('propertyAddress');
         this.processResponse('propertyType');
 
-        this.processResponse('landlordName');
+        this.processResponseOrSelect2('landlordName');
         this.processResponse('landlordAddress');
         this.processResponse('accountNumber');
 
-        this.processResponse('tenantName');
+        this.processResponseOrSelect2('tenantName');
         this.processResponse('tenantAddress');
 
         this.processResponseSelect2('universalCalcType');
@@ -769,6 +769,7 @@ export class Validator {
         this.processResponse('universalPriceOne');
         this.processResponse('universalPriceMonth');
         this.processResponse('universalPriceAdd');
+        this.processResponse('universalPrices');
         this.processResponse('universalPriceAddDesc');
 
         this.processResponse('advancedPayments');

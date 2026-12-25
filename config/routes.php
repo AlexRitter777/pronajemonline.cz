@@ -518,6 +518,20 @@ $router->add('ajax/validation/total', [
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
 ]);
 
+$router->add('ajax/settlements/get-calculation-types', [
+    'controller' => app\controllers\Ajax\CalculationTypesController::class,
+    'action' => 'getTypes',
+    'view' => null,
+    'middleware' =>[ Auth::class ],
+]);
+
+$router->add('ajax/validation/universal', [
+    'controller' => FormValidatorController::class,
+    'action' => 'universalvalidationAction',
+    'view' => null,
+    'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
+]);
+
 $router->add('ajax/validation/electro', [
     'controller' => FormValidatorController::class,
     'action' => 'electrovalidationAction',

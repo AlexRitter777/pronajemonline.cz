@@ -9,9 +9,11 @@ class MeterReadingSourceController
 
     public function getMeterTypes()
     {
-        $key = SettlementType::tryFrom($_GET['type'] ?? '') === SettlementType::ELECTRO
-            ? 'electro_meter_reading_source'
-            : 'meter_reading_source';
+        // Readings come from the supplier's invoice there, not from the building manager's settlement
+        $key = match (SettlementType::tryFrom($_GET['type'] ?? '')) {
+            SettlementType::ELECTRO, SettlementType::UNIVERSAL => 'electro_meter_reading_source',
+            default => 'meter_reading_source',
+        };
 
         echo json_encode(config("pronajemonline.{$key}"));
     }

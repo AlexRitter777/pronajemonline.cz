@@ -128,6 +128,42 @@ abstract class Calculator
 
 
 
+    /**
+     * Costs and balance of a settlement with a single meter (electricity, universal):
+     * monthly price, price per consumed unit and additional costs.
+     */
+    protected function singleMeterCosts(
+        \DateTimeImmutable $startDate,
+        \DateTimeImmutable $finishDate,
+        float $initialValue,
+        float $endValue,
+        float $priceMonth,
+        float $priceUnit,
+        float $priceAdd,
+        float $advancedPayments,
+    ): array {
+        $rentMonths = $this->twoDatesMonthDiff($startDate, $finishDate);
+        $consumption = $this->diffValue($initialValue, $endValue);
+
+        $monthlyTotal = $this->totalValue($rentMonths, $priceMonth);
+        $consumptionTotal = $this->totalValue($consumption, $priceUnit);
+
+        $allCostsTotal = $this->costsPerPeriod($rentMonths, [$monthlyTotal, $consumptionTotal, $priceAdd]);
+
+        $final = $this->finalCalculation($advancedPayments, $allCostsTotal['commonCosts']);
+
+        // Keys are named arguments of the result classes
+        return [
+            'rentMonths' => $rentMonths,
+            'consumption' => $consumption,
+            'monthlyTotal' => $monthlyTotal,
+            'consumptionTotal' => $consumptionTotal,
+            'allCostsTotal' => $allCostsTotal,
+            'balance' => $final['value'],
+            'balanceText' => $final['text'],
+        ];
+    }
+
     public function diffValue($startValue, $endValue) : float
     {
 
@@ -221,33 +257,5 @@ abstract class Calculator
 
         return $result;
     }
-
-
-    public function universalCalcType($calcTypeString) : string
-    {
-        $result = '';
-        switch ($calcTypeString) {
-            case "Vyúčtování spotřeby plynu":
-                $result = "Plyn, m3";
-                break;
-
-            case "Vyúčtování spotřeby vody" :
-                $result = "Voda, m3";
-                break;
-
-            case "Vyúčtování stočného":
-                $result = "Splašková kanalizace, m3";
-                break;
-
-            case "Vyúčtování spotřeby elektřiny":
-                $result = "Elektřina, kWh";
-
-        }
-
-        return $result;
-
-    }
-
-
 
 }

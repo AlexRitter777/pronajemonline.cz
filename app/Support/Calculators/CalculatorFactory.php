@@ -16,6 +16,7 @@ final class CalculatorFactory
             SettlementType::ELECTRO->value => new ElectricitySettlementCalculator(),
             SettlementType::DEPOSIT->value => new DepositSettlementCalculator(),
             SettlementType::TOTAL->value => new TotalSettlementCalculator(),
+            SettlementType::UNIVERSAL->value => new UniversalSettlementCalculator(),
             default => throw new InvalidArgumentException('Unknown calculator type'),
         };
 

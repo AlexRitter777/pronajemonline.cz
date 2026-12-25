@@ -58,22 +58,11 @@ enum SettlementType : string
 
             self::TOTAL => 'TotalSettlementData',
 
-            self::UNIVERSAL => 'universalSettlementData',
+            self::UNIVERSAL => 'UniversalSettlementData',
 
             self::DEPOSIT => 'DepositSettlementData',
         };
 
-    }
-
-
-
-    /** Whether the type already has its form, calculator and result page in /settlements. */
-    public function isImplemented(): bool
-    {
-        return match ($this) {
-            self::SERVICES, self::EASY_SERVICES, self::ELECTRO, self::DEPOSIT, self::TOTAL => true,
-            default => false,
-        };
     }
 
     public static function options(): array

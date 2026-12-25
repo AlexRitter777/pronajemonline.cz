@@ -19,6 +19,7 @@ import "./services-settlement/expenses-correction.js"
 import "./services-settlement/year-list.js"
 import "./deposit-settlement/deposit-items.js"
 import "./deposit-settlement/rent-finish-reasons.js"
+import "./universal-settlement/calculation-types.js"
 import "./tooltips.js";
 
 
