@@ -14,17 +14,6 @@ export function closeModalOnButton(modalWindow = null, id = 'jBox'){
 
 }
 
-export function closeOnClickOutside(modalWindow = null){
-    document.addEventListener('click', function (e) {
-        if (modalWindow) {
-            if (!e.target.closest('.jBox-container')) {
-                modalWindow.destroy();
-            }
-        }
-    });
-}
-
-
 function removeJboxTraces(){
     //everytime JBox create new Modal window,
     //every time after close modal window we should delete the old one

@@ -850,23 +850,3 @@ $router->add('ajax/validation/changepassword', [
     'view' => null,
     'middleware' =>[ AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
 ]);
-
-
-
-// ------------------ Old ------------------- //
-
-//Ajax on calculation form loading
-$router->add('^services/rent-finish-reasons$', ['controller' => 'Services', 'action' => 'rentfinishreasons']);
-//$router->add('^services/meters$', ['controller' => 'Services', 'action' => 'meters']);
-//$router->add('^services/services$', ['controller' => 'Services', 'action' => 'services']);
-//$router->add('^services/origins$', ['controller' => 'Services', 'action' => 'origins']);
-$router->add('^services/origins-electro$', ['controller' => 'Services', 'action' => 'originselectro']);
-$router->add('^services/deposit-items$', ['controller' => 'Services', 'action' => 'deposititems']);
-$router->add('^services/calculation-type$', ['controller' => 'Services', 'action' => 'calculationtype']);
-$router->add('^services/calculation-year$', ['controller' => 'Services', 'action' => 'calculationyear']);
-$router->add('^services/calculation-list$', ['controller' => 'Services', 'action' => 'calculationlist']);
-$router->add('^services/simply-services$', ['controller' => 'Services', 'action' => 'simplyservices']);
-$router->add('^services/simply-meters$', ['controller' => 'Services', 'action' => 'simplymeters']);
-
-
-//Ajax validators

@@ -198,65 +198,6 @@ class Account
 
     }
 
-    public function getCalculation(int $id, string $table, int $userID){
-        return R::getRow( "SELECT * FROM $table WHERE id = :id AND user_id = :user_id",
-            [':id' => $id, ':user_id' => $userID]
-        );
-    }
-
-    /**
-     * Checks every element of data array and in case if string element contains "^" separator converts this string to array
-     * and removes the first empty element form array.
-     * We know that the first element is empty, because before save to DB we converted all arrays to strings with firs symbol "^".
-     *
-     *
-     * @param array $data
-     * @return array
-     */
-    public function prepareDataToCalculation(array $data){
-
-        $result = [];
-
-        foreach ($data as $key => $item){
-
-            if(false !== strpos($item ?? '', '^')){
-                $result[$this->snakeCaseToCamelCase($key)] = explode('^', (string)$item);
-                if (empty($result[$this->snakeCaseToCamelCase($key)][0])){
-                    array_shift($result[$this->snakeCaseToCamelCase($key)]);
-                }
-            } else {
-
-                $result[$this->snakeCaseToCamelCase($key)] = $item;
-            }
-
-
-        }
-
-        return $result;
-
-    }
-
-
-    /**
-     *
-     * Converts snake_case string to camelCase string.
-     *
-     * @param string $string
-     * @param bool $capitalizeFirstCharacter
-     * @return string
-     */
-    public function snakeCaseToCamelCase(string $string, bool $capitalizeFirstCharacter = false)
-    {
-
-        $str = str_replace('_', '', ucwords($string, '_'));
-
-        if (!$capitalizeFirstCharacter) {
-            $str = lcfirst($str);
-        }
-
-        return $str;
-    }
-
     /**
      * Check if calculation with specific name is exists in specific table for specific User
      *

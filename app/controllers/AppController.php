@@ -8,7 +8,6 @@ use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
 use pronajem\base\Controller;
 use pronajem\libs\CSRF;
-use pronajem\libs\PdfCreator;
 
 class AppController extends Controller {
 
@@ -70,33 +69,6 @@ class AppController extends Controller {
 
     }
 
-
-    /**
-     * Create PDF - action
-     * @throws \Exception
-     */
-    public function createpdfAction(){
-        $calcType = '';
-        if(!empty($_GET['calculation_type'])){
-            $calcType = $_GET['calculation_type'];
-        }
-
-        if(!empty($_SESSION["{$calcType}Result"][$_GET['id']]) && !empty($calcType)) {
-
-            $view = "Applications/{$calcType}calc";
-            $styles = file_get_contents("css/{$calcType}calc.css");
-            $styles.= file_get_contents("css/calc.css");
-            $result = $_SESSION["{$calcType}Result"][$_GET['id']];
-            $data = compact('result');
-            $fileName =  "Vyuctovani - {$calcType}calc.pdf";
-            PdfCreator::pdfRender($data, $view, $styles, $fileName, 'D');
-            die();
-        }
-        else {
-            throw new \Exception('Stránka není nalezená', 404);
-        }
-
-    }
 
     /**
      * Validates if the HTTP request is an AJAX request with the specified method.
