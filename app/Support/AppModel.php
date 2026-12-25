@@ -26,15 +26,7 @@ class AppModel extends Model {
         'propertyType' => '', //services, electro, deposit, universal, total, new Property
         'tenantName' => '', //services, electro, deposit, universal, total
         'tenantAddress' => '', //services, electro, deposit, universal, total
-        'adminName' => '', //services, ModalAdmin
-        'adminPhone'=> '', //ModalAdmin
-        'adminEmail'=> '', //ModalAdmin
-        'adminTechname'=> '', //ModalAdmin
-        'adminTechphone'=> '', //ModalAdmin
-        'adminTechemail'=> '', //ModalAdmin
-        'adminAccname'=> '', //ModalAdmin
-        'adminAccphone'=> '', //ModalAdmin
-        'adminAccemail'=> '', //ModalAdmin
+        'adminName' => '', //services
         'supplierName' => '', //electro
         'universalSupplierName' => '', //universal
         'calcStartDate' => '', //services
@@ -109,20 +101,6 @@ class AppModel extends Model {
         'userPasswordRepeat' => '',
         'userPasswordOld' => '',
         'userPasswordNew' => '',
-
-        //New landlord Modal window
-        'landlord_name' => '',
-        'landlord_address' => '',
-        'landlord_email' => '',
-        'landlord_phone_number' => '',
-        'landlord_account' => '',
-
-        //New tenant Modal window
-        'tenant_name' => '',
-        'tenant_address' => '',
-        'tenant_email' => '',
-        'tenant_phone_number' => '',
-        'tenant_account' => '',
 
         //Posts
         'post_title' => '',

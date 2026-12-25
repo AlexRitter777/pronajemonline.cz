@@ -161,42 +161,6 @@ class FormValidatorController extends Controller {
 
 
 
-    public function modalnewtenantvalidationAction(){
-        $data = $_POST;
-        $validate = new Validation();
-        $validate->load($data);
-        $validate->validateModalNewTenant();
-
-        echo json_encode($validate->data);
-
-        die();
-
-
-    }
-
-    public function modalnewlandlordvalidationAction(){
-
-        $data = $_POST;
-        $validate = new Validation();
-        $validate->load($data);
-        $validate->validateModalNewLandlord();
-
-        echo json_encode($validate->data);
-
-        die();
-
-    }
-
-
-    public function modalnewadminvalidationAction(){
-        $data = $_POST;
-        $validate = new Validation();
-        $validate->load($data);
-        $validate->validateModalNewAdmin();
-        echo json_encode($validate->data);
-        die();
-    }
-
     public function recaptchaAction(){
         $secretKey = "6LflMpQgAAAAAFo9XdCRLkMkO46ZWUKlzEtWU53R";
         $data = $_POST;

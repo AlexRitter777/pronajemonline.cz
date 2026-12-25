@@ -56,15 +56,7 @@ class Validation extends AppModel {
         'tenantAddress' => 'Adresa nájemníka', //S, E, D, U, T
 
         //Admin - správce
-        'adminName' => 'Název firmy správce', //S //AMF
-        'adminPhone' => 'Telefonní číslo správce', //S //AMF
-        'adminEmail' => 'Email správce', //S //AMF
-        'adminTechname' => 'Jméno technika', //S //AMF
-        'adminTechphone' => 'Telefonní číslo technika', //S //AMF
-        'adminTechemail' => 'Email technika', //S //AMF
-        'adminAccname' => 'Jméno účetní ', //S //AMF
-        'adminAccphone' => 'Telefonní číslo účetní', //S //AMF
-        'adminAccemail' => 'Email účetní', //S //AMF
+        'adminName' => 'Název firmy správce', //S
 
         //Calculation data
         'universalCalcType' => 'Druh vyúčtování', //U
@@ -134,20 +126,6 @@ class Validation extends AppModel {
         //Change password form
         'userPasswordOld' => 'Stávající heslo', //Change Password form
         'userPasswordNew' => 'Nové heslo', //Change Password form
-
-        //New landlord validation
-        'landlord_name' => 'Jméno pronjímatele',
-        'landlord_address' => 'Adresa pronjímatele',
-        'landlord_phone_number' => 'Telefonní číslo pronjímatele',
-        'landlord_email' => 'E-mailová adresa pronjímatele',
-        'landlord_account' => 'Číslo účtu pronjímatele',
-
-        //New landlord validation
-        'tenant_name' => 'Jméno nájemníka',
-        'tenant_address' => 'Adresa nájemníka',
-        'tenant_phone_number' => 'Telefonní číslo nájemníka',
-        'tenant_email' => 'E-mailová adresa nájemníka',
-        'tenant_account' => 'Číslo účtu nájemníka',
 
         //New Post
         'post_title' => 'Název článku',
@@ -824,114 +802,6 @@ class Validation extends AppModel {
     }
 
 
-    /**
-     * Validates data from any of new landlord modal form.
-     */
-    public function validateModalNewLandlord(){
-
-        $this->validateValue('landlord_name');
-        $this->validateLength('landlord_name', 50);
-        $this->validateChars('landlord_name');
-
-        $this->validateValue('landlord_address');
-        $this->validateLength('landlord_address', 150);
-        $this->validateChars('landlord_address');
-
-        $this->validateLength('landlord_email', 70);
-        $this->validateEmail('landlord_email');
-
-        $this->validatePhoneNumber('landlord_phone_number');
-
-        $this->validateAccNumber('landlord_account');
-
-        if ($this->errors) {
-
-            $this->data['errors'] = $this->errors;
-            $this->data['success'] = false;
-        } else {
-            $this->data['success'] = true;
-        }
-
-    }
-
-
-
-
-    /**
-     * Validates data from any of new landlord modal form.
-     */
-    public function validateModalNewTenant(){
-
-        $this->validateValue('tenant_name');
-        $this->validateLength('tenant_name', 50);
-        $this->validateChars('tenant_name');
-
-        $this->validateValue('tenant_address');
-        $this->validateLength('tenant_address', 150);
-        $this->validateChars('tenant_address');
-
-        $this->validateLength('tenant_email', 70);
-        $this->validateEmail('tenant_email');
-
-        $this->validatePhoneNumber('tenant_phone_number');
-
-        $this->validateAccNumber('tenant_account');
-
-        if ($this->errors) {
-
-            $this->data['errors'] = $this->errors;
-            $this->data['success'] = false;
-        } else {
-            $this->data['success'] = true;
-        }
-
-    }
-
-
-
-    /**
-     * Validates data from any of new admin modal window form .
-     */
-    public function validateModalNewAdmin(){
-
-        $this->validateValue('adminName');
-        $this->validateLength('adminName', 50);
-        $this->validateChars('adminName');
-
-        $this->validatePhoneNumber('adminPhone');
-
-        $this->validateLength('adminEmail', 70);
-        $this->validateEmail('adminEmail');
-
-        $this->validateLength('adminTechname', 50);
-        $this->validateChars('adminTechname');
-
-        $this->validatePhoneNumber('adminTechphone');
-
-        $this->validateLength('adminTechemail', 70);
-        $this->validateEmail('adminTechemail');
-
-        $this->validateLength('adminEmail', 70);
-        $this->validateEmail('adminEmail');
-
-        $this->validateLength('adminAccname', 50);
-        $this->validateChars('adminAccname');
-
-        $this->validatePhoneNumber('adminAccphone');
-
-        $this->validateLength('adminAccemail', 70);
-        $this->validateEmail('adminAccemail');
-
-
-        if ($this->errors) {
-            $this->data['errors'] = $this->errors;
-            $this->data['success'] = false;
-        } else {
-            $this->data['success'] = true;
-        }
-
-    }
-
     public function validatePost(){
         $this->validateValue('post_title');
         $this->validateLength('post_title', 80);
@@ -1366,26 +1236,6 @@ class Validation extends AppModel {
         }
     }
 
-
-    /**
-     *
-     * Validate if telephone number address has valid format
-     * Allowed formats:
-     * +xxx xxx xxx xxx
-     * xxx xxx xxx
-     * +xxxxxxxxxxxx
-     * xxxxxxxxx
-     *
-     * @param string $name The key of phone number value.
-     */
-    public function validatePhoneNumber(string $name){
-        if (!empty($this->attributes[$name])) {
-            if (!preg_match('~^\+?[0-9]{0,3}[ ]?[0-9]{3}[ ]?[0-9]{3}[ ]?[0-9]{3}$~', $this->attributes[$name] )){
-                $this->errors[$name] = "{$this->desc[$name]} musí byt ve správním formátu!'";
-            }
-
-        }
-    }
 
     /**
      * Compares two attribute values to ensure the first is less than the second.
