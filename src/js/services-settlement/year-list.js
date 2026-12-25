@@ -1,10 +1,14 @@
 $(document).ready(function() {
-    $('.select-list-rent-date-year').select2({
+    const yearSelect = $('.select-list-rent-date-year');
+
+    if (!yearSelect.length) {
+        return;
+    }
+
+    yearSelect.select2({
         placeholder: "Zvolte rok",
         minimumResultsForSearch: -1,
-        //sorter: data => data.sort((a, b) => a.text.localeCompare(b.text))
     });
-
 
     $.ajax({
         type: "GET",
@@ -12,14 +16,14 @@ $(document).ready(function() {
         dataType: "json",
         encode: true,
     })
-    .done(function (data) {
-        let countCalculationType = data.length;
-        for (let j = 0; j < countCalculationType; j++) {
-            if (data[j] !== $('.select-list-rent-date-year').val()) {
-                $('.select-list-rent-date-year').append(
-                    '<option value="' + data[j] + '">' + data[j] + '</option>');
+    .done(function (years) {
+        const selectedYear = yearSelect.val(); // already rendered as an option when editing
+
+        years.forEach(function (year) {
+            if (String(year) !== selectedYear) {
+                yearSelect.append(new Option(year, year));
             }
-        }
+        });
     })
 
 })

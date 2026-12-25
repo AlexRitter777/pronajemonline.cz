@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\Enums\SettlementType;
 use app\Support\Account;
 use pronajem\base\Controller;
 use RedBeanPHP\R;
@@ -28,6 +29,15 @@ class DashboardController extends Controller
             'Univerzalní vyúčtování' => 'universalcalc',
         ];
 
+        $settlementTypes = [
+            'servicescalc' => SettlementType::SERVICES,
+            'easyservicescalc' => SettlementType::EASY_SERVICES,
+            'electrocalc' => SettlementType::ELECTRO,
+            'depositcalc' => SettlementType::DEPOSIT,
+            'totalcalc' => SettlementType::TOTAL,
+            'universalcalc' => SettlementType::UNIVERSAL,
+        ];
+
         $calculations = $accountModel->createCalculationsBatch($calcTypes, $userID);
 
         //Count records from all tables
@@ -39,7 +49,7 @@ class DashboardController extends Controller
         $count['elsupplier'] = R::count('elsupplier', "user_id=?", [$userID]);
 
 
-        $this->set(compact('calculations', 'calcTypes', 'count'));
+        $this->set(compact('calculations', 'calcTypes', 'settlementTypes', 'count'));
     }
 
 }

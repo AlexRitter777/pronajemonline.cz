@@ -98,7 +98,7 @@ final readonly class ServicesSettlementData implements SettlementData
         );
     }
 
-    public static function fromDataBase(array $data): self
+    public static function fromDatabase(array $data): self
     {
         return new self(
             landlordName:           $data['landlord_name'],
@@ -128,7 +128,7 @@ final readonly class ServicesSettlementData implements SettlementData
             coldWaterPrice:         self::toFloat($data['cold_water_price'] ?? null),
             coldForHotWaterPrice:   self::toFloat($data['cold_for_hot_water_price'] ?? null),
             heatingPrice:           self::toFloat($data['heating_price'] ?? null),
-            changedHeatingCosts:     self::toFloat($data['changed_heating_cost'] ?? null),
+            changedHeatingCosts:     self::toFloat($data['changed_heating_costs'] ?? null),
             heatingYearSum:         self::toFloat($data['heating_year_sum'] ?? null),
             servicesCostCorrection: self::toFloat($data['services_cost_correction'] ?? null),
             hotWaterCorrection:     self::toFloat($data['hot_water_correction'] ?? null),
@@ -179,20 +179,4 @@ final readonly class ServicesSettlementData implements SettlementData
             'advancedPaymentsDesc' => $this->advancedPaymentsDesc,
         ];
     }
-
-
-    /** ^-string -> string[] (meter types, meter numbers, expense types) */
-    private static function explodeField(string $value, string $delimiter = '^'): array
-    {
-        $value = trim($value, $delimiter);
-
-        return $value === '' ? [] : explode($delimiter, $value);
-    }
-
-    /** ^-string -> float[] (meter readings, prices, coefficients) */
-    private static function explodeFloats(string $value, string $delimiter = '^'): array
-    {
-        return array_map(self::toFloat(...), self::explodeField($value, $delimiter));
-    }
-
 }

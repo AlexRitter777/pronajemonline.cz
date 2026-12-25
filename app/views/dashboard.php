@@ -48,8 +48,8 @@
 
     <h4 class="dashboard-calc-title">Rychlé vyúčtování</h4>
     <div class="dashboard-calculations-container">
-        <a class="new-dashboard-btn" href="user/calculations/services-form"><i class="far fa-file-alt"></i> <span>Vyúčtování služeb</span></a>
-        <a class="new-dashboard-btn" href="user/calculations/easy-services-form"><i class="far fa-file-alt"></i> <span>Zjednodušené vyúčtování</span></a>
+        <a class="new-dashboard-btn" href="settlements/create?type=services"><i class="far fa-file-alt"></i> <span>Vyúčtování služeb</span></a>
+        <a class="new-dashboard-btn" href="settlements/create?type=simple-services"><i class="far fa-file-alt"></i> <span>Zjednodušené vyúčtování</span></a>
         <a class="new-dashboard-btn" href="user/calculations/deposit-form"><i class="far fa-file-alt"></i> <span>Vyúčtování kauce</span></a>
     </div>
 
@@ -63,7 +63,6 @@
                 <h5 class="dashboard-calc-subtitle"><?= $name; ?></h5>
                 <table class="calculations-dashboard-table account-table" border="0">
                     <tr class="row-1">
-                        <th class="col-1">Název</th>
                         <th class="col-2">Nemovitost</th>
                         <th class="col-3">Nájemník</th>
                         <th class="col-4">Období</th>
@@ -71,15 +70,15 @@
                         <th class="col-6">Změněno</th>
                     </tr>
 
+                    <?php $type = $settlementTypes[$calcTypes[$name]]; ?>
                     <?php foreach ($calculation as $calc): ?>
-                    <tr class="row-click" data-href="/applications/<?=$calcTypes[$name]; ?>?calculation_id=<?=$calc->id;?>">
-                        <td class="col-1"><?= $calc->calculation_name; ?></td>
+                    <tr class="row-click" data-href="/settlements<?= $type->isImplemented() ? "/{$calc->id}" : ''; ?>?type=<?= $type->value; ?>">
                         <td class="col-2"><?= $calc->property_address; ?></td>
                         <td class="col-3"><?= $calc->tenant_name; ?></td>
                         <?php if($calcTypes[$name] === 'depositcalc'): ?>
                             <td class="col-4"><?= date("d.m.Y", strtotime($calc->contract_start_date)) . ' - ' . date("d.m.Y", strtotime($calc->contract_finish_date));?></td>
                         <?php elseif($calcTypes[$name] === 'easyservicescalc'): ?>
-                            <td class="col-4"><?= date("Y", strtotime($calc->rent_year_date));?></td>
+                            <td class="col-4"><?= $calc->rent_year_date; ?></td>
                         <?php elseif($calcTypes[$name] === 'totalcalc'): ?>
                             <td class="col-4">-</td>
                         <?php else: ?>
@@ -90,7 +89,7 @@
                     </tr>
                     <?php endforeach; ?>
                 </table>
-                <div class="more-calc-btn"><a class="show-more-btn" href="/user/calculations?calc_type=<?= $calcTypes[$name];?>">Ukázat vše</a></div>
+                <div class="more-calc-btn"><a class="show-more-btn" href="/settlements?type=<?= $type->value; ?>">Ukázat vše</a></div>
             </div>
             <?php endif; ?>
         <?php endforeach; ?>

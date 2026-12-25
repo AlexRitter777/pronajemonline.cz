@@ -133,7 +133,7 @@ class SettlementController extends Controller
         $result = $calculator->calculate($settlementData);
 
         $id = $this->saveCalculationService
-            ->saveCalculation($forSaving, $result->balance, $userID);
+            ->saveCalculation($this->{$settlementType->entity()}, $forSaving, $result->balance, $userID);
 
         redirect('/settlements/' . $id . '?type=' . $settlementType->value);
 
@@ -182,6 +182,7 @@ class SettlementController extends Controller
         $result = $calculator->calculate($settlementData);
 
         $updatedId = $this->saveCalculationService->updateCalculation(
+            $this->{$settlementType->entity()},
             $settlementData->toArray(),
             $result->balance,
             $settlementId,
@@ -240,9 +241,9 @@ class SettlementController extends Controller
 
         if($recordDeleted){
             flash('success', 'Vyúčtování bylo úspěšně smazáno.', 'success');
-            redirect('/settlements?calc_type=' . $settlementTypeEnum->value);
+            redirect('/settlements?type=' . $settlementTypeEnum->value);
         } else {
-            flash('error', 'Nepodařilo se najít pronajímatele!', 'error');
+            flash('error', 'Nepodařilo se najít vyúčtování!', 'error');
             redirect();
         }
 

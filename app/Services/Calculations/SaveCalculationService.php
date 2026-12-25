@@ -5,16 +5,12 @@ declare(strict_types=1);
 namespace app\Services\Calculations;
 
 
-use app\Models\ServicesSettlement;
-use DI\Attribute\Inject;
+use pronajem\base\Model;
 
 final class SaveCalculationService
 {
 
-    #[Inject]
-    private readonly ServicesSettlement $servicescalc;
-
-    public function saveCalculation(array $data, float $result, int $userId)
+    public function saveCalculation(Model $model, array $data, float $result, int $userId)
     {
 
         $prepared = $this->prepareData($data);
@@ -24,13 +20,13 @@ final class SaveCalculationService
         $prepared['result'] = $result;
         $prepared['user_id'] = $userId;
 
-        return $this->servicescalc->saveAll($prepared);
+        return $model->saveAll($prepared);
 
     }
 
-    public function updateCalculation(array $data, float $result, int $id, int $userId): ?int
+    public function updateCalculation(Model $model, array $data, float $result, int $id, int $userId): ?int
     {
-        $record = $this->servicescalc->getOneRecordById((string) $id, $userId);
+        $record = $model->getOneRecordById((string) $id, $userId);
 
         if ($record === null) {
             return null;
@@ -40,7 +36,7 @@ final class SaveCalculationService
         $prepared['updated_at'] = date('Y-m-d H:i:s');
         $prepared['result'] = $result;
 
-        return $this->servicescalc->updateAll($prepared, $record);
+        return $model->updateAll($prepared, $record);
     }
 
     private function prepareData(array $data): array

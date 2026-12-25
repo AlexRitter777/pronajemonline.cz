@@ -164,8 +164,9 @@ abstract class Calculator
             $advancedPayments = 0;
         }
 
-        $diff = $advancedPayments - $totalCosts;
-        $result['value'] = round($diff,2);
+        // Round first: float noise must not turn a settled account into an arrears one
+        $diff = round($advancedPayments - $totalCosts, 2);
+        $result['value'] = $diff;
 
         if($diff > 0) {
 

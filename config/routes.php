@@ -476,6 +476,13 @@ $router->add('ajax/validation/services', [
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
 ]);
 
+$router->add('ajax/validation/easyservices', [
+    'controller' => FormValidatorController::class,
+    'action' => 'easyservicesvalidationAction',
+    'view' => null,
+    'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
+]);
+
 
 
 //Tenants

@@ -29,7 +29,7 @@ $(document).ready(function () {
                 '<div class="add_field" id="' + (x + len) + '">'+
                 '<select name="pausalniNaklad[]" class="select-list" id="test' + (x + len) + '" style="width: 55%">'+
                 '</select>' +
-                '<input type="number" class="right-field" name="servicesCost[]" id="servicesCost' + (x + len) + '" step="any" placeholder="Zadejte častku" />'+
+                '<input type="number" class="right-field" name="servicesCost[]" id="servicesCost' + (x + len) + '" step="any" placeholder="Zadejte částku" />'+
                 '<a href="#" class="remove_field">'+
                 '<svg class="icon_minus">'+
                 '<use xlink: href = "#minus" >' +
@@ -38,7 +38,7 @@ $(document).ready(function () {
                 '<span class = "icon_title">Odebrat</span>'+
                 '</a></div>'
             );
-            $('#test' + (x + len)).load('/ajax/settlements/get-services-options-list?=' + searchParams.get('type'));//new route get html
+            $('#test' + (x + len)).load('/ajax/settlements/get-services-options-list?type=' + encodeURIComponent(searchParams.get('type') ?? ''));//new route get html
         }
         // Hide add button if max fields reached
         if ((x + len) == max_fields){

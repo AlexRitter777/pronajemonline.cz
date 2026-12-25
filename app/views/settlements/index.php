@@ -108,7 +108,12 @@
     <?php endif;?>
 
     <div class="more-calc-btn">
-        <a class="new-entity-button" href="#">Nové <?= lcfirst($settlementType->label()); ?></a>
+        <?php // Types without a form yet lead to the list of available settlements
+        $newSettlementUrl = $settlementType->isImplemented()
+            ? "/settlements/create?type={$settlementType->value}"
+            : '/settlements/new';
+        ?>
+        <a class="new-entity-button" href="<?= $newSettlementUrl; ?>">Nové <?= lcfirst($settlementType->label()); ?></a>
     </div>
 
     <?php //debug($servicesCalculations); ?>

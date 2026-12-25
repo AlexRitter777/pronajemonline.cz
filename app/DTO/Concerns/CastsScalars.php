@@ -30,4 +30,18 @@ trait CastsScalars
     {
         return array_map(static fn($v) => self::toFloat($v), $values);
     }
+
+    /** ^-string -> string[] (meter types, meter numbers, expense types) */
+    protected static function explodeField(string $value, string $delimiter = '^'): array
+    {
+        $value = trim($value, $delimiter);
+
+        return $value === '' ? [] : explode($delimiter, $value);
+    }
+
+    /** ^-string -> float[] (meter readings, prices, coefficients) */
+    protected static function explodeFloats(string $value, string $delimiter = '^'): array
+    {
+        return array_map(self::toFloat(...), self::explodeField($value, $delimiter));
+    }
 }

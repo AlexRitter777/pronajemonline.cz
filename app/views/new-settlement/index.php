@@ -15,7 +15,7 @@
         </div>
 
         <div class="app-block">
-            <a href="settlements/create?form_type=easyservicescalc">
+            <a href="settlements/create?type=simple-services">
                 <p class="app-block-title">Zjednodušené vyúčtování služeb</p>
                 <p class="app-block-desc"> Umožňuje plnou nebo částečnou přefakturaci nákladů na služby spojené s užíváním bytu za celý kalendářní rok.<span class="calc-hidden"> Stačí zadat základní údaje z vyúčtování služeb od správce domu, o zbytek se postará výpočet.</span></p>
             </a>

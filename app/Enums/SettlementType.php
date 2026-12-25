@@ -50,7 +50,7 @@ enum SettlementType : string
     public function data() : string
     {
         return match ($this) {
-            self::EASY_SERVICES => 'simpleSettlementData',
+            self::EASY_SERVICES => 'SimpleServicesSettlementData',
 
             self::SERVICES => 'ServicesSettlementData',
 
@@ -66,6 +66,15 @@ enum SettlementType : string
     }
 
 
+
+    /** Whether the type already has its form, calculator and result page in /settlements. */
+    public function isImplemented(): bool
+    {
+        return match ($this) {
+            self::SERVICES, self::EASY_SERVICES => true,
+            default => false,
+        };
+    }
 
     public static function options(): array
     {

@@ -12,19 +12,10 @@ class ServicesListController extends Controller
     #[Inject]
     private Services $services;
 
-
     public function getServicesList() : never
     {
 
-        if(isset($_GET['form_type'])){
-            $formType = $_GET['form_type'];;
-        } else {
-            $formType = 'servicescalc';
-        }
-        $list = match ($formType) {
-            'easyservicescalc' => $this->services->getServicesAndUtilities(),
-            'servicescalc', 'default' => $this->services->getServices()
-        };
+        $list = $this->services->getServicesForType($_GET['type'] ?? null);
 
         echo json_encode($list);
         exit();

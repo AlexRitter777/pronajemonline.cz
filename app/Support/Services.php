@@ -2,6 +2,8 @@
 
 namespace app\Support;
 
+use app\Enums\SettlementType;
+
 class Services
 {
     private array $services;
@@ -58,6 +60,17 @@ class Services
             $this->services['services'],
             $this->services['utilities']
         );
+    }
+
+    /**
+     * Expenses offered for the given settlement type. The simplified settlement has no meters,
+     * so water and heating are entered there as ordinary expenses.
+     */
+    public function getServicesForType(?string $type) : array
+    {
+        return SettlementType::tryFrom($type ?? '') === SettlementType::EASY_SERVICES
+            ? $this->getServicesAndUtilities()
+            : $this->getServices();
     }
 
     public function getServices() {

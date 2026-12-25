@@ -16,6 +16,7 @@ import "./services-settlement/reading-sources.js"
 import "./services-settlement/heating-coefficient.js"
 import "./services-settlement/heating-correction.js"
 import "./services-settlement/expenses-correction.js"
+import "./services-settlement/year-list.js"
 import "./tooltips.js";
 
 

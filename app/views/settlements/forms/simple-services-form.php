@@ -35,7 +35,7 @@
     <h1 class="title">Zjednodušené vyúčtování služeb spojených s užíváním bytu </h1>
 
 
-    <form method="POST" class="form calculation-form" name="easyservices" action="/applications/services-calc">
+    <form method="POST" class="form calculation-form" name="easyservices" action="<?= htmlspecialchars($formAction, ENT_QUOTES, 'UTF-8') ?>">
 
         <?php require_once APP . "/views/Includes/common_calc_data.php"; ?>
 
@@ -48,12 +48,12 @@
             <label for="adminName" class="label_text">Název firmy, vykonávající správu domu</label><br />
             <?php if(is_user_logged_in()): ?>
                 <div class="select-wrapper">
-                    <select name="adminName" id="adminName" class="field-1 select-admin select-ajax input-admin-list" data-entity="admin">
-                        <option value="<?= $data['adminName'] ?? '';?>"><?= $data['adminName'] ?? '';?></option>
+                    <select name="adminName" id="adminName" class="field-1 select-admin input-admin-list" data-entity="admin">
+                        <option value="<?= htmlspecialchars((string) ($data['adminName'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($data['adminName'] ?? ''), ENT_QUOTES, 'UTF-8') ?></option>
                     </select>
                 </div>
             <?php else: ?>
-                <input type="text" name="adminName" id="adminName" class="field-1" maxlength="75" autocomplete="on" value="<?= $data['adminName'] ?? '' ?>">
+                <input type="text" name="adminName" id="adminName" class="field-1" maxlength="75" autocomplete="on" value="<?= htmlspecialchars((string) ($data['adminName'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
             <?php endif;?>
         </div>
         <!--End Správce-->
@@ -64,14 +64,19 @@
 
             <div class="text-help">
                 <h3 class="calculation-subtitle">Vyúčtování zpracováno za období:</h3>
-                <svg class="icon_help help-right-text" data-hint="#real-hint-2">
-                    <use xlink: href="#help"></use>
-                </svg>
+                <div style="position: relative;">
+                    <svg class="icon_help help-right-text" data-hint="#real-hint-2">
+                        <use xlink: href="#help"></use>
+                    </svg>
+                    <div id="real-hint-2" class="real-hint">
+                        <span>Vyberte rok, za který má být zpracováno vyúčtování. Pokud potřebujete zpracovat vyúčtování za část roku, použijte prosím Vyúčtování služeb.</span>
+                    </div>
+                </div>
             </div>
             <div class="origins">
-                <label class="label_text">Období, za které se zpracovává vyúčtovaní *</label>
+                <label class="label_text">Období, za které se zpracovává vyúčtování *</label>
                 <select name="rentYearDate" class="select-list-rent-date-year" id="rentYearDate" style="width: 32.5%">
-                    <option value="<?= $data['rentYearDate'] ?? '';?>"><?= $data['rentYearDate'] ?? '';?></option>
+                    <option value="<?= htmlspecialchars((string) ($data['rentYearDate'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($data['rentYearDate'] ?? ''), ENT_QUOTES, 'UTF-8') ?></option>
                 </select>
             </div>
         </div>
@@ -81,19 +86,22 @@
         <div class="form-service-charges-group">
             <h2 class="calculation-title">VI. Náklady na služby a správu domu </h2>
 
-            <label class="label_text text-help" id="label_text">
+            <label class="label_text text-help" id="label_text" style="position: relative;">
                 <span>Vyberte náklad a zadejte částku *</span>
-                <svg class="icon_help help-right-text" data-hint="#real-hint-4">
+                <svg class="icon_help help-right-text" data-hint="#real-hint-3">
                     <use xlink: href="#help"></use>
                 </svg>
+                <div id="real-hint-3" class="real-hint">
+                    <span>Vyberte náklady k přefakturaci nájemníkovi, jejichž seznam naleznete ve vyúčtování správce. Typ nákladů, které mají být přefakturovány, by měl být specifikován v nájemní smlouvě. Pokud nájemní smlouva takové specifikace neobsahuje, postupujte podle předpisů občanského zákoníku.</span>
+                </div>
             </label>
 
             <div class="add_input_fields">
                 <div class="add_field first-field">
                     <select name="pausalniNaklad[]" class="select-list" id="test1" style="width: 55%">
-                        <option value="<?=$data['pausalniNaklad'][0] ?? ''; ?>"><?=$data['pausalniNaklad'][0] ?? ''; ?></option>
+                        <option value="<?= htmlspecialchars((string) ($data['pausalniNaklad'][0] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($data['pausalniNaklad'][0] ?? ''), ENT_QUOTES, 'UTF-8') ?></option>
                     </select>
-                    <input type="number" class="right-field" name="servicesCost[]" id="servicesCost1" step="any" placeholder="Zadejte častku" value="<?=$data['servicesCost'][0] ?? '' ?>" />
+                    <input type="number" class="right-field" name="servicesCost[]" id="servicesCost1" step="any" placeholder="Zadejte částku" value="<?= htmlspecialchars((string) ($data['servicesCost'][0] ?? ''), ENT_QUOTES, 'UTF-8') ?>" />
                 </div>
                 <!-- /.add_field first-field-->
                 <?php if(isset($data['pausalniNaklad'])): ?>
@@ -102,9 +110,9 @@
 
                             <div class="add_field costs_added_after" id="<?= ($i+1)?>">
                                 <select name="pausalniNaklad[]" class="added-content select-list" id="test<?= ($i+1)?>" style="width: 55%">
-                                    <option value="<?=$data['pausalniNaklad'][$i]; ?>"><?=$data['pausalniNaklad'][$i]; ?></option>
+                                    <option value="<?= htmlspecialchars((string) ($data['pausalniNaklad'][$i] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($data['pausalniNaklad'][$i] ?? ''), ENT_QUOTES, 'UTF-8') ?></option>
                                 </select>
-                                <input type="number" class="right-field" name="servicesCost[]" id="servicesCost<?= ($i+1)?>" step="any" placeholder="Zadejte častku" value="<?=$data['servicesCost'][$i]; ?>"/>
+                                <input type="number" class="right-field" name="servicesCost[]" id="servicesCost<?= ($i+1)?>" step="any" placeholder="Zadejte částku" value="<?= htmlspecialchars((string) ($data['servicesCost'][$i] ?? ''), ENT_QUOTES, 'UTF-8') ?>"/>
                                 <a href="#" class="remove_field">
                                     <svg class="icon_minus">
                                         <use xlink: href = "#minus" ></use >
@@ -134,13 +142,13 @@
 
             <div class="zalohy">
                 <div class="zalohy_label">
-                    <label for="advancedPayments" class="label_text">Součet zaloh za služby, zaplacených najmeníkem v ramcích učtovácího období</label>
+                    <label for="advancedPayments" class="label_text">Součet záloh na služby zaplacených nájemníkem za účtovací období</label>
                 </div>
-                <input type="number" class="field field-slozky" id="advancedPayments" name="advancedPayments" step="any" placeholder="Zadejte součet záloh" value="<?= $data['advancedPayments'] ?? ''; ?>" />
+                <input type="number" class="field field-slozky" id="advancedPayments" name="advancedPayments" step="any" placeholder="Zadejte součet záloh" value="<?= htmlspecialchars((string) ($data['advancedPayments'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" />
             </div>
 
-            <label for="advancedPaymentsDesc" class="label_text">Uhrazené zálohy – komentář </label><br />
-            <input type="text" name="advancedPaymentsDesc" id="advancedPaymentsDesc" class="field-1" maxlength="75" placeholder="Např. Leden 2020 - Červen 2020 - 2000 Kč" value="<?=$data['advancedPaymentsDesc'] ?? ''?>"><br />
+            <label for="advancedPaymentsDesc" class="label_text">Uhrazené zálohy – poznámka </label><br />
+            <input type="text" name="advancedPaymentsDesc" id="advancedPaymentsDesc" class="field-1" maxlength="75" placeholder="Např. Leden 2020 - Červen 2020 - 2000 Kč" value="<?= htmlspecialchars((string) ($data['advancedPaymentsDesc'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><br />
         </div>
         <!--End Zálohy-->
 
@@ -152,17 +160,19 @@
 
         <!--Buttons-->
         <div class="submit_button_div">
-            <input type="submit" class="form-btn btn-submit btn-calc-submit" id="btn_submit" value="Spočítat" />
-            <input type="button" class="form-btn btn-reset" id="btn_clear" value="Vymazat" />
+            <input type="submit" class="form-btn btn-submit btn-calc-submit" id="btn_submit" value="<?= $isEdit ? 'Uložit změny' : 'Spočítat' ?>" />
+            <?php if($isEdit): ?>
+                <a class="form-btn btn-reset" href="/settlements/<?= $settlementId ?>?type=<?= $formType ?>">Zpět</a>
+            <?php else: ?>
+                <input type="button" class="form-btn btn-reset" id="btn_clear" value="Vymazat" />
+            <?php endif; ?>
         </div>
         <!--End Buttons-->
-        <input type="hidden" name="calculationName" value="<?= $data['calculationName'] ?? '';?>">
-        <input type="hidden" name="id" value="<?= $data['calculationId'] ?? '';?>">
 
+        <input type="hidden" name="formType" value="<?= $formType ?>">
+        <?= $tokenInput ?>
     </form>
 </div>
-
-<?php require_once APP . "/views/Short_hints/easyservices_hints.php"; ?>
 
 <template id="admin-modal">
     <?php include APP . '/views/modal_templates/admin.php'; ?>
