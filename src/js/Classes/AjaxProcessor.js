@@ -102,33 +102,11 @@ export class AjaxProcessor {
 
     }
 
-    async userCheckLoginAndPassword(userEmail, userPassword) {
+    async changeUserPassword(password, new_password, new_password_repeat){
 
-        return  await this.sendAjax('/validator/authorization-validation', {userEmail, userPassword});
-
-
-    }
-
-    async userCheckNewPasswordMatch(userPassword, userPasswordRepeat) {
-
-        return  await this.sendAjax('/validator/change-password-validation', {userPassword, userPasswordRepeat});
+        return  await this.sendAjax('/user/change-password-ajax', {password, new_password, new_password_repeat});
 
     }
-
-    async compareOldAndNewPasswords(userPasswordOld, userPasswordNew) {
-
-        return  await this.sendAjax('/validator/old-and-new-passwords-validation', {userPasswordOld, userPasswordNew});
-
-    }
-
-    async changeUserPassword(current_password, new_password){
-
-        return  await this.sendAjax('/user/change-password-ajax', {current_password, new_password});
-
-
-    }
-
-
 
     sendAjax(url, data){
 

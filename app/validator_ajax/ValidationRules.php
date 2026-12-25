@@ -170,16 +170,6 @@ class ValidationRules
         ],
 
 
-        'settings' => [
-
-            'user_name' => [
-                'required',
-                'max_length:20',
-                'chars',
-            ]
-
-        ],
-
         'change-password' => [
 
             'password' => [

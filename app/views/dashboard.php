@@ -7,19 +7,19 @@
         <div class="account-item-container">
             <div class="account-item">
                 <p class="account-item-title">Pronajímatele:</p>
-                <a class="account-item-count" href="/user/landlords"><?=$count['landlord']?></a>
+                <a class="account-item-count" href="/landlords"><?=$count['landlord']?></a>
             </div>
         </div>
         <div class="account-item-container">
             <div class="account-item">
                 <p class="account-item-title">Nájemníci:</p>
-                <a class="account-item-count" href="/user/tenants"><?=$count['tenant']?></a>
+                <a class="account-item-count" href="/tenants"><?=$count['tenant']?></a>
             </div>
         </div>
         <div class="account-item-container">
             <div class="account-item">
                 <p class="account-item-title">Nemovitosti:</p>
-                <a class="account-item-count" href="/user/properties"><?=$count['property']?></a>
+                <a class="account-item-count" href="/properties"><?=$count['property']?></a>
             </div>
         </div>
         <div class="account-item-container">
@@ -38,10 +38,10 @@
 
     <h4 class="dashboard-calc-title">Výtvořit</h4>
     <div class="dashboard-buttons-container">
-        <a class="new-dashboard-btn" href=""><i class="far fa-file-alt"></i> <span>Vyúčtování</span></a>
-        <a class="new-dashboard-btn" href="user/properties/add"><i class="far fa-building"></i> <span>Nemovitost</span></a>
-        <a class="new-dashboard-btn" href="user/tenants/add"><i class="far fa-user"></i> <span>Nájemník</span></a>
-        <a class="new-dashboard-btn" href="user/landlords/create"><i class="fa-regular fa-circle-user"></i> <span>Pronájímatel</span></a>
+        <a class="new-dashboard-btn" href="settlements/new"><i class="far fa-file-alt"></i> <span>Vyúčtování</span></a>
+        <a class="new-dashboard-btn" href="properties/create"><i class="far fa-building"></i> <span>Nemovitost</span></a>
+        <a class="new-dashboard-btn" href="tenants/create"><i class="far fa-user"></i> <span>Nájemník</span></a>
+        <a class="new-dashboard-btn" href="landlords/create"><i class="fa-regular fa-circle-user"></i> <span>Pronájímatel</span></a>
         <a class="new-dashboard-btn" href="admins/create"><i class="fa-regular fa-handshake"></i> <span>Správce</span></a>
 
     </div>

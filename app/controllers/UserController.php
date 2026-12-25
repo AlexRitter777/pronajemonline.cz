@@ -370,17 +370,28 @@ class UserController extends Controller
     {
 
         $userId = $_SESSION['user_id'];
-        $currentPassword = $_POST['current_password'] ?? '';
+        $currentPassword = $_POST['password'] ?? '';
         $newPassword = $_POST['new_password'] ?? '';
+        $newPasswordRepeat = $_POST['new_password_repeat'] ?? '';
 
         $user = new User();
         $currentUser = $user->findUserById($userId);
 
-        if (!$currentUser
-            || strlen($newPassword) < 8
-            || !$user->checkUserPassword($currentUser->email, $currentPassword)
-        ) {
-            echo json_encode(['success' => false]);
+        // Keys are ids of the form fields
+        $errors = [];
+
+        if (!$user->checkUserPassword($currentUser->email, $currentPassword)) {
+            $errors['password'] = 'Zadali jste nesprávné stávající heslo!';
+        } elseif (mb_strlen($newPassword) < 8 || mb_strlen($newPassword) > 50) {
+            $errors['new_password'] = 'Nové heslo musí mít 8 až 50 znaků!';
+        } elseif ($newPassword !== $newPasswordRepeat) {
+            $errors['new_password_repeat'] = 'Zadaná nová hesla musí být stejná!';
+        } elseif ($newPassword === $currentPassword) {
+            $errors['new_password'] = 'Nové heslo se musí lišit od stávajícího!';
+        }
+
+        if ($errors) {
+            echo json_encode(['success' => false, 'errors' => $errors]);
             die();
         }
 

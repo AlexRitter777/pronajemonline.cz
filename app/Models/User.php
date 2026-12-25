@@ -437,6 +437,19 @@ class User extends AppModel
     }
 
 
+    public function changeUserName(int $userId, string $userName)
+    {
+        $user = R::findOne('users', 'id = ?', [$userId]);
+
+        if (!$user) {
+            return false;
+        }
+
+        $user->username = $userName;
+        return R::store($user);
+    }
+
+
     public function changePassword(int $userId, string $newPassword)
     {
         $user = R::findOne('users', 'id = ?', [$userId]);

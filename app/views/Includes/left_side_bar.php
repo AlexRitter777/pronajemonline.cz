@@ -48,8 +48,8 @@
         <li><a href="settings" class="user-item-title"><i class="fa-solid fa-gear"></i> Nastavení</a></li>
         <li><button type="submit" form="logout-form" class="logout-button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Odhlásit se</button></li>
 
-        <li style="border-top: solid 1px #C9EED2; padding-top: 30px; margin-top: 20px"><a href="user/settings" class="user-item-title"><i class="fa-regular fa-file-word"></i> Šablony</a></li>
-        <li><a href="settings" class="user-item-title"><i class="fa-solid fa-book"></i> Dokumentace</a></li>
-        <li><a href="settings" class="user-item-title"><i class="fa-regular fa-circle-question"></i> Podpora</a></li>
+        <li x-data style="border-top: solid 1px #C9EED2; padding-top: 30px; margin-top: 20px"><a href="#" @click.prevent class="user-item-title"><i class="fa-regular fa-file-word"></i> Šablony</a></li>
+        <li x-data><a href="#" @click.prevent class="user-item-title"><i class="fa-solid fa-book"></i> Dokumentace</a></li>
+        <li x-data><a href="#" @click.prevent class="user-item-title"><i class="fa-regular fa-circle-question"></i> Podpora</a></li>
 
     </ul>

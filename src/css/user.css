@@ -1740,9 +1740,14 @@ table{
 
 /*--------------------Account settings--------------------------------*/
 
-.change_password {
+.change_password,
+.change_password:hover {
+    width: auto;
     margin: 0;
+    padding: 6px 12px;
     font-weight: normal;
+    color: #fff;
+    text-decoration: none;
     background-color: var(--color-accent);
     border: 2px solid var(--color-accent);
 

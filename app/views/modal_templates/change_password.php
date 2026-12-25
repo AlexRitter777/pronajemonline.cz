@@ -1,4 +1,4 @@
-<!--Login modal window template-->
+<!--Change password modal window template-->
 
 <div id="modal-opacity">
 
@@ -34,7 +34,7 @@
             <div class="errors_field user_errors_field modal_errors_field"></div>
 
             <div class="modal_buttons">
-                <input type="submit"  class="submit_button submit_button_modal modal-change-password" id="" data-user_email="<?=$_SESSION['useremail'];?>" value="Uložit">
+                <input type="submit"  class="submit_button submit_button_modal modal-change-password" id="" value="Uložit">
                 <button type="button"  class="submit_button_refresh submit_button_refresh_modal">Zrušit</button>
             </div>
         </form>

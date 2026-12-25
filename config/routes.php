@@ -21,6 +21,7 @@ use app\controllers\LandlordsController;
 use app\controllers\LogoutController;
 use app\controllers\NewSettlementController;
 use app\controllers\PropertiesController;
+use app\controllers\SettingsController;
 use app\controllers\SettlementController;
 use app\controllers\AdminsController;
 use app\controllers\ElsuppliersController;
@@ -44,7 +45,6 @@ use app\Middleware\PostMiddleware;
 
 
 //$router->add('^calculations$', ['controller' => 'Calculations', 'action' => 'index', 'prefix' => 'User']);
-$router->add('^settings$', ['controller' => 'Settings', 'action' => 'index', 'prefix' => 'User']);
 $router->add('^error$', ['controller' => 'Error', 'action' => 'index', 'prefix' => 'User']);
 
 
@@ -238,6 +238,21 @@ $router->add('activation-result', [
     'action' => 'activationResult',
     'view' => 'auth/activation-result',
     'middleware' => [ Guest::class ],
+]);
+
+//Settings
+$router->add('settings', [
+    'controller' => SettingsController::class,
+    'action' => 'index',
+    'view' => 'settings/index',
+    'middleware' => [ Auth::class ],
+]);
+
+$router->add('settings/update', [
+    'controller' => SettingsController::class,
+    'action' => 'update',
+    'view' => null,
+    'middleware' => [ Auth::class, PostMiddleware::class ],
 ]);
 
 //Password change from the account settings

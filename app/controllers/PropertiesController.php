@@ -35,7 +35,7 @@ class PropertiesController extends Controller {
 
         $this->setMeta('Nemovitosti', 'Seznam nemovitostí');
 
-        $result = $this->property->getPaginatedRecords(10, $userID);
+        $result = $this->property->getPaginatedRecords(10, null, [], $userID);
 
         $properties = $result->records;
         $pagination = $result->pagination;

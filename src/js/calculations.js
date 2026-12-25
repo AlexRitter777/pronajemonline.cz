@@ -276,43 +276,11 @@ $(document).ready(function() {
 
 
 /**
- * Change password from account settings
+ * Change password from account settings, modal window is opened by .btn_open_modal in advanced_form.js
  */
 
 $(document).ready(function () {
 
-    /**
-     * 1. Create Modal window with change password form
-     */
-    $('.change_password').click(async function (e) {
-        e.preventDefault();
-
-        //Get entity (form name) name, modal window title from button data attributes
-        entity = $(this).data('item');
-        let title = $(this).data('title');
-
-        //Get modal window template
-        const modalBox = new ModalBox();
-        let content = await modalBox.getTemplate(entity);
-
-        //Make and open new modal window with JBox
-        modalWindow = new jBox(
-            'Modal', {
-                title: title,
-                content: content,
-                closeOnEsc: false,
-                closeOnClick: false,
-                draggable: 'title',
-            }
-        );
-        modalWindow.setWidth(450);
-        modalWindow.open();
-
-    })
-
-    /**
-     * 2. Change password from user account settings
-     */
     $('body').on('click','.modal-change-password', async function (e) {
 
         e.preventDefault();
@@ -323,88 +291,32 @@ $(document).ready(function () {
         //Start spinner-loader
         loaderSpinnerModalOn();
 
-        //get current User Email form button data attribute
-        let userEmail = $(this).data('user_email');
-
-        /*
-         * 2.1. Inputs validation
-         */
+        // Inputs validation
         const modalValidator = new ModalValidator(this);
-        //modalValidator.getData();//debugging
-        let validationResult = await modalValidator.validate();
-        //console.log('validationResult: ' + validationResult);//Debugging
 
-        /*
-         * 2.2. Check login and password
-         */
-        if(validationResult) {
+        if (await modalValidator.validate()) {
 
-            //get values from form
-            let currentPassword = $('#password').val();
-            let newPassword = $('#new_password').val();
-            let newPasswordRepeat = $('#new_password_repeat').val();
+            const result = await new AjaxProcessor().changeUserPassword(
+                $('#password').val(),
+                $('#new_password').val(),
+                $('#new_password_repeat').val()
+            );
 
-
-            const ajaxProcessor = new AjaxProcessor();
-
-            //Check email and current password
-            let checkPasswordResult = await ajaxProcessor.userCheckLoginAndPassword(userEmail, currentPassword);
-            //console.log(checkPasswordResult); //debugging
-
-            //is not success show message to user
-            if(!checkPasswordResult.success){
-                modalValidator.removeErrorField('password');
-                modalValidator.removeErrorField('new_password');
-                modalValidator.removeErrorField('new_password_repeat');
+            if (!result) {
+                modalValidator.getServerErrorMessage();
+            } else if (!result.success) {
                 modalValidator.insertErrorsArea('modal');
-                modalValidator.getErrorMessage(checkPasswordResult.errors.checkUserPassword);
-                loaderSpinnerModalOff();
-                return;
-            }
-
-            //Check new passwords and new password repeat
-            let passwordsMatchResult = await ajaxProcessor.userCheckNewPasswordMatch(newPassword, newPasswordRepeat)
-            if (!passwordsMatchResult.success){
-                modalValidator.insertErrorsArea('modal');
-                modalValidator.getErrorMessage(passwordsMatchResult.errors.comparePasswords);
-                loaderSpinnerModalOff();
-                return;
-            }
-
-            //Check, if current password is not match to new password
-            let comparePasswordsResult = await ajaxProcessor.compareOldAndNewPasswords(currentPassword, newPassword);
-            if (!comparePasswordsResult.success){
-                modalValidator.insertErrorsArea('modal');
-                modalValidator.getErrorMessage(comparePasswordsResult.errors.oldAndNewPasswords);
-                loaderSpinnerModalOff();
-                return;
-            }
-
-            /*
-             * 2.3. Change password
-             */
-            if(checkPasswordResult.success && passwordsMatchResult.success && comparePasswordsResult.success) {
-
-                let changePasswordResult =  await ajaxProcessor.changeUserPassword(currentPassword,newPassword);
-                //console.log(changePasswordResult);
-                if(!changePasswordResult.success){
-                    modalValidator.insertErrorsArea('modal');
-                    modalValidator.getErrorMessage('Anything was wrong! Please try again later!');
-                    loaderSpinnerModalOff();
-                    return;
-                }
-
+                modalValidator.processValidationResult(result);
+            } else {
                 //Show message to user about the password has been successfully changed
-                $('.change-password-table').remove();
-                $('.modal-change-password').remove();
-                $('.submit_button_refresh_modal').text('OK');
-                $('.change-password-modal').prepend('<p style="text-align: center; font-size: 1.2em;">Vašé heslo bylo úspěšně změněno!</p>')
-
+                $('.change-password-table, .modal-change-password').remove();
+                $('.change-password-modal .submit_button_refresh_modal').text('OK');
+                $('.change-password-modal').prepend('<p class="info_message">Vaše heslo bylo úspěšně změněno!</p>');
             }
-
         }
 
         loaderSpinnerModalOff();
+
     })
 
 })

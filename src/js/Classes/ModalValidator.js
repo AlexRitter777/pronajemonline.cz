@@ -7,7 +7,7 @@ export class ModalValidator{
 
 
     constructor(form) {
-        const $form = $(form);
+        const $form = $(form).closest('form'); // the form itself or an element inside it
         const formName = $form.attr('name'); //form -> attr "name" value
         this.formData = this.getInputEasyValues(formName);
         this.formName = formName;
@@ -88,16 +88,16 @@ export class ModalValidator{
     // }
 
     getFormType(element){
-        return  $(element).parents().closest('form').data('type');
+        return  $(element).closest('form').data('type');
     }
 
     getFormObject(element){
-        return  $($(element).parents().closest('form'));
+        return  $(element).closest('form');
 
     }
 
     getActionPath(element){
-        return $(element).parents().closest('form').prop('action');
+        return $(element).closest('form').prop('action');
     }
 
     /**
