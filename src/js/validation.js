@@ -27,6 +27,11 @@ $(document).ready(function (){
 
     $('.resend-form').on('submit', loaderSpinnerOn);
 
+    // "Vymazat" button: load the page again to drop everything entered in the form
+    $('#btn_clear').on('click', function () {
+        window.location.href = window.location.href;
+    });
+
 })
 
 //loader spinner on/off functions

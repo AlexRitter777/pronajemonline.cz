@@ -35,4 +35,11 @@ Alpine.start();
 
 sidebar();
 
+// Open the record when a row of a list is clicked
+$(document).ready(function () {
+    $('.row-click').on('click', function () {
+        window.location = $(this).data('href');
+    });
+});
+
 console.log('vite is running...')
