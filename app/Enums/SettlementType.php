@@ -60,7 +60,7 @@ enum SettlementType : string
 
             self::UNIVERSAL => 'universalSettlementData',
 
-            self::DEPOSIT => 'depositSettlementData',
+            self::DEPOSIT => 'DepositSettlementData',
         };
 
     }
@@ -71,7 +71,7 @@ enum SettlementType : string
     public function isImplemented(): bool
     {
         return match ($this) {
-            self::SERVICES, self::EASY_SERVICES, self::ELECTRO => true,
+            self::SERVICES, self::EASY_SERVICES, self::ELECTRO, self::DEPOSIT => true,
             default => false,
         };
     }

@@ -695,14 +695,14 @@ export class Validator {
 
     validatedepositForm() {
 
-        this.processResponse('propertyAddress');
+        this.processResponseOrSelect2('propertyAddress');
         this.processResponse('propertyType');
 
-        this.processResponse('landlordName');
+        this.processResponseOrSelect2('landlordName');
         this.processResponse('landlordAddress');
         this.processResponse('accountNumber');
 
-        this.processResponse('tenantName');
+        this.processResponseOrSelect2('tenantName');
         this.processResponse('tenantAddress');
 
         this.processResponse('contractStartDate');

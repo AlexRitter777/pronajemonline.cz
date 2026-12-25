@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DTO;
 
 use app\DTO\Contracts\SettlementData;
+use app\DTO\DepositSettlementData;
 use app\DTO\ElectricitySettlementData;
 use app\DTO\ServicesSettlementData;
 use app\DTO\SettlementDataResolver;
@@ -59,6 +60,26 @@ final class SettlementDataRoundTripTest extends TestCase
         ]);
 
         $this->assertEquals($data, ElectricitySettlementData::fromDatabase($this->toRow($data)));
+    }
+
+    /** Empty dates and descriptions must stay with their own item. */
+    public function test_deposit(): void
+    {
+        $data = DepositSettlementData::fromArray(self::PARTIES + [
+            'contractStartDate' => '2024-01-01', 'contractFinishDate' => '2025-06-30',
+            'rentFinishReason' => 'Výpověď',
+            'depositItems' => ['Vada/poškození', 'Nedoplatek nájemného', 'Jiný přeplatek'],
+            'depositItemsPrice' => ['1500.5', '2000', '300'],
+            'itemsStartDate' => ['', '2025-05-01', ''], 'itemsFinishDate' => ['', '2025-05-31', ''],
+            'damageDesc' => ['Rozbité okno', '', 'Klíče'],
+            'deposit' => '20000.5',
+        ]);
+
+        $restored = DepositSettlementData::fromDatabase($this->toRow($data));
+
+        $this->assertEquals($data, $restored);
+        $this->assertSame(['', '2025-05-01', ''], $restored->itemsStartDate);
+        $this->assertSame(['Rozbité okno', '', 'Klíče'], $restored->damageDesc);
     }
 
     public function test_simple_services_accepts_nullable_columns(): void

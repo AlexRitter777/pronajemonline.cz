@@ -490,6 +490,27 @@ $router->add('ajax/validation/services', [
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
 ]);
 
+$router->add('ajax/settlements/get-deposit-items', [
+    'controller' => app\controllers\Ajax\DepositListsController::class,
+    'action' => 'getItems',
+    'view' => null,
+    'middleware' =>[ Auth::class ],
+]);
+
+$router->add('ajax/settlements/get-rent-finish-reasons', [
+    'controller' => app\controllers\Ajax\DepositListsController::class,
+    'action' => 'getRentFinishReasons',
+    'view' => null,
+    'middleware' =>[ Auth::class ],
+]);
+
+$router->add('ajax/validation/deposit', [
+    'controller' => FormValidatorController::class,
+    'action' => 'depositvalidationAction',
+    'view' => null,
+    'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
+]);
+
 $router->add('ajax/validation/electro', [
     'controller' => FormValidatorController::class,
     'action' => 'electrovalidationAction',

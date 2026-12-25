@@ -140,7 +140,7 @@ abstract class Calculator
 
         for ($i = 0; $i < count($desc); $i++) {
             if ($desc[$i]) {
-                if ((preg_match('~Nedoplatek~i', $desc[$i])) || (preg_match('~Váda/poškození~', $desc[$i]))) {
+                if (preg_match('~nedoplatek|vada/poškození~iu', $desc[$i])) {
                     $values[$i] = $values[$i] * (-1);
                 }
             }

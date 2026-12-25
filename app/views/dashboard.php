@@ -50,7 +50,7 @@
     <div class="dashboard-calculations-container">
         <a class="new-dashboard-btn" href="settlements/create?type=services"><i class="far fa-file-alt"></i> <span>Vyúčtování služeb</span></a>
         <a class="new-dashboard-btn" href="settlements/create?type=simple-services"><i class="far fa-file-alt"></i> <span>Zjednodušené vyúčtování</span></a>
-        <a class="new-dashboard-btn" href="user/calculations/deposit-form"><i class="far fa-file-alt"></i> <span>Vyúčtování kauce</span></a>
+        <a class="new-dashboard-btn" href="settlements/create?type=deposit"><i class="far fa-file-alt"></i> <span>Vyúčtování kauce</span></a>
     </div>
 
     <h4 class="dashboard-calc-title">Poslední vyúčtování</h4>

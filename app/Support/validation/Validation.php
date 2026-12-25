@@ -492,7 +492,7 @@ class Validation extends AppModel {
         $this->validateAddedRowsLength('damageDesc', 80);
 
         $this->validateValue( 'deposit');
-        $this->validateLength('deposit',6);
+        $this->validateLength('deposit',10);
         $this->validateZero('deposit');
 
         if ($this->errors) {

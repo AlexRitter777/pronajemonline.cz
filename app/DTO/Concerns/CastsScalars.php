@@ -39,6 +39,16 @@ trait CastsScalars
         return $value === '' ? [] : explode($delimiter, $value);
     }
 
+    /** ^-string -> string[] that keeps empty values in their positions */
+    protected static function explodeSparse(string $value, string $delimiter = '^'): array
+    {
+        if ($value === '') {
+            return [];
+        }
+
+        return explode($delimiter, str_starts_with($value, $delimiter) ? substr($value, strlen($delimiter)) : $value);
+    }
+
     /** ^-string -> float[] (meter readings, prices, coefficients) */
     protected static function explodeFloats(string $value, string $delimiter = '^'): array
     {

@@ -29,7 +29,7 @@
         </div>
 
         <div class="app-block">
-            <a href="user/calculations/deposit-form">
+            <a href="settlements/create?type=deposit">
                 <p class="app-block-title">Vyúčtování kauce</p>
                 <p class="app-block-desc">Umožňuje snadno vytvořit přehledné vyúčtování kauce složené nájemníkem.<span class="calc-hidden"> Stačí zadat přeplatky, nedoplatky související s nájemným, službami nebo energiemi, a jakékoli vady nebo poškození vztahující se k složené kauci, o zbytek se postará výpočet.</span></p>
             </a>
