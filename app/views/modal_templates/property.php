@@ -17,7 +17,7 @@
                     <td class="col-2"><input class="input-profile input-profile-modal" type="text" name="" id="property_type" data-lang="Typ nemovitosti"></td>
                 </tr>
                 <tr class="row-3 link-wrapper">
-                    <td colspan="2"><a href="/user/properties/add" id="new_property_full" target="_blank">Přidat další informace o nemovitosti</a></td>
+                    <td colspan="2"><a href="/properties/create" id="new_property_full" target="_blank">Přidat další informace o nemovitosti</a></td>
 
                 </tr>
             </table>

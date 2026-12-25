@@ -131,12 +131,6 @@ class Validation extends AppModel {
         'userPassword' => 'Heslo',//Signup, Login, Change Password form
         'userPasswordRepeat' => 'Po druhé zadané heslo',//Signup, Login, Change Password form
 
-        //Property form
-        'propertyAddinfo' => 'Další informace', //Prop
-        'propertyRentpayment' => 'Nájemné', // Prop
-        'propertyServicespayment' => 'Záloha na služby', //Prop
-        'propertyElectropayment' => 'Záloha za elektřinu', //Prop
-
         //Change password form
         'userPasswordOld' => 'Stávající heslo', //Change Password form
         'userPasswordNew' => 'Nové heslo', //Change Password form
@@ -928,37 +922,6 @@ class Validation extends AppModel {
         $this->validateLength('adminAccemail', 70);
         $this->validateEmail('adminAccemail');
 
-
-        if ($this->errors) {
-            $this->data['errors'] = $this->errors;
-            $this->data['success'] = false;
-        } else {
-            $this->data['success'] = true;
-        }
-
-    }
-
-    /**
-     * Validates data from new property form.
-     */
-    public function validateProperty(){
-
-        $this->validateValue('propertyAddress');
-        $this->validateLength('propertyAddress', 150);
-        $this->validateChars('propertyAddress');
-
-        $this->validateValue('propertyType');
-        $this->validateLength('propertyType', 70);
-        $this->validateChars('propertyType');
-
-        $this->validateLength('propertyRentpayment',10);
-        $this->validateZero('propertyRentpayment');
-
-        $this->validateLength('propertyServicespayment',10);
-        $this->validateZero('propertyServicespayment');
-
-        $this->validateLength('propertyElectropayment',10);
-        $this->validateZero('propertyElectropayment');
 
         if ($this->errors) {
             $this->data['errors'] = $this->errors;

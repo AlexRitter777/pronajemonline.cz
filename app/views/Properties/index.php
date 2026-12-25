@@ -21,7 +21,7 @@
 
 
             <?php foreach ($properties as $property): ?>
-                <tr class="row-click" data-href="user/properties/profile?property_id=<?=$property->id;?>">
+                <tr class="row-click" data-href="properties/<?=$property->id;?>">
                     <td class="col-1"><?= $property->address;?></td>
                     <td class="col-2"><?= $property->type;?></td>
                     <td class="col-3"><?= !empty($tenant[$property->tenant_id]) ? $tenant[$property->tenant_id] : '-';?></td>

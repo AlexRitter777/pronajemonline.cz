@@ -2,21 +2,25 @@
 
 namespace app\controllers;
 
+use app\actions\Property\CreatePropertyAction;
+use app\actions\Property\DestroyPropertyAction;
+use app\actions\Property\UpdatePropertyAction;
+use app\DTO\PropertyData;
+use app\Exceptions\PersonNotFoundException;
+use app\Exceptions\RecordNotCreatedException;
+use app\Exceptions\RecordNotFoundException;
+use app\Exceptions\RecordNotUpdatedException;
 use app\Models\Property;
 use app\Models\Tenant;
-use app\Support\Account;
+use app\Services\Property\PropertyPersonsService;
 use app\validation\Core\ErrorBag;
+use app\validation\Validators\PropertyValidator;
 use DI\Attribute\Inject;
-use Exception;
 use pronajem\base\Controller;
 use pronajem\libs\CSRF;
-use RedBeanPHP\R;
-use RedBeanPHP\RedException\SQL;
+use RedBeanPHP\OODBBean;
 
 class PropertiesController extends Controller {
-
-    #[Inject]
-    private Account $account;
 
     #[Inject]
     private Property $property;
@@ -27,6 +31,20 @@ class PropertiesController extends Controller {
     #[Inject]
     private ErrorBag $errorBag;
 
+    #[Inject]
+    private PropertyValidator $validator;
+
+    #[Inject]
+    private PropertyPersonsService $personsService;
+
+    #[Inject]
+    private CreatePropertyAction $createPropertyAction;
+
+    #[Inject]
+    private UpdatePropertyAction $updatePropertyAction;
+
+    #[Inject]
+    private DestroyPropertyAction $destroyPropertyAction;
 
 
     public function index(){
@@ -52,313 +70,146 @@ class PropertiesController extends Controller {
 
     }
 
+    public function show(int $propertyId){
+
+        $property = $this->findPropertyOrRedirect($propertyId);
+
+        $persons = $this->personsService->getLinkedPersons($this->personIds($property), $_SESSION['user_id']);
+
+        $tokenInput = CSRF::createCsrfInput();
+
+        $this->setMeta($property->address, 'Karta nemovitosti');
+        $this->set(compact('property', 'persons', 'tokenInput'));
+
+    }
+
     public function create(){
 
         [$errors, $old] = $this->errorBag->getErrors();
+        $persons = $this->personsService->getLinkedPersons($this->oldPersonIds($old), $_SESSION['user_id']);
         $tokenInput = CSRF::createCsrfInput();
         $this->setMeta('Nová nemovitost', 'Založení nové nemovitosti');
-        $this->set(compact( 'tokenInput', 'errors', 'old'));
+        $this->set(compact( 'tokenInput', 'errors', 'old', 'persons'));
 
     }
 
-
-    public function profileAction(){
-
-        if(!is_user_logged_in()){
-            redirect('/user/login');
-        }
-
-        $this->layout = 'account';
-
-        $userID = $_SESSION['user_id'];
-
-        if(isset($_GET['property_id'])){
-            $property_id = $_GET['property_id'];
-            $property = R::findOne('property', 'id=? AND user_id=?',[$property_id, $userID]);
-            if ($property) {
-
-                $accountModel = new Account();
-                $tenant = $accountModel->getPerson('tenant');
-                $landlord = $accountModel->getPerson('landlord');
-                $admin = $accountModel->getPerson('admin');
-                $elsupplier = $accountModel->getPerson('elsupplier');
-
-                $this->setMeta('Karta nemovitosti', 'Profil pronajímátele');
-                $this->set(compact('property', 'tenant', 'landlord', 'admin', 'elsupplier'));
-
-            }else{
-
-                $_SESSION['account_error'] = 'Nepodařilo se najít nemovitost!';
-                redirect('/user/error');
-
-            }
-
-        }else {
-
-            redirect('/user/properties');
-
-        }
-
-    }
-
-
-    public function profileeditingAction(){
-
-        if(!is_user_logged_in()){
-            redirect('/user/login');
-        }
-
-        $this->layout = 'account';
-
-        $userID = $_SESSION['user_id'];
-
-        if(isset($_GET['property_id'])){
-            $property_id = $_GET['property_id'];
-            $property = R::findOne('property', 'id=? AND user_id=?',[$property_id, $userID]);
-            if ($property) {
-                $accountModel = new Account();
-                $tenant = $accountModel->getPerson('tenant');
-                $landlord = $accountModel->getPerson('landlord');
-                $admin = $accountModel->getPerson('admin');
-                $elsupplier = $accountModel->getPerson('elsupplier');
-
-                $this->set(compact('property','tenant','landlord','admin', 'elsupplier'));
-                $this->setMeta('Karta nemovitosti - editace', 'Karta nemovitosti');
-
-            }else{
-                $_SESSION['account_error'] = 'Nepodařilo se najít nemovitost!';
-                redirect('/user/error');
-            }
-
-        } else {
-            redirect('/user/properties');
-        }
-
-    }
-
+    // Save new property
     /**
-     * Edit profile save
-     *
-     * @throws SQL
-     * @throws Exception
+     * @throws RecordNotCreatedException
      */
-    public function profilesaveAction()
-    {
+    public function store(){
 
-        if (!is_user_logged_in()) {
-            redirect('/user/login');
+        $data = $this->validator->validate(sanitize($_POST));
+
+        try {
+            $propertyId = $this->createPropertyAction->execute(
+                $this->property,
+                PropertyData::fromArray($data),
+                $_SESSION['user_id']
+            );
+        } catch (PersonNotFoundException $e) {
+            $this->errorBag->setErrors([$e->getMessage()], $data);
+            redirect('/properties/create');
         }
 
-        //$this->layout = 'account';
-
-        $userID = $_SESSION['user_id'];
-
-        if (isset($_GET['property_id'])) {
-
-            $propertyID = $_GET['property_id'];
-
-            if(!empty($_POST['property_address']) &&
-                !empty($_POST['property_type']) &&
-                isset($_POST['property_add_info']) &&
-                isset($_POST['property_rent_payment']) &&
-                isset($_POST['property_services_payment']) &&
-                isset($_POST['property_electro_payment']) &&
-                isset($_POST['property_contract_till'])){
-
-
-                $property = R::findOne('property', 'id=? AND user_id=?',  [$propertyID, $userID] );
-                if($property){
-
-                    $property->address = $_POST['property_address'];
-                    $property->type = $_POST['property_type'];
-                    $property->add_info = $_POST['property_add_info'];
-                    $property->landlord_id = !empty($_POST['property_landlord']) ? $_POST['property_landlord'] : null;
-                    $property->tenant_id = !empty($_POST['property_tenant']) ? $_POST['property_tenant'] : null;
-                    $property->admin_id = !empty($_POST['property_admin']) ? $_POST['property_admin'] : null;
-                    $property->elsupplier_id = !empty($_POST['property_elsupplier']) ? $_POST['property_elsupplier'] : null;
-                    $property->rent_payment = !empty($_POST['property_rent_payment']) ? $_POST['property_rent_payment'] : null;
-                    $property->services_payment = !empty($_POST['property_services_payment']) ? $_POST['property_services_payment'] : null;
-                    $property->electro_payment = !empty($_POST['property_electro_payment']) ? $_POST['property_electro_payment'] : null;
-                    $property->contract_till = !empty($_POST['property_contract_till']) ? $_POST['property_contract_till'] : null;
-
-
-                    if (!R::store($property)) throw new Exception('Chyba zápisu do DB!');
-
-                    redirect("/user/properties/profile?property_id={$propertyID}");
-
-                } else {
-                    $_SESSION['account_error'] = 'Nepodařilo se najít nemovitost!';
-                    redirect('/user/error');
-                }
-
-            }else{
-
-                redirect('/user/properties');
-            }
-
-        } else {
-           redirect('/user/properties');
-        }
+        flash('success', 'Nemovitost byla úspěšně vytvořena.', 'success');
+        redirect("/properties/{$propertyId}");
 
     }
 
-    public function profiledeleteAction(){
+    public function edit(int $propertyId){
 
-        if (!is_user_logged_in()) {
-            redirect('/user/login');
-        }
-        $userID = $_SESSION['user_id'];
+        [$errors, $old] = $this->errorBag->getErrors();
 
-        if (isset($_GET['property_id'])) {
-            $propertyID = $_GET['property_id'];
-            $property = R::findOne('property', 'id=? AND user_id=?', [$propertyID, $userID]);
-            if ($property) {
+        $property = $this->findPropertyOrRedirect($propertyId);
 
-                R::trash($property);
-                redirect('/user/properties');
+        // After a failed validation show the submitted persons, even if some of them were cleared
+        $personIds = $old ? $this->oldPersonIds($old) : $this->personIds($property);
+        $persons = $this->personsService->getLinkedPersons($personIds, $_SESSION['user_id']);
 
-            } else {
-                $_SESSION['account_error'] = 'Nepodařilo se najít nemovitost!';
-                redirect('/user/error');
-            }
-        }else{
+        $tokenInput = CSRF::createCsrfInput();
 
-            redirect('/user/properties');
-
-        }
+        $this->setMeta($property->address . ' - editace', 'Karta nemovitosti');
+        $this->set(compact('property', 'persons', 'tokenInput', 'errors', 'old'));
 
     }
 
-
-
-
-
+    // Save edited property
     /**
-     * New property Save
-     *
-     * @throws SQL
-     * @throws Exception
+     * @throws RecordNotUpdatedException
      */
-    public function saveAction()
-    {
+    public function update(int $propertyId){
 
-        if (!is_user_logged_in()) {
-            redirect('/user/login');
+        $data = $this->validator->validate(sanitize($_POST));
+
+        try {
+            $this->updatePropertyAction->execute(
+                $this->property,
+                PropertyData::fromArray($data),
+                $propertyId,
+                $_SESSION['user_id']
+            );
+        } catch (RecordNotFoundException $e) {
+            flash('error', $e->getMessage(), 'error');
+            redirect('/properties');
+        } catch (PersonNotFoundException $e) {
+            $this->errorBag->setErrors([$e->getMessage()], $data);
+            redirect("/properties/{$propertyId}/edit");
         }
 
-        $userID = $_SESSION['user_id'];
-
-        if(!empty($_POST['property_address']) &&
-            !empty($_POST['property_type']) &&
-            isset($_POST['property_add_info']) &&
-            isset($_POST['property_rent_payment']) &&
-            isset($_POST['property_services_payment']) &&
-            isset($_POST['property_electro_payment']) &&
-            isset($_POST['property_contract_till'])){
-
-            if(!isset($_POST['property_landlord'])){$_POST['property_landlord'] = null;}
-            if(!isset($_POST['property_tenant'])){$_POST['property_tenant'] = null;}
-            if(!isset($_POST['property_admin'])){$_POST['property_admin'] = null;}
-            if(!isset($_POST['property_elsupplier'])){$_POST['property_elsupplier'] = null;}
-
-            $property = R::dispense('property');
-
-            $property->address = $_POST['property_address'];
-            $property->type = $_POST['property_type'];
-            $property->add_info = $_POST['property_add_info'];
-            $property->landlord_id = $_POST['property_landlord'];
-            $property->tenant_id = $_POST['property_tenant'];
-            $property->admin_id = $_POST['property_admin'];
-            $property->elsupplier_id = $_POST['property_elsupplier'];
-            $property->rent_payment = !empty($_POST['property_rent_payment']) ? $_POST['property_rent_payment'] : null;
-            $property->services_payment = !empty($_POST['property_services_payment']) ? $_POST['property_services_payment'] : null;
-            $property->electro_payment = !empty($_POST['property_electro_payment']) ? $_POST['property_electro_payment'] : null;
-            $property->contract_till = !empty($_POST['property_contract_till']) ? $_POST['property_contract_till'] : null;
-            $property->user_id = $userID;
-
-            if (!($propertyID = R::store($property))) throw new Exception('Chyba zápisu do DB!');
-
-            redirect("/user/properties/profile?property_id={$propertyID}");
-
-
-        } else {
-
-            redirect('/user/properties');
-
-        }
-
-    }
-
-    public function savemodalAction(){
-
-        if (!is_user_logged_in()) {
-            redirect('/user/login');
-        }
-
-        $response = [];
-
-        $userID = $_SESSION['user_id'];
-
-        //check if it is an ajax request and data was sent in POST
-        if (isset($_SERVER['HTTP_X_REQUESTED_WITH'])) {
-            if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-
-                $data = $_POST;
-                $account = new Account();
-                $recordId = $account->saveData('property', $data, $userID);
-                $newRecord = $account->getRecordById($recordId, 'property', $userID);
-                $response["propertyID"] = $recordId;
-                $response["propertyAddress"] = $newRecord->address;
-                $response["propertyType"] = $newRecord->type;
-
-                echo json_encode($response);
-                die;
-
-            }
-
-            redirect('/user/account');
-        }
-
-        redirect('/user/account');
-
+        flash('success', 'Nemovitost byla úspěšně upravena.', 'success');
+        redirect("/properties/{$propertyId}");
 
     }
 
     // Delete property
-    public function destroyAction(){
+    public function destroy(){
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/properties');
-        }
-
-        if (empty($_POST['token']) || !CSRF::checkCsrfToken($_POST['token'])) {
-            flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/properties');
-        }
-
-
-        if(empty($_POST['property'])){
-            flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/properties');
-        }
-
-        $userId = $_SESSION['user_id'];
-
-        $propertyID = $_POST['property'];
-
-        $recordDeleted = $this->property->deleteOneRecordbyIdAndUserId($propertyID, $userId);
-
-        if($recordDeleted){
+        try {
+            $this->destroyPropertyAction->execute(
+                $this->property,
+                (int)($_POST['property'] ?? 0),
+                $_SESSION['user_id']
+            );
             flash('success', 'Nemovitost byla úspěšně smazána.', 'success');
-            redirect('/properties');
-        } else {
-            flash('error', 'Nepodařilo se najít nemovitost!', 'error');
-            redirect();
+        } catch (RecordNotFoundException $e) {
+            flash('error', $e->getMessage(), 'error');
         }
+
+        redirect('/properties');
 
     }
 
+    private function findPropertyOrRedirect(int $propertyId): OODBBean
+    {
+        $property = $this->property->getOneRecordById($propertyId, $_SESSION['user_id']);
 
+        if(!$property) {
+            flash('error', 'Nepodařilo se najít nemovitost!', 'error');
+            redirect('/properties');
+        }
+
+        return $property;
+    }
+
+    private function personIds(OODBBean $property): array
+    {
+        return [
+            'landlord' => $property->landlord_id,
+            'tenant' => $property->tenant_id,
+            'admin' => $property->admin_id,
+            'elsupplier' => $property->elsupplier_id,
+        ];
+    }
+
+    private function oldPersonIds(array $old): array
+    {
+        return [
+            'landlord' => $old['property_landlord'] ?? null,
+            'tenant' => $old['property_tenant'] ?? null,
+            'admin' => $old['property_admin'] ?? null,
+            'elsupplier' => $old['property_elsupplier'] ?? null,
+        ];
+    }
 
 }

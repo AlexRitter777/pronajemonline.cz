@@ -61,27 +61,11 @@ class Account
     public function propertyList($personId, $table) : array {
 
         $column = $table . '_id';
-        return R::getAll("SELECT id,address FROM property WHERE {$column} = :{$column}", [":{$column}" => $personId] );
+        return R::getAll("SELECT id,address FROM property WHERE {$column} = :{$column} AND user_id = :user_id",
+            [":{$column}" => $personId, ':user_id' => $_SESSION['user_id']]
+        );
 
     }
-
-    public function getPerson($table) : array {
-
-        $result = [];
-        $personList = R::getAll("SELECT id,name FROM {$table}" );
-        if($personList){
-            foreach ($personList as $id =>$value) {
-
-                $result[$value['id']] = $value['name'];
-
-
-            }
-        }
-
-        return $result;
-
-    }
-
 
     public function prepareData(array $data)
     {

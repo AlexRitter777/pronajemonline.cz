@@ -18,7 +18,7 @@
                         type="text"
                         name="property_address"
                         id="property_address"
-                        value="<?= $old['property_address'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_address'] ?? '');?>"
                     >
                 </td>
             </tr>
@@ -32,14 +32,14 @@
                         type="text"
                         name="property_type"
                         id="property_type"
-                        value="<?= $old['property_type'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_type'] ?? '');?>"
                     >
                 </td>
             </tr>
 
             <tr class="">
                 <td class="col-1">
-                    <label for="property_add_info">Další informace:</label>
+                    <label for="property_add_info">Další informace</label>
                 </td>
                 <td class="col-2">
                     <input
@@ -47,7 +47,7 @@
                         type="text"
                         name="property_add_info"
                         id="property_add_info"
-                        value="<?= $old['property_add_info'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_add_info'] ?? '');?>"
                     >
                 </td>
             </tr>
@@ -55,12 +55,15 @@
                 <td class="col-1">
                     <label for="input_landlord_list">Pronajímatel</label>
                 </td>
-                <td class="col-2 landlord" id="landlord">
+                <td class="col-2 landlord">
                     <select
                         class="input-profile select-landlord-list <?= !empty($errors['property_landlord']) ? 'error_field_form' : '';?>"
                         id="input_landlord_list"
                         name="property_landlord"
                     >
+                        <?php if(!empty($persons['landlord'])): ?>
+                            <option value="<?= $persons['landlord']['id'];?>" selected><?= htmlspecialchars($persons['landlord']['name']);?></option>
+                        <?php endif;?>
                     </select>
                 </td>
             </tr>
@@ -68,12 +71,15 @@
                 <td class="col-1">
                     <label for="input_tenant_list">Nájemník</label>
                 </td>
-                <td class="col-2 tenant" id="tenant">
+                <td class="col-2 tenant">
                     <select
                         class="input-profile select-tenant-list <?= !empty($errors['property_tenant']) ? 'error_field_form' : '';?>"
                         id="input_tenant_list"
                         name="property_tenant"
                     >
+                        <?php if(!empty($persons['tenant'])): ?>
+                            <option value="<?= $persons['tenant']['id'];?>" selected><?= htmlspecialchars($persons['tenant']['name']);?></option>
+                        <?php endif;?>
                     </select>
                 </td>
             </tr>
@@ -81,12 +87,15 @@
                 <td class="col-1">
                     <label for="input_admin_list">Správce</label>
                 </td>
-                <td class="col-2 admin" id="admin">
+                <td class="col-2 admin">
                     <select
                         class="input-profile select-admin-list <?= !empty($errors['property_admin']) ? 'error_field_form' : '';?>"
                         id="input_admin_list"
                         name="property_admin"
                     >
+                        <?php if(!empty($persons['admin'])): ?>
+                            <option value="<?= $persons['admin']['id'];?>" selected><?= htmlspecialchars($persons['admin']['name']);?></option>
+                        <?php endif;?>
                     </select>
                 </td>
             </tr>
@@ -94,12 +103,15 @@
                 <td class="col-1">
                     <label for="input_elsupplier_list">Dodavatel elektřiny</label>
                 </td>
-                <td class="col-2 elsupplier" id="elsupplier">
+                <td class="col-2 elsupplier">
                     <select
                         class="input-profile select-elsupplier-list <?= !empty($errors['property_elsupplier']) ? 'error_field_form' : '';?>"
                         id="input_elsupplier_list"
                         name="property_elsupplier"
                     >
+                        <?php if(!empty($persons['elsupplier'])): ?>
+                            <option value="<?= $persons['elsupplier']['id'];?>" selected><?= htmlspecialchars($persons['elsupplier']['name']);?></option>
+                        <?php endif;?>
                     </select>
                 </td>
             </tr>
@@ -113,7 +125,7 @@
                         type="text"
                         name="property_rent_payment"
                         id="property_rent_payment"
-                        value="<?= $old['property_rent_payment'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_rent_payment'] ?? '');?>"
                     >
                 </td>
             </tr>
@@ -127,7 +139,7 @@
                         type="text"
                         name="property_services_payment"
                         id="property_services_payment"
-                        value="<?= $old['property_services_payment'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_services_payment'] ?? '');?>"
                     >
                 </td>
             </tr>
@@ -141,7 +153,7 @@
                         type="text"
                         name="property_electro_payment"
                         id="property_electro_payment"
-                        value="<?= $old['property_electro_payment'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_electro_payment'] ?? '');?>"
                     >
                 </td>
             </tr>
@@ -155,7 +167,7 @@
                         type="date"
                         name="property_contract_till"
                         id="property_contract_till"
-                        value="<?= $old['property_contract_till'] ?? ''; ?>"
+                        value="<?= htmlspecialchars($old['property_contract_till'] ?? '');?>"
                     >
                 </td>
             </tr>
@@ -179,3 +191,9 @@
 
 
 </div>
+
+<?php foreach (['landlord', 'tenant', 'admin', 'elsupplier'] as $entity): ?>
+    <template id="<?= $entity;?>-modal">
+        <?php include APP . "/views/modal_templates/{$entity}.php"; ?>
+    </template>
+<?php endforeach;?>

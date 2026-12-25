@@ -38,7 +38,7 @@
                 <td class="col-1">Pronajímá:</td>
                 <td class="col-2">
                     <?php foreach ($propertyList as $property): ?>
-                        <a href="user/properties/profile?property_id=<?=$property['id'];?>"><?= $property['address'];?></a><br>
+                        <a href="properties/<?= $property['id'];?>"><?= $property['address'];?></a><br>
                     <?php endforeach;?>
                 </td>
             </tr>

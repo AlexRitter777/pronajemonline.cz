@@ -249,6 +249,10 @@ $(document).ready(function () {
         try {
             const newRecord =  await databaseWrapper.saveToDatabase();
 
+            if(newRecord) {
+                $(document).trigger('entity:created', [entity, newRecord]);
+            }
+
             switch (entity) {
                 case 'property':
                     if(newRecord['propertyAddress']) {

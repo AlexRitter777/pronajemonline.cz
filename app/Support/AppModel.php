@@ -110,12 +110,6 @@ class AppModel extends Model {
         'userPasswordOld' => '',
         'userPasswordNew' => '',
 
-        //New property form, additional to properties above
-        'propertyAddinfo' => '',
-        'propertyRentpayment' => '',
-        'propertyServicespayment' =>'',
-        'propertyElectropayment' => '',
-
         //New landlord Modal window
         'landlord_name' => '',
         'landlord_address' => '',

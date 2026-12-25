@@ -289,10 +289,39 @@ $router->add('properties/create', [
     'middleware' =>[ Auth::class ],
 ]);
 
-$router->add('^properties/destroy$', [
-    'controller' => 'Properties',
+$router->add('properties/store', [
+    'controller' => PropertiesController::class,
+    'action' => 'store',
+    'view' => null,
+    'middleware' => [ Auth::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
+$router->add('properties/(?P<id>\d+)', [
+    'controller' => PropertiesController::class,
+    'action' => 'show',
+    'view' => 'Properties/show',
+    'middleware' => [ Auth::class ],
+]);
+
+$router->add('properties/(?P<id>\d+)/edit', [
+    'controller' => PropertiesController::class,
+    'action' => 'edit',
+    'view' => 'Properties/edit',
+    'middleware' => [ Auth::class ],
+]);
+
+$router->add('properties/(?P<id>\d+)/update', [
+    'controller' => PropertiesController::class,
+    'action' => 'update',
+    'view' => null,
+    'middleware' => [ Auth::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
+$router->add('properties/destroy', [
+    'controller' => PropertiesController::class,
     'action' => 'destroy',
     'view' => null,
+    'middleware' => [ Auth::class, PostMiddleware::class, CsrfMiddleware::class ],
 ]);
 
 // Landlords

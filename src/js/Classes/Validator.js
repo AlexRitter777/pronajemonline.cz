@@ -404,23 +404,6 @@ export class Validator {
 
     }
 
-    //New property form
-    createpropertyRequest(){
-
-        this.formData = {
-
-            propertyAddress: $('#propertyAddress').val(),
-            propertyType: $('#propertyType').val(),
-            propertyAddinfo: $('#propertyAddinfo').val(),
-            propertyRentpayment: $('#propertyRentpayment').val(),
-            propertyServicespayment: $('#propertyServicespayment').val(),
-            propertyElectropayment: $('#propertyElectropayment').val()
-
-        }
-
-    }
-
-
     ajaxValidation(name, form){
 
         this['create' + name + 'Request']();
@@ -465,18 +448,6 @@ export class Validator {
                         const action = form.attr('action') || '/settlements/store';
                         form.attr('action', action).off('submit').submit();
 
-                    }
-
-                    //edit property form validation
-                    else if (name === "property")
-
-                    {
-                        let id = form.data('id');
-                        if(typeof id !== 'undefined') {
-                            form.attr('action', `user/properties/profile-save?property_id=${id}`).off('submit').submit();
-                        }else {
-                            form.attr('action', `user/properties/save`).off('submit').submit();
-                        }
                     }
 
                     else
@@ -808,19 +779,6 @@ export class Validator {
         this.processResponse('landlord_account');
 
     }
-
-    validatepropertyForm(){
-
-        this.processResponse('propertyAddress');
-        this.processResponse('propertyType');
-        this.processResponse('propertyAddinfo');
-        this.processResponse('propertyRentpayment');
-        this.processResponse('propertyServicespayment');
-        this.processResponse('propertyElectropayment');
-
-    }
-
-
 
     processResponse(name) {
 

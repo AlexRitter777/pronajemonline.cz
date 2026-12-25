@@ -197,19 +197,6 @@ class FormValidatorController extends Controller {
         die();
     }
 
-    public function propertyvalidationAction(){
-        $data = $_POST;
-        $validate = new Validation();
-        $validate->load($data);
-        $validate->validateProperty();
-        echo json_encode($validate->data);
-        die();
-
-    }
-
-
-
-
     public function recaptchaAction(){
         $secretKey = "6LflMpQgAAAAAFo9XdCRLkMkO46ZWUKlzEtWU53R";
         $data = $_POST;
