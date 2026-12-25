@@ -22,7 +22,6 @@
     <script src="https://cdn.jsdelivr.net/gh/StephanWagner/jBox@v1.3.3/dist/jBox.all.min.js"></script>
     <?php require_once APP . "/views/Includes/google_tag.php"; ?>
 
-    <?= isset($reCaptcha) ? '<script src="https://www.google.com/recaptcha/api.js?render=6LflMpQgAAAAAMN2q092nkMkkOCUicv4D60lxZc9"></script>' : '' ;?>
 </head>
 
 

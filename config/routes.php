@@ -44,8 +44,6 @@ use app\Middleware\PostMiddleware;
 
 
 
-//$router->add('^calculations$', ['controller' => 'Calculations', 'action' => 'index', 'prefix' => 'User']);
-$router->add('^error$', ['controller' => 'Error', 'action' => 'index', 'prefix' => 'User']);
 
 
 //*** New routes ***//
@@ -857,16 +855,6 @@ $router->add('ajax/validation/changepassword', [
 
 // ------------------ Old ------------------- //
 
-$router->add('^services-settlements/create$', [
-    'controller' => 'ServicesSettlement',
-    'action' => 'create',
-    'view' => 'services-settlements/create',
-]);
-
-$router->add('^calculations/servicesform$', ['controller' => 'Servicesform', 'action' => 'create', 'prefix' => 'User']);
-$router->add('^calculations/servicesform/edit$', ['controller' => 'Servicesform', 'action' => 'edit', 'prefix' => 'User']);
-
-
 //Ajax on calculation form loading
 $router->add('^services/rent-finish-reasons$', ['controller' => 'Services', 'action' => 'rentfinishreasons']);
 //$router->add('^services/meters$', ['controller' => 'Services', 'action' => 'meters']);
@@ -882,24 +870,3 @@ $router->add('^services/simply-meters$', ['controller' => 'Services', 'action' =
 
 
 //Ajax validators
-
-
-
-
-//$router->add('^user/tenants$', ['controller' => 'Tenants', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/landlords$', ['controller' => 'Landlords', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/properties$', ['controller' => 'Properties', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/calculations$', ['controller' => 'Calculations', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/admins$', ['controller' => 'Admins', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/elsuppliers$', ['controller' => 'Elsuppliers', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/settings$', ['controller' => 'Settings', 'action' => 'index', 'prefix' => 'User']);
-//$router->add('^user/error$', ['controller' => 'Error', 'action' => 'index', 'prefix' => 'User']);
-
-
-//User universal route
-// A flexible route pattern that matches any user-related controller and action.
-// This pattern is useful for extending the user section without adding specific routes for each controller/action pair.
-$router->add('^user/?(?P<controller>[a-z-]+)/?(?P<action>[a-z-]+)?$', ['prefix' => 'User']);
-
-
-

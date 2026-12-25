@@ -69,8 +69,8 @@ class AdminsController extends AppController
                 $this->set(compact('admin', 'propertyList', 'user'));
 
             } else {
-                $_SESSION['account_error'] = 'Nepodařilo se najít správce!';
-                redirect('/user/error');
+                $_SESSION['admin_error'] = 'Nepodařilo se najít správce!';
+                redirect('/admin/error');
             }
 
         }else {
