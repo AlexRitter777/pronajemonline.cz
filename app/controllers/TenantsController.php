@@ -170,14 +170,14 @@ class TenantsController extends AppController
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/user/landlords');
+            redirect('/tenants');
         }
         checkCsrfOrRedirect($_POST['token'] ?? '');
 
 
         if (empty($_POST['tenant'])) {
             flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
-            redirect('/user/tenants');
+            redirect('/tenants');
         }
 
         $tenantId = $_POST['tenant'];

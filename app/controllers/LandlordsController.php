@@ -113,7 +113,7 @@ class LandlordsController extends Controller {
         $landlordDto = $this->landlordDataFactory->createFromArray($data);
         $landlordId = $this->createLandlordAction->execute($landlordDto, $userID);
         flash('success', 'Pronajímatel byl úspěšně vytvořen.', 'success');
-        redirect("landlords/show/{$landlordId}");
+        redirect("/landlords/{$landlordId}");
     }
 
     // Edit landlord profile
