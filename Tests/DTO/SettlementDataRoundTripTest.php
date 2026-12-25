@@ -10,6 +10,7 @@ use app\DTO\ElectricitySettlementData;
 use app\DTO\ServicesSettlementData;
 use app\DTO\SettlementDataResolver;
 use app\DTO\SimpleServicesSettlementData;
+use app\DTO\TotalSettlementData;
 use app\Enums\SettlementType;
 use PHPUnit\Framework\TestCase;
 
@@ -80,6 +81,21 @@ final class SettlementDataRoundTripTest extends TestCase
         $this->assertEquals($data, $restored);
         $this->assertSame(['', '2025-05-01', ''], $restored->itemsStartDate);
         $this->assertSame(['Rozbité okno', '', 'Klíče'], $restored->damageDesc);
+    }
+
+    public function test_total(): void
+    {
+        $data = TotalSettlementData::fromArray(self::PARTIES + [
+            'depositItems' => ['Vada/poškození', 'Nedoplatek nájemného'],
+            'depositItemsPrice' => ['1500.5', '2000'],
+            'itemsStartDate' => ['', '2025-05-01'], 'itemsFinishDate' => ['', '2025-05-31'],
+            'damageDesc' => ['Rozbité okno', ''],
+        ]);
+
+        $restored = TotalSettlementData::fromDatabase($this->toRow($data));
+
+        $this->assertEquals($data, $restored);
+        $this->assertSame(['', '2025-05-01'], $restored->itemsStartDate);
     }
 
     public function test_simple_services_accepts_nullable_columns(): void

@@ -511,6 +511,13 @@ $router->add('ajax/validation/deposit', [
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
 ]);
 
+$router->add('ajax/validation/total', [
+    'controller' => FormValidatorController::class,
+    'action' => 'totalvalidationAction',
+    'view' => null,
+    'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ]
+]);
+
 $router->add('ajax/validation/electro', [
     'controller' => FormValidatorController::class,
     'action' => 'electrovalidationAction',

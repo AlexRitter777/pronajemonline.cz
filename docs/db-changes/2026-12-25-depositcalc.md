@@ -13,7 +13,7 @@ Manual migration for the new `/settlements?type=deposit` section.
 | `result` | did not exist | `double DEFAULT NULL` | Stores the settlement balance. RedBean runs with `freeze(true)`, so saving fails without the column. |
 | `deposit` | `int unsigned DEFAULT NULL` | `double DEFAULT NULL` | A deposit with decimals was rounded to whole crowns. |
 | `deposit_items` | `varchar(191) DEFAULT NULL` | `text` (nullable) | All rows are stored in one string. Six item names can take over 260 characters, and strict mode rejects the insert. |
-| `damage_desc` | `varchar(191) DEFAULT NULL` | `text` (nullable) | Same: up to six descriptions of up to 80 bytes. |
+| `damage_desc` | `varchar(191) DEFAULT NULL` | `text` (nullable) | Same: up to ten descriptions of up to 80 bytes. |
 
 The character set and collation of the text columns stay `utf8mb4` / `utf8mb4_unicode_520_ci`.
 

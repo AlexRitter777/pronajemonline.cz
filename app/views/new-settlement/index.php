@@ -38,7 +38,7 @@
 
 
         <div class="app-block">
-            <a href="user/calculations/total-form">
+            <a href="settlements/create?type=total">
                 <p class="app-block-title">Souhrnné vyúčtování</p>
                 <p class="app-block-desc">Umožňuje snadno vytvořit přehledné souhrnné vyúčtování na základě údajů z různých vyúčtování.<span class="calc-hidden"> Stačí zadat přeplatky a nedoplatky z již vyhotovených vyúčtování, o zbytek se postará výpočet.</span></p>
             </a>

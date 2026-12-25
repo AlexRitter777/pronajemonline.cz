@@ -152,6 +152,23 @@ abstract class Calculator
 
     }
 
+    /**
+     * Signed amounts of settlement items and their sums:
+     * přeplatek is in the tenant's favour, nedoplatek and damage are owed by the tenant.
+     *
+     * @return array{amounts: float[], additions: float, deductions: float}
+     */
+    protected function itemsTotals(array $items, array $prices): array
+    {
+        $amounts = $this->zeroArrayConversion($items, $prices);
+
+        return [
+            'amounts' => $amounts,
+            'additions' => round(array_sum(array_filter($amounts, static fn(float $amount): bool => $amount > 0)), 2),
+            'deductions' => round(abs(array_sum(array_filter($amounts, static fn(float $amount): bool => $amount < 0))), 2),
+        ];
+    }
+
     public function zeroConversion ($value) : float
     {
         return $value * (-1);

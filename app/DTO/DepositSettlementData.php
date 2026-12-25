@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace app\DTO;
 
-use app\DTO\Concerns\CastsScalars;
+use app\DTO\Concerns\ParsesSettlementItems;
 use app\DTO\Contracts\SettlementData;
 use DateTimeImmutable;
 
 final readonly class DepositSettlementData implements SettlementData
 {
-    use CastsScalars;
+    use ParsesSettlementItems;
 
     public function __construct(
         public string            $landlordName,
@@ -41,10 +41,8 @@ final readonly class DepositSettlementData implements SettlementData
 
     public static function fromArray(array $data): self
     {
-        $items = array_values($data['depositItems'] ?? []);
-        $count = count($items);
-
         return new self(
+            ...self::itemsFromArray($data),
             landlordName:       $data['landlordName'],
             landlordAddress:    $data['landlordAddress'],
             accountNumber:      $data['accountNumber'] ?? null,
@@ -55,11 +53,6 @@ final readonly class DepositSettlementData implements SettlementData
             contractStartDate:  new DateTimeImmutable($data['contractStartDate']),
             contractFinishDate: new DateTimeImmutable($data['contractFinishDate']),
             rentFinishReason:   $data['rentFinishReason'] ?? null,
-            depositItems:       $items,
-            depositItemsPrice:  self::toFloatArray(self::alignTo($count, $data['depositItemsPrice'] ?? [])),
-            itemsStartDate:     self::alignTo($count, $data['itemsStartDate'] ?? []),
-            itemsFinishDate:    self::alignTo($count, $data['itemsFinishDate'] ?? []),
-            damageDesc:         self::alignTo($count, $data['damageDesc'] ?? []),
             deposit:            self::toFloat($data['deposit']),
         );
     }
@@ -67,10 +60,8 @@ final readonly class DepositSettlementData implements SettlementData
     /** Most columns of depositcalc are nullable, so old rows may contain NULLs. */
     public static function fromDatabase(array $data): self
     {
-        $items = self::explodeField($data['deposit_items'] ?? '');
-        $count = count($items);
-
         return new self(
+            ...self::itemsFromDatabase($data),
             landlordName:       $data['landlord_name'] ?? '',
             landlordAddress:    $data['landlord_address'] ?? '',
             accountNumber:      $data['account_number'] ?? null,
@@ -81,11 +72,6 @@ final readonly class DepositSettlementData implements SettlementData
             contractStartDate:  new DateTimeImmutable($data['contract_start_date']),
             contractFinishDate: new DateTimeImmutable($data['contract_finish_date']),
             rentFinishReason:   $data['rent_finish_reason'] ?? null,
-            depositItems:       $items,
-            depositItemsPrice:  self::toFloatArray(self::alignTo($count, self::explodeSparse($data['deposit_items_price'] ?? ''))),
-            itemsStartDate:     self::alignTo($count, self::explodeSparse($data['items_start_date'] ?? '')),
-            itemsFinishDate:    self::alignTo($count, self::explodeSparse($data['items_finish_date'] ?? '')),
-            damageDesc:         self::alignTo($count, self::explodeSparse($data['damage_desc'] ?? '')),
             deposit:            self::toFloat($data['deposit'] ?? null),
         );
     }
@@ -110,11 +96,5 @@ final readonly class DepositSettlementData implements SettlementData
             'damageDesc' => $this->damageDesc,
             'deposit' => $this->deposit,
         ];
-    }
-
-    /** Exactly one value per item, missing ones become empty strings. */
-    private static function alignTo(int $count, array $values): array
-    {
-        return array_slice(array_pad(array_values($values), $count, ''), 0, $count);
     }
 }

@@ -18,18 +18,15 @@ final class DepositSettlementCalculator extends Calculator
                 self::class . ' expects DepositSettlementData, got ' . $d::class
             );
 
-        $itemAmounts = $this->zeroArrayConversion($d->depositItems, $d->depositItemsPrice);
+        $items = $this->itemsTotals($d->depositItems, $d->depositItemsPrice);
 
-        $additions = round(array_sum(array_filter($itemAmounts, static fn(float $amount): bool => $amount > 0)), 2);
-        $deductions = round(abs(array_sum(array_filter($itemAmounts, static fn(float $amount): bool => $amount < 0))), 2);
-
-        $final = $this->finalCalculation($d->deposit + $additions, $deductions);
+        $final = $this->finalCalculation($d->deposit + $items['additions'], $items['deductions']);
 
         return new DepositSettlementResult(
             input:       $d,
-            itemAmounts: $itemAmounts,
-            additions:   $additions,
-            deductions:  $deductions,
+            itemAmounts: $items['amounts'],
+            additions:   $items['additions'],
+            deductions:  $items['deductions'],
             balance:     $final['value'],
             balanceText: $final['text'],
         );
