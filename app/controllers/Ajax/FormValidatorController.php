@@ -3,7 +3,6 @@
 namespace app\controllers\Ajax;
 
 use app\controllers\AppController;
-use app\Support\ReCaptcha;
 use app\Support\validation\Validation;
 use pronajem\base\Controller;
 
@@ -133,51 +132,5 @@ class FormValidatorController extends Controller {
         die();
 
     }
-
-
-
-
-    /**
-     * Validate, if old and new passwords are not match
-     */
-    public function oldandnewpasswordsvalidationAction(){
-
-        //check if is not direct url request
-        if (isset($_SERVER['HTTP_X_REQUESTED_WITH'])) {
-            //check if is it ajax and method POST
-            if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-
-                $data = $_POST;
-                $validate = new Validation();
-                $validate->load($data);
-                $validate->validateNewAndOldPassword();
-                echo json_encode($validate->data);
-
-            }
-
-        }
-        die();
-    }
-
-
-
-    public function recaptchaAction(){
-        $secretKey = "6LflMpQgAAAAAFo9XdCRLkMkO46ZWUKlzEtWU53R";
-        $data = $_POST;
-        if (isset($data['token'])) {
-            $reCaptcha = new ReCaptcha();
-            $reCaptcha->recaptchaValidate($data['token'], $secretKey);
-            echo json_encode($reCaptcha->success);
-            die();
-        } else {
-            throw new \Exception('Stranka není nalezená', 404);
-
-        }
-
-
-    }
-
-
-
 
 }

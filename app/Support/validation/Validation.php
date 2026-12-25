@@ -123,10 +123,6 @@ class Validation extends AppModel {
         'userPassword' => 'Heslo',//Signup, Login, Change Password form
         'userPasswordRepeat' => 'Po druhé zadané heslo',//Signup, Login, Change Password form
 
-        //Change password form
-        'userPasswordOld' => 'Stávající heslo', //Change Password form
-        'userPasswordNew' => 'Nové heslo', //Change Password form
-
         //New Post
         'post_title' => 'Název článku',
         'post_description' => 'Popis článlku',
@@ -783,25 +779,6 @@ class Validation extends AppModel {
     }
 
 
-    /**
-     * Validates, if new password and old password are not same.
-     */
-    public function validateNewAndOldPassword() {
-
-
-        $this->isStringsSame('userPasswordOld', 'userPasswordNew', 'oldAndNewPasswords');
-
-        if ($this->errors) {
-            $this->data['errors'] = $this->errors;
-            $this->data['success'] = false;
-        } else {
-            $this->data['success'] = true;
-        }
-
-
-    }
-
-
     public function validatePost(){
         $this->validateValue('post_title');
         $this->validateLength('post_title', 80);
@@ -1316,31 +1293,6 @@ class Validation extends AppModel {
 
 
     }
-
-    /**
-     * Checks if two strings are the same, typically used for comparing old and new passwords to ensure that a new password
-     * is indeed different from the old one. This method is crucial for password update processes, where reusing the old password
-     * is discouraged for security reasons. If the strings are identical,
-     * an error message is generated to inform the user that the new password must differ from the current one.
-     *
-     * @param string $firstString The key of the first string attribute to compare, typically representing the old password.
-     * @param string $secondString The key of the second string attribute to compare, typically representing the new password.
-     * @param string $errorName The key used to store the error message if the strings are identical.
-     */
-    public function isStringsSame(string $firstString, string $secondString, string $errorName) : void {
-
-        if(!empty($this->attributes[$firstString]) && !empty($this->attributes[$secondString])){
-
-            if(($this->attributes[$firstString]) === $this->attributes[$secondString]){
-
-                $this->errors[$errorName] = "\"{$this->desc[$firstString]}\" a \"{$this->desc[$secondString]}\" nesmí byt stejné!";
-
-            }
-
-        }
-
-    }
-
 
     /**
      * Checks if a user with the given email exists and is active. If the user exists and is active, an error is recorded.

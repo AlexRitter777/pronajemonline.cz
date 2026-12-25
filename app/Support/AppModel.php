@@ -99,8 +99,6 @@ class AppModel extends Model {
         'userEmail' => '',
         'userPassword' => '',
         'userPasswordRepeat' => '',
-        'userPasswordOld' => '',
-        'userPasswordNew' => '',
 
         //Posts
         'post_title' => '',
