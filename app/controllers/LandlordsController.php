@@ -53,7 +53,8 @@ class LandlordsController extends Controller {
 
         $this->setMeta('Pronajímatele', 'Seznam pronajímatelů');
 
-        $result = $this->landlord->getPaginatedRecords(10, null, [], $userID);
+        // Older records have no created_at, the id keeps their order stable
+        $result = $this->landlord->getPaginatedRecords(10, null, [], $userID, 'ORDER BY created_at DESC, id DESC');
 
         $landlords = $result->records;
 

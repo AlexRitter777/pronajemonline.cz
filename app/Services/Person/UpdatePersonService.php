@@ -18,6 +18,7 @@ class UpdatePersonService
             'phone_number' => $data->phone,
             'email' => $data->email,
             'account' => $data->account,
+            'updated_at' => date('Y-m-d H:i:s'),
         ], $person);
 
         if(!$personId){

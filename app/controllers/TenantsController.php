@@ -53,7 +53,8 @@ class TenantsController extends AppController
 
         $this->setMeta('Nájemníci', 'Seznam nájemníků');
 
-        $result = $this->tenant->getPaginatedRecords(10, null, [], $userID);
+        // Older records have no created_at, the id keeps their order stable
+        $result = $this->tenant->getPaginatedRecords(10, null, [], $userID, 'ORDER BY created_at DESC, id DESC');
 
         $tenants = $result->records;
 

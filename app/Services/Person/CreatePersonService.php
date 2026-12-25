@@ -16,7 +16,9 @@ class CreatePersonService
             'phone_number' => $data->phone,
             'email' => $data->email,
             'account' => $data->account,
-            'user_id' => $userId
+            'user_id' => $userId,
+            'created_at' => date('Y-m-d H:i:s'),
+            'updated_at' => date('Y-m-d H:i:s'),
         ]);
 
         if(!$personId){
