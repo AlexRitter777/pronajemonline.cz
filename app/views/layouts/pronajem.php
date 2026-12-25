@@ -8,8 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="/">
     <link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" type="text/css" href="css/includes.css">
+    <?= vite_tags('src/css/app.css') ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600&display=swap" rel="stylesheet">
@@ -31,9 +30,7 @@
 
     <?= $footer ?>
 
-    <script src="js/main.js"></script>
-    <script src="js/calc.js"></script>
-    <script src="js/hamburger.js"></script>
+    <script src="<?= public_asset('js/main.js') ?>"></script>
 
 
 </body>

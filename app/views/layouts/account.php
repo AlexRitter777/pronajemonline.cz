@@ -50,9 +50,7 @@
 
 
 
-<script src="js/main.js"></script>
-<!--<script src="js/Validator.js"></script>-->
-<!--<script src="js/validation.js"></script>-->
+<script src="<?= public_asset('js/main.js') ?>"></script>
 
 </body>
 </html>

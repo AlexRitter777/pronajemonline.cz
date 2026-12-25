@@ -1,8 +1,8 @@
 //import classes
-import {ModalBox} from "./classes/ModalBox.js";
-import {ModalValidator} from "./classes/ModalValidator.js";
-import {DatabaseWrapper} from "./classes/DatabaseWrapper.js";
-import {AjaxProcessor} from "./classes/AjaxProcessor.js";
+import {ModalBox} from "./Classes/ModalBox.js";
+import {ModalValidator} from "./Classes/ModalValidator.js";
+import {DatabaseWrapper} from "./Classes/DatabaseWrapper.js";
+import {AjaxProcessor} from "./Classes/AjaxProcessor.js";
 import {closeModalOnButton, closeOnClickOutside} from "./jbox_helpers.js";
 import {loaderSpinnerModalOff, loaderSpinnerModalOn} from "./loader_spinner";
 

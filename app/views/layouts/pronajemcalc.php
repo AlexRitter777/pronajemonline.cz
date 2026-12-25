@@ -8,12 +8,10 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <base href="/">
     <link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <link rel="stylesheet" type="text/css" href="css/<?= $result['calcType']?>calc.css">
-    <link rel="stylesheet" type="text/css" href="css/includes.css">
-    <link rel="stylesheet" type="text/css" href="css/calc.css">
-    <link rel="stylesheet" type="text/css"  href="css/user.css">
-    <link rel="stylesheet" type="text/css"  href="css/style.css">
-    <link rel="stylesheet" media="print"  href="css/print.css"/>
+    <link rel="stylesheet" type="text/css" href="<?= public_asset("css/{$result['calcType']}calc.css") ?>">
+    <link rel="stylesheet" type="text/css" href="<?= public_asset('css/calc.css') ?>">
+    <?= vite_tags('src/css/app.css') ?>
+    <link rel="stylesheet" media="print"  href="<?= public_asset('css/print.css') ?>"/>
     <link href="https://cdn.jsdelivr.net/gh/StephanWagner/jBox@v1.3.3/dist/jBox.all.min.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/StephanWagner/jBox@v1.3.3/dist/jBox.all.min.js"></script>
@@ -56,9 +54,7 @@
 
 
 <?= $footer ?>
-<!--<script type="module" src="--><?php //= vite_asset('src/js/app.js')?><!--"></script>-->
 
-<!--<script src="js/calculations.js" type="module"></script>-->
 
 </body>
 </html>

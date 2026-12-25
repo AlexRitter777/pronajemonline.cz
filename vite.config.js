@@ -16,6 +16,7 @@ export default defineConfig({
         manifest: true,
         outDir: 'public/assets',
         emptyOutDir: true,
+        copyPublicDir: false, // static files are served directly from public/
         rollupOptions: {
             input: {
                 app: 'src/js/app.js',

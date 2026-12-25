@@ -8,9 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="/">
     <link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" type="text/css" href="css/user.css">
-    <link rel="stylesheet" type="text/css" href="css/includes.css">
+    <?= vite_tags('src/css/app.css') ?>
+    <?= vite_tags('src/js/app.js') ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600&display=swap" rel="stylesheet">
@@ -42,11 +41,9 @@
 
 <?= $footer ?>
 
-<script src="js/main.js"></script>
-<script src="js/hamburger.js"></script>
-<script src="js/calculations.js" type="module"></script>
-<script src="js/summernote_plugin.js" type="module"></script>
-<script src="js/scroller.js" type="module"></script>
+<script src="<?= public_asset('js/main.js') ?>"></script>
+<script src="<?= public_asset('js/summernote_plugin.js') ?>" type="module"></script>
+<script src="<?= public_asset('js/scroller.js') ?>" type="module"></script>
 
 </body>
 </html>

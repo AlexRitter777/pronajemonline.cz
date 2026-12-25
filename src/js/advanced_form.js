@@ -1,7 +1,7 @@
-import {Select2Dropdown} from "./classes/Select2Dropdown.js";
-import {AjaxProcessor} from "./classes/AjaxProcessor.js";
-import {ModalValidator} from "./classes/ModalValidator.js";
-import {DatabaseWrapper} from "./classes/DatabaseWrapper.js";
+import {Select2Dropdown} from "./Classes/Select2Dropdown.js";
+import {AjaxProcessor} from "./Classes/AjaxProcessor.js";
+import {ModalValidator} from "./Classes/ModalValidator.js";
+import {DatabaseWrapper} from "./Classes/DatabaseWrapper.js";
 import {closeModalOnButton, closeModalOnCross} from "./jbox_helpers.js";
 import {loaderSpinnerModalOff, loaderSpinnerModalOn} from "./loader_spinner.js";
 

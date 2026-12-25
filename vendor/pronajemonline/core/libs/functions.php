@@ -125,6 +125,18 @@ function vite_asset(string $path): string
 }
 
 /**
+ * Returns the URL of a file served directly from public/ (not built by Vite).
+ * The version changes with the file, so browsers do not keep using an outdated cached copy.
+ */
+function public_asset(string $path): string
+{
+    $path = ltrim($path, '/');
+    $file = WWW . '/' . $path;
+
+    return '/' . $path . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
+/**
  * Returns the Vite build manifest.
  *
  * @return array<string, array<string, mixed>>
