@@ -1,7 +1,5 @@
 User-agent: *
 Disallow: /user/
 Disallow: /admin/
-Disallow: /applications/*-calc
-Disallow: /applications/*-edit
 
 Sitemap: https://www.pronajemonline.cz/sitemap.xml

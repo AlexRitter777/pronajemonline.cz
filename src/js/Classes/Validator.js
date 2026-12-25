@@ -357,19 +357,6 @@ export class Validator {
 
     }
     //Contact form
-    createcontactRequest(){
-
-        this.formData = {
-
-            contactName: $('#contactName').val(),
-            contactEmail: $('#contactEmail').val(),
-            contactMessage: $('#contactMessage').val(),
-
-        }
-
-
-    }
-
     //User registration
     createregisterRequest(){
 
@@ -438,7 +425,6 @@ export class Validator {
 
         this['create' + name + 'Request']();
 
-        console.log(this.formData);
         return $.ajax({
             type: "POST",
             url: `ajax/validation/${name}`,
@@ -478,19 +464,6 @@ export class Validator {
 
                         const action = form.attr('action') || '/settlements/store';
                         form.attr('action', action).off('submit').submit();
-
-                    }
-
-                    //contact form validation
-                    else if (name === "contact")
-
-                    {
-                        form.attr('action', `/send-message`).off('submit').submit();
-
-                        /*--------------contact-page - loader-active------------------*/
-                        $('#opacity').addClass('opacity');
-                        $('.loader-wrapper').removeAttr('style');
-                        $('#contact-submit').attr('disabled', 'disabled').removeClass('submit_button').addClass('submit_button_pushed');
 
                     }
 
@@ -780,13 +753,6 @@ export class Validator {
 
 
 
-
-    validatecontactForm() {
-
-        this.processResponse('contactName');
-        this.processResponse('contactEmail');
-        this.processResponse('contactMessage');
-    }
 
     validateregisterForm(){
 

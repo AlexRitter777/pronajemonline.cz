@@ -108,7 +108,7 @@ class PropertiesController extends Controller {
             redirect('/user/login');
         }
 
-        $this->layout = 'account_form';
+        $this->layout = 'account';
 
         $userID = $_SESSION['user_id'];
 

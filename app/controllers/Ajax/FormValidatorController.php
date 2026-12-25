@@ -89,17 +89,7 @@ class FormValidatorController extends Controller {
 
     }
 
-    public function contactvalidationAction(){
-        $data = $_POST;
-        $validate = new Validation();
-        $validate->load($data);
-        $validate->validateContact();
-        echo json_encode($validate->data);
-
-        die();
-    }
-
-    public function registervalidationAction(){
+    public function validateRegistrationForm(){
         $data = $_POST;
         $validate = new Validation();
         $validate->load($data);

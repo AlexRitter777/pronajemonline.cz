@@ -20,7 +20,7 @@ class SettingsController extends AppController
 
         $this->setMeta('Nastavení uživatele', 'Změna jména a hesla uživatele');
 
-        $this->layout = 'account_form_new';
+        $this->layout = 'account';
 
     }
 

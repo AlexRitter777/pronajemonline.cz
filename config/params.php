@@ -33,25 +33,18 @@ return [
 
     // General application settings
     'admin_email' => 'admin@pronajemonline.cz',
-    'app_name' => 'pronajemonline.cz',
+    'app_name' => 'Vyúčtováno!',
 
 
     // Additional email settings
     'info_email' => 'info@pronajemonline.cz',
-    'info_email_name' => 'pronajemonline.cz',
+    'info_email_name' => 'Vyúčtováno!',
 
     // Layout includes configuration for different view contexts
     'includes' => [
-        'admin' => ['admin_header','footer','admin_side_bar'],
-        'account' => ['header','footer','left_side_bar'],
-        'account_form' => ['header','footer','left_side_bar'],
-        'account_form_new' => ['header','footer','left_side_bar'],
-        'default' => [],
+        'account' => ['logo', 'header', 'footer', 'left_side_bar'],
+        'guest' => ['logo', 'footer'],
         'pdf' => [],
-        'pronajem' => ['header', 'footer'],
-        'pronajemcalc' => ['header', 'footer'],
-        'pronajemform' => ['header', 'footer', 'left_side_bar'],
-
     ]
 
 ] + $smtpConfig; // Integrating SMTP settings with general configurations.

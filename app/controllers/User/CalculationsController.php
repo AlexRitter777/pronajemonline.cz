@@ -267,7 +267,7 @@ class CalculationsController extends AppController {
     //Vyúčtování služeb - výsledek
     public function servicescalcAction() {
         $this->setMeta('Vyúčtování služeb', 'Vyúčtování služeb spojených s užíváním bytu', '');
-        $this->layout = 'pronajemcalc';
+        $this->layout = 'account';
         $result = $this->processCalculation('services');
         $this->set(compact('result'));
     }

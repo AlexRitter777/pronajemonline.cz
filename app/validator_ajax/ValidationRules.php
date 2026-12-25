@@ -170,23 +170,6 @@ class ValidationRules
         ],
 
 
-        'modal-login' => [
-
-            'userEmail' => [
-                'required',
-                'email',
-                'max_length:80',
-                'chars',
-            ],
-
-            'userPassword' => [
-                'required',
-
-            ]
-
-
-        ],
-
         'settings' => [
 
             'user_name' => [

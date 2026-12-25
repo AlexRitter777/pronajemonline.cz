@@ -558,7 +558,7 @@
     <span><?=$result['calculationDate']; ?></span>
 </div>
 
-<div class="webmark"><i>www.pronajemonline.cz</i></div>
+<div class="webmark"><i>Vyúčtováno!</i></div>
 
 
 

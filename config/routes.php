@@ -18,6 +18,7 @@ use app\controllers\Ajax\ServicesOptionsListController;
 use app\controllers\Ajax\ValidatorController;
 use app\controllers\DashboardController;
 use app\controllers\LandlordsController;
+use app\controllers\LogoutController;
 use app\controllers\NewSettlementController;
 use app\controllers\PropertiesController;
 use app\controllers\SettlementController;
@@ -116,6 +117,14 @@ $router->add('settlements/destroy', [
 ]);
 
 
+// Start page: login form for guests, dashboard for logged-in users (see Guest middleware)
+$router->add('', [
+    'controller' => UserController::class,
+    'action' => 'login',
+    'view' => 'auth/login',
+    'middleware' => [ Guest::class ],
+]);
+
 //Auth
 $router->add('login', [
     'controller' => UserController::class,
@@ -124,14 +133,6 @@ $router->add('login', [
     'middleware' => [ Guest::class ],
 ]);
 
-
-$router->add('authorization', [
-    'controller' => UserController::class,
-    'action' => 'authorization',
-    'view' => null,
-    'middleware' => [ Guest::class ],
-
-]);
 
 $router->add('reset-password', [
     'controller' => UserController::class,
@@ -196,15 +197,65 @@ $router->add('authorization', [
 
 ]);
 
+//Registration
+$router->add('registration', [
+    'controller' => UserController::class,
+    'action' => 'registration',
+    'view' => 'auth/registration',
+    'middleware' => [ Guest::class ],
+]);
 
+$router->add('register', [
+    'controller' => UserController::class,
+    'action' => 'register',
+    'view' => null,
+    'middleware' => [ Guest::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
 
+$router->add('activation-link-sent', [
+    'controller' => UserController::class,
+    'action' => 'activationLinkSent',
+    'view' => 'auth/activation-link-sent',
+    'middleware' => [ Guest::class ],
+]);
 
+$router->add('resend-activation-link', [
+    'controller' => UserController::class,
+    'action' => 'resendActivationLink',
+    'view' => null,
+    'middleware' => [ Guest::class, PostMiddleware::class ],
+]);
 
+$router->add('activate', [
+    'controller' => UserController::class,
+    'action' => 'activate',
+    'view' => null,
+    'middleware' => [ Guest::class ],
+]);
 
+$router->add('activation-result', [
+    'controller' => UserController::class,
+    'action' => 'activationResult',
+    'view' => 'auth/activation-result',
+    'middleware' => [ Guest::class ],
+]);
 
+//Password change from the account settings
+$router->add('user/change-password-ajax', [
+    'controller' => UserController::class,
+    'action' => 'changePasswordAjax',
+    'view' => null,
+    'middleware' => [ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
 
-
-
+//Logout
+// Without CSRF check: tokens expire in 10 minutes and logout must work on a page opened for longer
+$router->add('logout', [
+    'controller' => LogoutController::class,
+    'action' => 'logout',
+    'view' => null,
+    'middleware' => [ PostMiddleware::class ],
+]);
 
 
 // Property
@@ -734,6 +785,14 @@ $router->add('ajax/validation/authorization', [
     'middleware' =>[ AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
 ]);
 
+//Registration form validation
+$router->add('ajax/validation/register', [
+    'controller' => FormValidatorController::class,
+    'action' => 'validateRegistrationForm',
+    'view' => null,
+    'middleware' =>[ AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
+]);
+
 //Reset password form validation
 $router->add('ajax/validation/sendresetlink', [
     'controller' => FormValidatorController::class,
@@ -759,28 +818,6 @@ $router->add('^services-settlements/create$', [
     'action' => 'create',
     'view' => 'services-settlements/create',
 ]);
-
-//$router->add('^login$', [
-//    'controller' => 'User',
-//    'action' => 'login',
-//    'view' => 'User/login',
-//]);
-
-$router->add('^check-user$', [
-    'controller' => 'Userajax',
-    'action' => 'checkuser',
-    'view' => null,
-
-]);
-
-$router->add('^authorization$', [
-    'controller' => 'User',
-    'action' => 'authorization',
-    'view' => null,
-
-]);
-
-
 
 $router->add('^calculations/servicesform$', ['controller' => 'Servicesform', 'action' => 'create', 'prefix' => 'User']);
 $router->add('^calculations/servicesform/edit$', ['controller' => 'Servicesform', 'action' => 'edit', 'prefix' => 'User']);
@@ -813,21 +850,6 @@ $router->add('^services/simply-meters$', ['controller' => 'Services', 'action' =
 //$router->add('^user/elsuppliers$', ['controller' => 'Elsuppliers', 'action' => 'index', 'prefix' => 'User']);
 //$router->add('^user/settings$', ['controller' => 'Settings', 'action' => 'index', 'prefix' => 'User']);
 //$router->add('^user/error$', ['controller' => 'Error', 'action' => 'index', 'prefix' => 'User']);
-
-
-// Guest routes
-// Default routes for guests visiting the site. These do not have a prefix.
-// The empty string route ('^$') directs to the main page of the site.
-$router->add('^$', ['controller' => 'Main', 'action' => 'index']); //empty string
-// Public Single Category Rote
-$router->add('^blog/category/([\w\-]+)/?', ['controller' => 'Blog', 'action' => 'category']);
-// Public Blog route
-$router->add('^blog/([\w\-]+)/?', ['controller' => 'Blog', 'action' => 'single']);
-// Universal guest route
-//$router->add('^(?P<controller>[a-z-]+)/?(?P<action>[a-z-]+)?$'); // www.example.com/controller/action
-
-
-
 
 
 //User universal route

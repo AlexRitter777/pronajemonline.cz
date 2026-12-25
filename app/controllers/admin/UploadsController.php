@@ -24,7 +24,7 @@ class UploadsController extends AppController
 
         parent::__construct($route);
 
-        $this->layout = 'admin';
+        $this->layout = 'account';
 
         if (!is_admin()) {
             throw new \Exception('Stránka nebyla nalezena', 404);

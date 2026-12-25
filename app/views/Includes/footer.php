@@ -1,6 +1,6 @@
 
 <footer class="footer">
     <div class="footer-text">
-        © <?= date('Y');?> PronajemOnline.cz — v<?= VERSION ?>
+        © <?= date('Y');?> Vyúčtováno! — v<?= VERSION ?>
     </div>
 </footer>

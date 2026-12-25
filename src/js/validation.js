@@ -3,7 +3,7 @@ import $ from 'jquery';
 
 $(document).ready(function (){
 
-    $('.calculation-form, .login-form, .reset-password-form, .new-password-form').on('submit', async function (e) {
+    $('.calculation-form, .login-form, .register-form, .reset-password-form, .new-password-form').on('submit', async function (e) {
         e.preventDefault();
 
         loaderSpinnerOn();
@@ -23,6 +23,9 @@ $(document).ready(function (){
         loaderSpinnerOff();
 
     })
+
+
+    $('.resend-form').on('submit', loaderSpinnerOn);
 
 })
 

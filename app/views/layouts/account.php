@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= pronajem\libs\CSRF::createCsrfToken() ?>">
     <base href="/">
-    <link rel="icon" type="image/x-icon" href="img/favicon.png">
+    <link rel="icon" type="image/png" href="<?= public_asset('img/favicon.png') ?>">
     <?= vite_tags('src/css/app.css') ?>
     <?php if(isset($settlementCalcPath)): ?>
         <?= vite_tags('src/css/calculations.css') ?>

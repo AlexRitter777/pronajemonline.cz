@@ -189,7 +189,8 @@ input, select, textarea {
 
 }
 
-.left-side-bar a{
+.left-side-bar a,
+.left-side-bar .logout-button {
 
     text-decoration: none;
     font-size: 1.1rem;
@@ -203,11 +204,16 @@ input, select, textarea {
     color: var(--color-accent-hover)!important;
 }
 
+.left-side-bar .logout-button {
+    padding: 0;
+}
+
 .left-side-bar a:visited {
     color: var(--color-accent);
 }
 
-.left-side-bar a:hover {
+.left-side-bar a:hover,
+.left-side-bar .logout-button:hover {
     color: var(--color-accent-hover);
 }
 

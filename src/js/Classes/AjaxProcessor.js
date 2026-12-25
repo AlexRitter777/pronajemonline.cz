@@ -109,12 +109,6 @@ export class AjaxProcessor {
 
     }
 
-    async userLogin(userEmail, userPassword, rememberMe){
-
-        return  await this.sendAjax('/user/authorization-ajax', {userEmail, userPassword, rememberMe});
-
-    }
-
     async userCheckNewPasswordMatch(userPassword, userPasswordRepeat) {
 
         return  await this.sendAjax('/validator/change-password-validation', {userPassword, userPasswordRepeat});
@@ -144,6 +138,9 @@ export class AjaxProcessor {
                 url: url,
                 method: 'post',
                 dataType: "json",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 data: data
 
             })

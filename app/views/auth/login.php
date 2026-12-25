@@ -33,7 +33,7 @@
                     </div>
 
                     <div class="register-account">
-                        <a href="user/signup" class="forgot-password">Chci se registrovat</a>
+                        <a href="registration" class="forgot-password">Chci se registrovat</a>
                     </div>
 
                     <div class="errors_field user_errors_field"></div>

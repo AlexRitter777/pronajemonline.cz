@@ -717,38 +717,6 @@ class Validation extends AppModel {
 
 
     /**
-     * Validates data from contact form
-     */
-    public function validateContact() {
-
-        $this->validateValue('contactName');
-        $this->validateLength('contactName',30);
-        $this->validateChars('contactName');
-
-        $this->validateValue('contactEmail');
-        $this->validateLength('contactEmail',30);
-        $this->validateChars('contactEmail');
-        $this->validateEmail('contactEmail');
-
-
-        $this->validateValue('contactMessage');
-        $this->validateLength('contactMessage',300);
-        $this->validateChars('contactMessage');
-
-        if ($this->errors) {
-            $this->data['errors'] = $this->errors;
-            $this->data['errorsBool'] = $this->errorsBool;
-            $this->data['success'] = false;
-        } else {
-            $this->data['success'] = true;
-        }
-
-    }
-
-
-
-
-    /**
      * Validates data from user register form
      */
     public function validateRegister(){
@@ -757,12 +725,11 @@ class Validation extends AppModel {
         $this->iSUserExistsByEmail('userEmail', 'isUserExists');
 
         $this->validateValue('userName');
-        $this->validateLength('userName', 50);
+        $this->validateLength('userName', 25);
         $this->validateChars('userName');
 
         $this->validateValue('userEmail');
-        $this->validateLength('userEmail',30);
-        $this->validateChars('userEmail');
+        $this->validateLength('userEmail', 75);
         $this->validateEmail('userEmail');
 
         $this->validateValue('userPassword');
@@ -1113,7 +1080,7 @@ class Validation extends AppModel {
      * @param int $length The maximum allowed length.
      */
     public function validateLength(string $name, int $length) {
-        if (strlen($this->attributes[$name] ?? '') > $length) {
+        if (mb_strlen($this->attributes[$name] ?? '') > $length) {
             $this->errors[$name] = 'Maximální počet symbolů pro "' . $this->desc[$name] . ' " ' . 'je ' . $length . '!';
         }
 

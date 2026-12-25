@@ -4,7 +4,7 @@
 
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Pronajemonline.cz - Potvrzení změny hesla</title>
+    <title>Vyúčtováno! - Potvrzení změny hesla</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style type="text/css">
         /**
@@ -126,7 +126,7 @@
                 <!-- start title -->
                 <tr>
                     <td align="left" bgcolor="#ffffff" style="padding: 17px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px;">
-                        <h2 style="margin: 0;">Pronájemonline.cz - Potvrzení změny hesla </h2>
+                        <h2 style="margin: 0;">Vyúčtováno! - Potvrzení změny hesla </h2>
                     </td>
                 </tr>
                 <!-- end title -->
@@ -135,8 +135,8 @@
                 <!-- start copy -->
                 <tr>
                     <td align="left" bgcolor="#ffffff" style="padding: 0 24px 24px 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
-                        <p style="margin-bottom: 5px;">Gratulujeme! Úspěšně jste změnil/a heslo na webových stránkách <span style="margin-bottom: 5px"><a href="https://pronajemonline.cz" target="_blank">www.pronajemonline.cz</a></span></p>
-                        <p style="margin-bottom: 5px">Přihlášení: <a href="http://pronajemonline.loc/user/account" target="_blank">Můj účet</a></p>
+                        <p style="margin-bottom: 5px;">Gratulujeme! Úspěšně jste změnil/a heslo na webových stránkách <span style="margin-bottom: 5px"><a href="<?= PATH; ?>" target="_blank">Vyúčtováno!</a></span></p>
+                        <p style="margin-bottom: 5px">Přihlášení: <a href="<?= PATH; ?>/login" target="_blank">Můj účet</a></p>
                     </td>
                 </tr>
                 <!-- end copy -->
@@ -166,7 +166,7 @@
                 <!-- start permission -->
                 <tr>
                     <td align="center" bgcolor="#e9ecef" style="padding: 6px 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #666;">
-                        <p style="margin: 0;">www.pronajemonline.cz</p>
+                        <p style="margin: 0;">Vyúčtováno!</p>
                     </td>
                 </tr>
                 <!-- end permission -->

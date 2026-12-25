@@ -34,7 +34,7 @@ class PostsController extends AppController
 
         parent::__construct($route);
 
-        $this->layout = 'admin';
+        $this->layout = 'account';
 
         if (!is_admin()) {
             throw new \Exception('Stránka nebyla nalezena', 404);
@@ -269,7 +269,7 @@ class PostsController extends AppController
             redirect('admin/posts');
         }
 
-        $this->layout = 'pronajem';
+        $this->layout = 'guest';
 
         $postId = $_GET['post_id'];
 

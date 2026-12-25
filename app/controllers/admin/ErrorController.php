@@ -8,7 +8,7 @@ class ErrorController extends AppController
 {
 
     public function indexAction(){
-        $this->layout = 'admin';
+        $this->layout = 'account';
 
 
         if(!is_admin()){

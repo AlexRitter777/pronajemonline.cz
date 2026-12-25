@@ -5,7 +5,7 @@
         <div class="header-logo">
             <a href="\" class="logo-link">
                 <div class="logo-items">
-                    <h1 class="header-title">pronajemonline.cz</h1>
+                    <h1 class="header-title">Vyúčtováno!</h1>
                     <h2 class="header-subtitle">Správa nemovitostí a pronájmů</h2>
                 </div>
 

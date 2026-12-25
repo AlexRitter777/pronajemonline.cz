@@ -166,6 +166,6 @@
     <span><?=$result['calculationDate']; ?></span>
 </div>
 
-<div class="webmark"><i>pronajemonline - výpočetní aplikace</i></div>
+<div class="webmark"><i>Vyúčtováno!</i></div>
 
 

@@ -4,7 +4,7 @@
 
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Pronajemonline.cz - Termín ukončení smlouvy</title>
+    <title>Vyúčtováno! - Termín ukončení smlouvy</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style type="text/css">
         /**
@@ -126,7 +126,7 @@
                 <!-- start title -->
                 <tr>
                     <td align="left" bgcolor="#ffffff" style="padding: 17px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px;">
-                        <h2 style="margin: 0;">Pronájemonline.cz - Termín ukončení smlouvy </h2>
+                        <h2 style="margin: 0;">Vyúčtováno! - Termín ukončení smlouvy </h2>
                     </td>
                 </tr>
                 <!-- end title -->
@@ -168,7 +168,7 @@
                 <!-- start permission -->
                 <tr>
                     <td align="center" bgcolor="#e9ecef" style="padding: 6px 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #666;">
-                        <p style="margin: 0;">www.pronajemonline.cz</p>
+                        <p style="margin: 0;">Vyúčtováno!</p>
                     </td>
                 </tr>
                 <!-- end permission -->

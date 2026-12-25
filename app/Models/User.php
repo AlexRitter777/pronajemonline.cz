@@ -35,9 +35,9 @@ class User extends AppModel
 
     public function sendActivationCode(string $email, string $activation_code)
     {
-        $activationLink = PATH . "/user/activate?email=$email&activation_code=$activation_code";
+        $activationLink = PATH . "/activate?" . http_build_query(['email' => $email, 'activation_code' => $activation_code]);
 
-        EmailSender::sendEmail($email,'Pronajemonline.cz - Ověření emailové adresy', 'user_activationlink', compact('activationLink'));
+        EmailSender::sendEmail($email,'Vyúčtováno! - Ověření emailové adresy', 'user_activationlink', compact('activationLink'));
 
 
 
@@ -47,7 +47,7 @@ class User extends AppModel
     {
 
 
-        EmailSender::sendEmail($email,'Pronajemonline.cz - Potvrzení registrace', 'user_register_confirmation');
+        EmailSender::sendEmail($email,'Vyúčtováno! - Potvrzení registrace', 'user_register_confirmation');
 
 
     }
@@ -55,7 +55,7 @@ class User extends AppModel
 
     public function sendResetPasswordConfirmation(string $email)
     {
-        EmailSender::sendEmail($email,'Pronajemonline.cz - Potvrzení změny hesla', 'user_passwordreset_confirmation');
+        EmailSender::sendEmail($email,'Vyúčtováno! - Potvrzení změny hesla', 'user_passwordreset_confirmation');
     }
 
 
@@ -86,7 +86,7 @@ class User extends AppModel
 
     public function findUnverifiedUserByEmail(string $email){
 
-        return R::getAll('SELECT id, activation_code, activation_expiry < now() as expired FROM users WHERE  active = 0 AND email=:email', [':email' => $email]);
+        return R::getAll('SELECT id, activation_code, activation_expiry < :now as expired FROM users WHERE  active = 0 AND email=:email', [':email' => $email, ':now' => date('Y-m-d H:i:s')]);
 
     }
 
@@ -125,13 +125,14 @@ class User extends AppModel
 
     }
 
-    public function updateActivationCode(string $userEmail, string $newCode)
+    public function updateActivationCode(string $userEmail, string $newCode, int $expiry = 1 * 24 * 60 * 60)
     {
 
         $user = R::findOne('users', 'email = ?', [$userEmail]);
 
-        if ($user->id) {
+        if ($user) {
             $user->activation_code = password_hash($newCode, PASSWORD_DEFAULT);
+            $user->activation_expiry = date('Y-m-d H:i:s', time() + $expiry);
             return R::store($user);
         } else {
             return false;
@@ -242,11 +243,11 @@ class User extends AppModel
 
             $this->deleteUserToken($_SESSION['user_id'], 'usertokens');
 
-            unset($_SESSION['username'], $_SESSION['user_id']);
+            unset($_SESSION['username'], $_SESSION['user_id'], $_SESSION['useremail']);
 
             if (isset($_COOKIE['remember_me'])){
                 unset($_COOKIE['remember_me']);
-                setcookie('remember_me', null, -1, '/');
+                setcookie('remember_me', '', time() - 3600, '/');
             }
 
 
@@ -396,9 +397,9 @@ class User extends AppModel
 
     public function sendPasswordResetCode(string $email, string $resetCode)
     {
-        $resetLink = PATH . "/password-reset-auth?email=$email&reset_code=$resetCode";
+        $resetLink = PATH . "/password-reset-auth?" . http_build_query(['email' => $email, 'reset_code' => $resetCode]);
 
-        EmailSender::sendEmail($email,'Pronajemonline.cz - Změna hesla', 'user_passwordreset', compact('resetLink'));
+        EmailSender::sendEmail($email,'Vyúčtováno! - Změna hesla', 'user_passwordreset', compact('resetLink'));
 
     }
 

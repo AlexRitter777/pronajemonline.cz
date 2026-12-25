@@ -40,15 +40,33 @@
 }
 
 .logo-link {
-    position: absolute;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    width: 100%;
 }
 
-
 .logo-image {
-    margin-top: 2%;
+    display: block;
+    width: auto;
+    height: 38px;
+}
+
+.logo-text {
+    color: #2d2b82;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Submits #logout-form, looks like a link */
+.logout-button {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .header-menu {

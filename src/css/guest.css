@@ -1,0 +1,78 @@
+/* Guest layout: login, registration, password reset */
+
+.guest-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.guest-header {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 0;
+}
+
+.guest-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.guest-content .main {
+    padding-top: 30px;
+}
+
+.guest-content .container {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+.guest-content .login-header {
+    margin-bottom: 20px;
+}
+
+.guest-content .login-area {
+    margin: 0;
+}
+
+.guest-content .login-form,
+.guest-content .register-form,
+.guest-content .reset-password-form,
+.guest-content .new-password-form,
+.guest-content .register-message {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.guest-content .field-1 {
+    width: 100%;
+    margin-right: 0;
+}
+
+.guest-content .user_errors_field {
+    width: 100%;
+    margin-right: 0;
+}
+
+.guest-content .alert {
+    margin-top: 30px;
+}
+
+.guest-content .resend {
+    border: 0;
+    background: none;
+    color: var(--color-accent-hover);
+    font-family: inherit;
+    cursor: pointer;
+}

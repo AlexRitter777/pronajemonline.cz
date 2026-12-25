@@ -17,66 +17,6 @@ $(document).on('select2:open', () => {
 
 
 
-/*-----Chek if user exists by e-mail-------------*/
-
-$(document).ready(function (){
-
-    $("#userEmail").focusin(function(){
-
-        $('.error-user').empty();
-
-    })
-
-    $("#userEmail").focusout(function () {
-    let request = {
-        email: $("#userEmail").val(),
-    }
-        $.ajax({
-            type: "POST",
-            url: "/check-user",
-            data: request,
-            dataType: "json",
-            encode: true,
-        })
-            .done(function (data){
-
-                $('.error-user').empty();
-
-                if(data) {
-                    $('.error-user').append('<span class="error">' + data + '</span>');
-                    $('#signup-submit').prop('disabled', true).addClass('disabled');
-
-                }else {
-                    $('#signup-submit').prop('disabled', false).removeClass('disabled');
-                }
-
-            })
-
-            .fail(function (data){
-
-                console.log('Error!');
-
-            })
-
-    })
-
-})
-
-
-
-/*--------------Loader-active-User-Resend-Emails------------------*/
- $(document).ready(function (){
-
-     $(".resend").click(function (){
-         $('#opacity').addClass('opacity');
-         $('.loader-wrapper').removeAttr('style');
-         $('#contact-submit').attr('disabled', 'disabled').removeClass('submit_button').addClass('submit_button_pushed');
-
-     })
-
- })
-
-
 /*-------------------------User account table rows click------------------*/
 
 $(document).ready(function () {

@@ -3,16 +3,15 @@
 namespace app\controllers;
 
 use app\Models\User;
-use app\Support\Account;
+use app\Support\validation\Validation;
 use Exception;
 use pronajem\base\Controller;
-use RedBeanPHP\R;
 
 class UserController extends Controller
 {
 
-
-
+    // All pages of this controller are for guests
+    public $layout = 'guest';
 
     public function login()
     {
@@ -35,7 +34,7 @@ class UserController extends Controller
     public function sendPasswordResetLink(){
 
         if(empty($_POST['userEmail'])){
-            redirect('login');
+            redirect('/login');
         }
 
         $email = $_POST['userEmail'];
@@ -61,7 +60,7 @@ class UserController extends Controller
 
 
         }else{
-            redirect('/user/login');
+            redirect('/login');
         }
 
     }
@@ -82,7 +81,6 @@ class UserController extends Controller
         $resetUser = $user->verifyResetToken($resetCode);
 
         if($resetUser){
-            $_SESSION['reset_user_id'] = $resetUser[0]['id'];
             $_SESSION['reset_user_id'] = $resetUser[0]['id'];
             $_SESSION['password_reset_form'] = true;
             redirect('new-password-form');
@@ -124,7 +122,7 @@ class UserController extends Controller
 
         unset($_SESSION['password_reset_result']);
 
-        $this->setMeta('Password reset result', 'Zapomenuté heslo' );
+        $this->setMeta('Zapomenuté heslo');
 
     }
 
@@ -132,12 +130,12 @@ class UserController extends Controller
 
 
         if(!isset($_SESSION['password_reset_form'])){
-            redirect('login');
+            redirect('/login');
         }
 
         unset($_SESSION['password_reset_form']);
 
-        $this->setMeta('Password reset', 'Zapomenuté heslo' );
+        $this->setMeta('Zapomenuté heslo');
 
     }
 
@@ -209,85 +207,62 @@ class UserController extends Controller
 
 
 
-//-------------------------------------------
-
-    public function signupAction() {
-
-
-        if(is_user_logged_in()){
-            redirect('/user/account');
-        }
-
+    public function registration()
+    {
         $this->setMeta('Registrace uživatele');
-        $this->layout = 'pronajemform';
-
     }
+
 
 
     /**
      * @throws Exception
      */
-    public function registerAction() : void // test wrong resending email with link
+    public function register()
     {
 
-        if(is_user_logged_in()){
-            redirect('/user/account');
+        // The form is checked by ajax before submitting, the server must not rely on that
+        $data = [];
+        foreach (['userName', 'userEmail', 'userPassword', 'userPasswordRepeat'] as $field) {
+            $data[$field] = is_string($_POST[$field] ?? null) ? $_POST[$field] : '';
         }
 
+        $validation = new Validation();
+        $validation->load($data);
+        $validation->validateRegister();
 
-        if (($_POST) && !empty($_POST['userName']) && !empty($_POST['userEmail']) && !empty($_POST['userPassword'])){
-
-            $userName = $_POST['userName'];
-            $userPassword = $_POST['userPassword'];
-            $userEmail = $_POST['userEmail'];
-
-            $user = new User();
-
-            if($user->isUserExist($userEmail) && $user->isUserActiveByEmail($userEmail)){
-                redirect('login');
-            }
-
-            if(!$user->isUserActiveByEmail($userEmail)){
-                $user->deleteUserByEmail($userEmail);
-            }
-
-            $activationCode = $user->activationCodeGen();
-
-            if($user->registerUser($userEmail, $userName, $userPassword, $activationCode)) {
-
-                $user->sendActivationCode($userEmail, $activationCode);
-                $_SESSION['user_email'] = $userEmail;
-                $_SESSION['activation_email_sent'] = true;
-
-            } else {
-
-                throw new Exception('Chyba registraci!', 500);
-
-            }
-
-            redirect('/user/activation-link-sent');
-
-        } else {
-
-            redirect('/user/signup');
-
+        if (!$validation->data['success']) {
+            flash('registration', implode('<br>', array_map('htmlspecialchars', $validation->data['errors'])), 'error');
+            redirect('/registration');
         }
+
+        $userEmail = $data['userEmail'];
+
+        $user = new User();
+
+        // Only a not activated account can exist here, registration starts again
+        $user->deleteUserByEmail($userEmail);
+
+        $activationCode = $user->activationCodeGen();
+
+        if (!$user->registerUser($userEmail, $data['userName'], $data['userPassword'], $activationCode)) {
+            throw new Exception('Chyba registrace!', 500);
+        }
+
+        $user->sendActivationCode($userEmail, $activationCode);
+        $_SESSION['activation_email'] = $userEmail;
+
+        redirect('/activation-link-sent');
 
     }
 
 
-    public function activationlinksentAction(){
 
-        if (is_user_logged_in()){
-            redirect('/user/account');
+    public function activationLinkSent()
+    {
+
+        if (empty($_SESSION['activation_email'])) {
+            redirect('/registration');
         }
-
-/*        if(!isset($_SESSION['activation_email_sent'])){
-            redirect('signup');
-        }*/
-
-        unset($_SESSION['activation_email_sent']);
-
 
         $this->setMeta('Registrace uživatele');
 
@@ -298,179 +273,91 @@ class UserController extends Controller
     /**
      * @throws Exception
      */
-    public function resendactivationemailAction()
+    public function resendActivationLink()
     {
-        if(is_user_logged_in()){
-            redirect('/user/account');
+
+        if (empty($_SESSION['activation_email'])) {
+            redirect('/registration');
         }
 
-        if (!empty($_SESSION['user_email'])){
+        $userEmail = $_SESSION['activation_email'];
+        $user = new User();
 
-            $user = new User();
-            $userEmail = $_SESSION['user_email'];
-
-            if (!$user->isUserActiveByEmail($userEmail) && $user->isUserExist($userEmail)){
-                $activationCode = $user->activationCodeGen();
-                if($user->updateActivationCode($userEmail, $activationCode)){
-
-                    $user->sendActivationCode($userEmail, $activationCode);
-
-                }else{
-                    throw new Exception('Chyba registraci!', 500);
-                }
-
-            }else{
-                redirect('/user/login');
-            }
-
-        }else{
-
-            redirect('/user/signup');
+        if (!$user->isUserExist($userEmail)) {
+            unset($_SESSION['activation_email']);
+            redirect('/registration');
         }
 
+        if ($user->isUserActiveByEmail($userEmail)) {
+            unset($_SESSION['activation_email']);
+            redirect('/login');
+        }
+
+        $activationCode = $user->activationCodeGen();
+
+        if (!$user->updateActivationCode($userEmail, $activationCode)) {
+            throw new Exception('Chyba zápisu do DB!', 500);
+        }
+
+        $user->sendActivationCode($userEmail, $activationCode);
+
+        flash('activation', 'E-mail byl znovu odeslán.', 'success');
+        redirect('/activation-link-sent');
 
     }
 
 
 
-    public function activateAction(){
+    public function activate()
+    {
 
+        $email = $_GET['email'] ?? '';
+        $activationCode = $_GET['activation_code'] ?? '';
 
-        if(is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if(isset($_GET['email']) && isset($_GET['activation_code'])) {
-
-            unset($_SESSION['user_email']);
-            $email = $_GET['email'];
-            $activationCode = $_GET['activation_code'];
-
-            $user = new User();
-
-            if (!$user->isUserExist($email)){
-                redirect('/user/signup');
-            }
-
-            if ($user->isUserActiveByEmail($email)) {
-                redirect('/user/login');
-            }
-
-            $newUser = $user->findUnverifiedUser($activationCode, $email);
-
-            if($newUser[0]['id'] && $user->activateUser($newUser[0]['id'])){
-
-                $_SESSION['verification_result'] = 'Gratulujeme! Vás účet byl úspěšně aktivován. Můžete <a class="login_link" href="/user/login">se přihlásit</a>.';
-                $user->sendRegisterConfirmation($email);
-
-            } else {
-
-                $_SESSION['verification_result'] = 'Aktivační odkaz není validní!';
-            }
-
-            redirect('verification-result');
-
-        } else {
-
-            redirect('/user/signup');
-
-        }
-
-    }
-
-    public function verificationresultAction(){
-        if (is_user_logged_in()){
-            redirect('/user/account');
-        }
-
-        if (!isset($_SESSION['verification_result'])){
-            redirect('/user/login');
-        }
-
-        $verificationResult = $_SESSION['verification_result'];
-
-        $this->set(compact('verificationResult'));
-
-        unset($_SESSION['verification_result']);
-
-        $this->setMeta('Verification result', 'Registrace' );
-
-    }
-
-
-
-
-
-
-
-
-
-    public function logoutAction() {
-
-        if(!is_user_logged_in()){
-            redirect('/user/login');
+        if (!is_string($email) || !is_string($activationCode) || !$email || !$activationCode) {
+            redirect('/registration');
         }
 
         $user = new User();
-        $user->logout();
-        redirect('/user/login');
 
+        if ($user->isUserActiveByEmail($email)) {
+            redirect('/login');
+        }
+
+        $newUser = $user->findUnverifiedUser($activationCode, $email);
+
+        if ($newUser && $user->activateUser($newUser[0]['id'])) {
+
+            unset($_SESSION['activation_email']);
+            $user->sendRegisterConfirmation($email);
+            $_SESSION['activation_result'] = true;
+
+        } else {
+            $_SESSION['activation_result'] = false;
+        }
+
+        redirect('/activation-result');
 
     }
 
 
 
-    public function authorizationajaxAction(){
+    public function activationResult()
+    {
 
-        if (is_user_logged_in()){
-            echo json_encode(['success' => false]);
-            die();
+        if (!isset($_SESSION['activation_result'])) {
+            redirect('/login');
         }
 
-        if (isset($_SERVER['HTTP_X_REQUESTED_WITH'])) {
-            //check if is it ajax and method GET
-            if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        $isActivated = $_SESSION['activation_result'];
 
-                $userEmail = $_POST['userEmail'];
-                $userPassword = $_POST['userPassword'];
-                $rememberMe = isset($_POST['remember_me']);
+        unset($_SESSION['activation_result']);
 
-                $user = new User();
+        $this->set(compact('isActivated'));
 
-                if (!$user->login($userEmail, $userPassword, $rememberMe)){
-
-                    echo json_encode(['success' => false]);
-                    die();
-
-                }
-
-                echo json_encode(['success' => true]);
-                die();
-
-            }
-        }
-
-        redirect('/user/login');
-
+        $this->setMeta('Dokončení registrace');
 
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -479,64 +366,33 @@ class UserController extends Controller
      *
      * @throws Exception
      */
-    public function changepasswordajaxAction(){
+    public function changePasswordAjax()
+    {
 
-        if (!is_user_logged_in()){
-            redirect('user/login');
+        $userId = $_SESSION['user_id'];
+        $currentPassword = $_POST['current_password'] ?? '';
+        $newPassword = $_POST['new_password'] ?? '';
+
+        $user = new User();
+        $currentUser = $user->findUserById($userId);
+
+        if (!$currentUser
+            || strlen($newPassword) < 8
+            || !$user->checkUserPassword($currentUser->email, $currentPassword)
+        ) {
+            echo json_encode(['success' => false]);
+            die();
         }
 
-        //check if is not direct url request
-        if (isset($_SERVER['HTTP_X_REQUESTED_WITH'])) {
-            //check if is it ajax and method GET
-            if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-
-
-                $userId = $_SESSION['user_id'];
-                $currentPassword = $_POST['current_password'];
-                $newPassword = $_POST['new_password'];
-
-                $user = new User();
-
-                //get current user email
-                if($currentUser = $user->findUserById($userId)){
-
-                    $userEmail = $currentUser->email;
-
-                    //Check current email and password
-                    if($user->checkUserPassword($userEmail, $currentPassword)){
-
-                        //change user password
-                        if ($user->changePassword($userId, $newPassword)) {
-
-                            //send email confirmation
-                            $user->sendResetPasswordConfirmation($userEmail);
-
-                            echo json_encode(['success' => true]);
-                            die();
-
-                        } else {
-                            throw new Exception('Chyba zápisu do DB!', 500);
-                        }
-
-
-                    } else {
-
-                        echo json_encode(['success' => false]);
-                        die();
-
-                    }
-
-                }
-
-                echo json_encode(['success' => false]);
-                die();
-
-            }
-
+        if (!$user->changePassword($userId, $newPassword)) {
+            throw new Exception('Chyba zápisu do DB!', 500);
         }
+
+        $user->sendResetPasswordConfirmation($currentUser->email);
+
+        echo json_encode(['success' => true]);
+        die();
 
     }
-
-
 
 }
