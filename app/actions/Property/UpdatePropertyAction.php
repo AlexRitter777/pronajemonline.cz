@@ -25,7 +25,11 @@ final class UpdatePropertyAction
 
         $this->personsService->assertBelongToUser($data, $userId);
 
-        if (!$property->updateAll($data->toDatabase(), $record)) {
+        $updated = $property->updateAll($data->toDatabase() + [
+            'updated_at' => date('Y-m-d H:i:s'),
+        ], $record);
+
+        if (!$updated) {
             throw new RecordNotUpdatedException();
         }
     }

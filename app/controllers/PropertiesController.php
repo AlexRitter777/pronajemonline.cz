@@ -53,7 +53,8 @@ class PropertiesController extends Controller {
 
         $this->setMeta('Nemovitosti', 'Seznam nemovitostí');
 
-        $result = $this->property->getPaginatedRecords(10, null, [], $userID);
+        // Older properties have no created_at, the id keeps their order stable
+        $result = $this->property->getPaginatedRecords(10, null, [], $userID, 'ORDER BY created_at DESC, id DESC');
 
         $properties = $result->records;
         $pagination = $result->pagination;
