@@ -356,7 +356,7 @@ export class Validator {
         }
 
     }
-    //Contact form
+
     //User registration
     createregisterRequest(){
 
@@ -430,7 +430,6 @@ export class Validator {
                     );
 
                     this['validate'+ name + 'Form']();
-                    // this.loaderSpinnerProfileOff();
 
 
                 } else {
@@ -477,53 +476,6 @@ export class Validator {
                 );
             })
 
-    }
-
-    //called from main.js
-    ajaxModalValidation(name, data){
-        let result;
-        $.ajax({
-            type: "POST",
-            url: `/validator/modal-new-${name}-validation`,
-            data: data,
-            dataType: "json",
-            encode: true,
-            async: false,
-
-        })
-            .done((data) => {
-                console.log(data); //debugging
-
-                this.data = data;
-
-
-
-                if (!data.success) {
-
-                    $(".modal_errors_field").append(
-                        '<ul class = "errors" id = "errors"></ul>'
-                    );
-
-                    this['validatenew'+ name + 'modalForm']();
-                    result =  false;
-
-                } else {
-
-                   result =  true;
-
-                }
-
-
-            })
-            .fail(function(data){
-                console.log("error");
-                $(".modal_errors_field").append(
-                    '<p class = "errors">Server connection error! Please try again later!</p>'
-                );
-               result =  false;
-            })
-
-        return result;
     }
 
    validateservicesForm(){
@@ -738,7 +690,6 @@ export class Validator {
 
     validateauthorizationForm(){
 
-        this.processResponse('userName');
         this.processResponse('userEmail');
         this.processResponse('userPassword');
         this.processResponse('checkUserPassword');
@@ -757,26 +708,6 @@ export class Validator {
         this.processResponse('userPassword');
         this.processResponse('userPasswordRepeat');
         this.processResponse('comparePasswords');
-
-    }
-
-    validatenewtenantmodalForm() {
-
-        this.processResponse('tenant_name');
-        this.processResponse('tenant_address');
-        this.processResponse('tenant_email');
-        this.processResponse('tenant_phone_number');
-        this.processResponse('tenant_account');
-
-    }
-
-    validatenewlandlordmodalForm() {
-
-        this.processResponse('landlord_name');
-        this.processResponse('landlord_address');
-        this.processResponse('landlord_email');
-        this.processResponse('landlord_phone_number');
-        this.processResponse('landlord_account');
 
     }
 
@@ -939,29 +870,5 @@ export class Validator {
 
         }
     }
-
-
-    loaderSpinnerOn(){
-        $('#opacity').addClass('opacity');
-        $('.loader-wrapper').removeAttr('style');
-        $('#contact-submit').attr('disabled', 'disabled').removeClass('submit_button').addClass('submit_button_pushed');
-    }
-
-    loaderSpinnerProfileOn(){
-        $('#opacity').addClass('opacity');
-        $('.loader-wrapper').removeAttr('style');
-        $('#profile-submit').attr('disabled', 'disabled').addClass('submit_button_profile_pushed');
-    }
-
-    loaderSpinnerProfileOff(){
-        $('#opacity').removeClass('opacity');
-        $('.loader-wrapper').attr('style', 'display:none;');
-        $('#profile-submit').removeAttr('disabled').removeClass('submit_button_profile_pushed');
-    }
-
-
-
-
-
 
 }
