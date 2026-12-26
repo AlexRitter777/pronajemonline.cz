@@ -14,6 +14,7 @@ use app\Models\TotalSettlement;
 use app\Models\UniversalSettlement;
 use app\Services\Calculations\SaveCalculationService;
 use app\Support\Calculators\CalculatorFactory;
+use app\Support\SettlementHelper;
 use DI\Attribute\Inject;
 use DateTimeInterface;
 use pronajem\base\Controller;
@@ -142,8 +143,8 @@ class SettlementController extends Controller
 
     public function edit(int $settlementId): void
     {
-        $settlementType = $this->resolveSettlementType();
-        $settlement = $this->findSettlement($settlementType, $settlementId);
+        $settlementType = SettlementHelper::resolveType();
+        $settlement = SettlementHelper::find($settlementType, $settlementId, (int) $_SESSION['user_id']);
         $settlementData = $this->dataResolver->fromDatabase($settlementType, $settlement);
 
         $data = $this->prepareFormData($settlementData);
@@ -167,8 +168,8 @@ class SettlementController extends Controller
 
     public function update(int $settlementId): void
     {
-        $settlementType = $this->resolveSettlementType();
-        $this->findSettlement($settlementType, $settlementId);
+        $settlementType = SettlementHelper::resolveType();
+        SettlementHelper::find($settlementType, $settlementId, (int) $_SESSION['user_id']);
 
         $data = sanitize($_POST);
         $postedType = SettlementType::tryFrom($data['formType'] ?? '');
@@ -200,14 +201,10 @@ class SettlementController extends Controller
 
     public function show(int $settlementId){
 
-        $settlementType = $this->resolveSettlementType();
-        $settlement = $this->findSettlement($settlementType, $settlementId);
+        $settlementType = SettlementHelper::resolveType();
+        $settlement = SettlementHelper::find($settlementType, $settlementId, (int) $_SESSION['user_id']);
 
-        $settlementData = $this->dataResolver->fromDatabase($settlementType, $settlement);
-
-        $calculator = CalculatorFactory::create($settlementType->value);
-
-        $result = $calculator->calculate($settlementData);
+        $result = SettlementHelper::calculate($settlementType, $settlement);
 
         $this->setMeta($settlementType->label());
 
@@ -247,34 +244,6 @@ class SettlementController extends Controller
             redirect();
         }
 
-    }
-
-    private function resolveSettlementType(): SettlementType
-    {
-        $settlementType = SettlementType::tryFrom($_GET['type'] ?? '');
-
-        if ($settlementType === null) {
-            flash('error', 'Neznámý typ vyúčtování.', 'error');
-            redirect('/settlements');
-        }
-
-        return $settlementType;
-    }
-
-    private function findSettlement(SettlementType $type, int $settlementId): array
-    {
-        $entity = $type->entity();
-        $settlement = $this->$entity->getOneRecordAsArray(
-            (string) $settlementId,
-            (int) $_SESSION['user_id']
-        );
-
-        if ($settlement === null) {
-            flash('error', 'Vyúčtování nebylo nalezeno.', 'error');
-            redirect('/settlements');
-        }
-
-        return $settlement;
     }
 
     private function prepareFormData(SettlementData $settlementData): array
