@@ -388,11 +388,6 @@ abstract class Model {
     }
 
 
-    protected function getRecordsByFields(array $conditions): array
-    {
-    }
-
-
     public function getSlug(string $url) : string
     {
         $needlePosition = strrpos($url, "/");
