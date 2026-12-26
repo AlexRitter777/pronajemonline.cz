@@ -1,5 +1,3 @@
-
-
 .content{
  min-height: 91%;
 }
@@ -18,30 +16,12 @@
 }
 
 
-
-
-
-
 .title{
   font-size: 1.5em;
   text-align: center;
   padding-top: 30px;
   padding-bottom: 20px;
 }
-
-.subtitle{
-  font-size: 1.2em;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  padding-top: 20px;
-}
-
-.h3-subtitle{
-  margin-bottom: 15px;
-}
-
-
-
 
 
 .field-1{
@@ -91,7 +71,6 @@
     float: left;
     margin-right: 5px;
 }
-
 
 
 .icon_help{
@@ -330,16 +309,6 @@
 .error_field_form {
   border-color: var(--error-border)!important;
   border-width: 1.5px!important;
-}
-
-.error_field_form_select2 {
-  border: 1.5px solid #c00!important;
-  height: 32px!important;
-  border-radius: 2px!important;
-  box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 6%);
-  /*font-family: 'Open Sans', sans-serif;*/
-  font-size: 12.5px!important;
-  font-weight: 300;
 }   
 
 
@@ -362,18 +331,7 @@
 }
 
 
-
 /*-----------------Electro-form (additional to services-form)---------------------------*/
-
-.field-start-electro {
-  margin: 0;
-  width: 33%;
-}
-
-.field-finish-electro {
-  margin: 0;
-  width: 33%;
-}
 
 .meters-electro{
   margin-bottom: 10px;
@@ -401,74 +359,17 @@
 }
 
 
-
 .cena_electro .icon_help {
   float: right;
   margin-left: 5px;
 }
 
 
-
-
-
-
 /*--------------------------------Kontakt-------------------------------------*/
-
-.contact-header::after {
-  content: "";
-  height: 150px;
-  opacity: .3;
-  background-image: url('/img/calculations.jpg');
-  background-position: center;
-  background-size: cover;
-  display: block;
-  top: 80px;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  position: absolute;
-  z-index: -1;
-  max-width: 850px;
-  margin: 0 auto 0;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-
-
-.contact-title{
-
-  text-transform: uppercase;
-  text-align: center;
-  margin-bottom: 50px;
-  padding-top: 20px;
-  font-size: 2.5em;
-  color: var(--color-accent);
-}
 
 .submit-container {
   display: flex;
   justify-content: space-around;
-}
-
-.contact-form {
-  background-color: inherit;
-  box-shadow: none;
-  min-height: unset;
-  max-width: 850px;
-  margin-top: 80px;
-  padding-top: 30px;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.contact-area label{
-  color: var(--color-accent);
-}
-
-.text-message {
-  height: 120px;
 }
 
 
@@ -495,368 +396,6 @@
 }
 
 
-
-
-/*---------------------------------Message------------------------------------*/
-
-.message {
-  margin-top: 175px;
-  text-align: center;
-  font-size: 1.5em;
-  font-weight: 700;
-  color: var(--color-accent);
-}
-
-
-
-/*------------------Index-------------------*/
-.index-container {
-  max-width: 1300px;
-  margin: 0 auto 0;
-  padding-left: 2%;
-  padding-right: 2%;
-}
-
-
-.header-top {
-  max-width: 1300px;
-  height: 400px;
-  margin: 80px auto 20px;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-  position: relative;
-}
-
-.header-top-image::after {
-  content: "";
-  background-image: url(/img/header-app.jpg);
-  z-index: -1;
-  opacity: 0.25;
-  height: 400px;
-  position: absolute;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-  background-position: center;
-  background-size: cover;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-}
-
-
-.top-title-wrapper {
-  padding-top: 10%;
-  padding-left: 3%;
-}
-
-.header-top-title {
-  max-width: 80%;
-  display: block;
-  color: var(--color-accent);
-}
-
-.header-top-title-text {
-  font-size: 2em;
-  line-height: 50px;
-  font-weight: 700;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-.top-title-wrapper a {
-  display: block;
-  color: #ffffff;
-  font-size: 1.2em;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 5px;
-}
-
-.header-top-button {
-  border-radius: 4px;
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 8%);
-  transition: all .2s ease;
-  opacity: .9;
-  cursor: pointer;
-  min-width: 140px;
-}
-
-.header-top-title + .header-top-button {
-  margin-right: 20px;
-}
-
-.header-top-button:hover{
-  opacity: 0.7;
-}
-
-.main-phrases {
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.text-block-1, .text-block-2 {
-  display: flex;
-  justify-content: space-between;
-  width: 49%;
-}
-
-.text-block {
-  width: 48%;
-  height: 250px;
-  position: relative;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.text-block ul {
-  padding: 15px;
-  margin-top: 0;
-
-}
-
-.text-block li {
-  margin-top: 10px;
-  font-size: 1.3em;
-  color: var(--color-accent);
-  font-weight: 700;
-  list-style: none;
-  line-height: 20px;
-}
-
-.text-block li:first-child {
-  margin-bottom: 10px;
-  margin-top: 0;
-  text-transform: uppercase ;
-  width: 110%;
-
-}
-
-.picture-block {
-  background-color: #E6EEE8;
-  width: 48%;
-  height: 250px;
-  opacity: .8;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.left-block {
-  background-image: url('/img/keys-70.jpg');
-  background-position: center;
-  background-size: cover;
-}
-
-.right-block {
-  background-image: url('/img/couple70.jpg');
-  background-position: center;
-  background-size: cover;
-
-}
-
-.try-app {
-  margin: 0 auto 20px;
-  height: 50px;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.try-app a {
-  font-size: 1.5em;
-  color: var(--color-accent);
-  text-decoration: none;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-align: center;
-  margin: 0;
-  line-height: 48px;
-  display: block;
-}
-
-.try-app a:hover{
-  opacity: 0.6;
-}
-
-.features {
-  display: flex;
-  justify-content: space-between;
-}
-
-.feature {
-  width: 32%;
-  height: 320px;
-  display: flex;
-  position: relative;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-
-.feature span {
-  font-size: 2em;
-  color: var(--color-accent);
-  font-weight: 700;
-  text-transform: uppercase;
-  text-align: center;
-
-}
-
-
-.first-feature::after {
-  content: "";
-  height: 320px;
-  opacity: .3;
-  background-image: url('/img/interface.jpg');
-  background-position: center;
-  background-size: cover;
-  display: block;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  position: absolute;
-  z-index: -1;
-  border-radius: 8px;
-
-
-}
-
-.first-feature:hover::after{
-  opacity: .5;
-  transition: linear .2s;
-
-}
-
-.second-feature::after {
-  content: "";
-  height: 320px;
-  opacity: .3;
-  background-image: url('/img/outputs.jpg');
-  background-position: center;
-  background-size: cover;
-  display: block;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  position: absolute;
-  z-index: -1;
-  border-radius: 8px;
-}
-
-.second-feature:hover::after{
-  opacity: .5;
-  transition: linear .2s;
-}
-
-.third-feature::after {
-  content: "";
-  height: 320px;
-  opacity: .3;
-  background-image: url('/img/about.jpg');
-  background-position: center;
-  background-size: cover;
-  display: block;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  position: absolute;
-  z-index: -1;
-  border-radius: 8px;
-}
-
-.third-feature:hover::after{
-  opacity: .5;
-  transition: linear .2s;
-}
-
-
-
-.final-thesis {
-  padding-top: 15px;
-  margin-bottom: 20px;
-
-}
-
-
-.list-of-thesis{
-  min-height: 310px;
-  display: flex;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-  flex-direction:column;
-  padding-top: 15px;
-  padding-bottom:   15px;
-}
-
-.list-of-thesis-row-1 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.list-of-thesis-row-2 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.list-of-thesis ul>li {
-  font-size: 1.3em;
-  color: var(--color-accent);
-  font-weight: 700;
-  line-height: 30px;
-  padding-left: 10px;
-  margin-bottom: 3px;
-}
-
-.list-of-thesis ul>li::marker{
-  content: "✔";
-  color: var(--color-accent);
-}
-
-.list-of-thesis ul {
-  max-width: 70%;
-}
-
-.calculator {
-  fill: var(--color-accent);
-  padding-top: 10px;
-  padding-left: 4%;
-  height: 200px;
-  width: 200px;
-  margin-right: 7%;
-}
-
-.final-button {
-  margin: 0 10px 0 10px;
-}
-
-.final-button a {
-  display: block;
-  color: #ffffff;
-  font-size: 1.2em;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 5px;
-}
-
-
 /*------------------------------Aplikace--------------------------------*/
 
 .app-container {
@@ -864,144 +403,6 @@
   margin: 0 auto 0;
 
 }
-
-
-
-.calculation-header::after {
-  content: "";
-  height: 150px;
-  opacity: .3;
-  background-image: url('/img/calculations.jpg');
-  background-position: center;
-  background-size: cover;
-  display: block;
-  top: 80px;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  position: absolute;
-  z-index: -1;
-  max-width: 850px;
-  margin: 0 auto 0;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.calculation-header {
-
-  width: 50%;
-  padding-bottom: 70px;
-  margin: 0 auto;
-}
-
-.calculation-header h1 {
-  padding-top: 20px;
-  padding-bottom: 30px;
-  font-size: 1.8em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-/*------------------------------About--------------------------------*/
-
-.about-container {
-  max-width: 850px;
-  margin: 0 auto 0;
-
-}
-
-.about-header {
-  width: 50%;
-  padding-bottom: 30px;
-  margin: 0 auto;
-}
-
-.about-header h1 {
-  padding-top: 20px;
-  padding-bottom: 30px;
-  font-size: 1.8em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.about-header::after {
-  content: "";
-  height: 150px;
-  opacity: .15;
-  background-image: url('/img/calculations.jpg');
-  background-position: center;
-  background-size: cover;
-  display: block;
-  top: 80px;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  position: absolute;
-  z-index: -1;
-  max-width: 850px;
-  margin: 0 auto 0;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.about-text {
-  padding: 3% 5% 5% 5%;
-  text-align: left;
-  margin-bottom: 20px;
-  min-height: 600px;
-  border: solid 1px #C9EED2;
-  box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-  border-radius: 8px;
-}
-
-.about-text p,
-.about-text ul{
-  color: var(--color-accent);
-  font-size: 1.2em;
-  line-height: 25px;
-  text-indent: 30px;
-  font-weight: 700;
-
-}
-
-.about-text ul {
-  text-indent: unset;
-}
-
-.about-text span {
-  text-decoration: underline;
-}
-
-
-.about-buttons .header-top-button {
-  padding: 5px;
-  margin: 0 20px 0 20px;
-}
-
-.about-buttons a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.about-buttons {
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-}
-
-
 
 
 /*--------------------------------Login and Register-------------------------------------------*/
@@ -1096,15 +497,6 @@
   line-height: 22px;
 }
 
-.login-link{
-  transition: all .2s ease;
-  color: var(--color-accent);
-}
-
-.login-link:hover{
-  text-decoration: none;
-}
-
 .resend {
 
   text-decoration: none;
@@ -1122,60 +514,11 @@
   text-align: left;
 }
 
-.user_errors {
-  color: #D8000C;
-  background-color: #FFD2D2;
-  padding: 15px 0 15px 60px;
-  font-weight: 600;
-  text-align: left;
-}
-
-
-.error {
-  color: #D8000C;
-  font-weight: 600;
-}
-
-.error-user {
-  margin-bottom: 5px;
-}
-
-.disabled {
-
-  pointer-events: none;
-  opacity: 0.3;
-
-}
-
 .forgot_label_text{
 
   margin-bottom: 10px;
 
 }
-
-
-/*.pagination {*/
-/*  list-style: none;*/
-/*  display: flex;*/
-/*  justify-content: center;*/
-/*}*/
-
-/*.pagination .active {*/
-/*  text-decoration: underline;*/
-/*}*/
-
-/*.pagination li {*/
-/*  padding: 0 5px 0 5px;*/
-/*  font-weight: 700;*/
-/*}*/
-
-/*.pagination a {*/
-/*  text-decoration: none;*/
-/*}*/
-
-/*.is_active {*/
-/*  text-decoration: underline!important;*/
-/*}*/
 
 .empty-data {
   font-size: 1.8em;
@@ -1188,100 +531,12 @@
 /*-------------------------------Responsive design-------------------------------*/
 
 
-/*------------------------------1050 px------------------------------------*/
-
-@media only screen and (max-width: 1050px){
-  .text-block li{
-    font-size: 1em ;
-    line-height: 21px;
-  }
-  .header-top-title {
-    max-width: 95%;
-  }
-
-  .about-header {
-    width: 70%;
-  }
-
-}
-
-
-
 /*------------------------------840 px------------------------------------*/
 
 @media only screen and (max-width: 840px) {
 
 
-
-  /*-----Index--------*/
-
-  .main-phrases{
-    flex-direction: column;
-  }
-
-  .text-block-1, .text-block-2 {
-    width: unset;
-  }
-
-  .text-block-1 {
-    margin-bottom: 20px;
-  }
-
-  .header-top-title-text {
-  font-size: 1.7em;
-  }
-
-  .header-top {
-    height: 300px;
-
-  }
-
-  .header-top-image::after{
-    background-image: url('/img/header-app - 800px.jpg');
-    height: 300px;
-
-  }
-
-  .top-title-wrapper {
-    bottom: 230px;
-  }
-
-  .header-top-title-text {
-    margin-bottom: 20px;
-  }
-  .main-phrases {
-    bottom: 115px;
-  }
-
-  .text-block, .picture-block {
-    width: 48.5%;
-  }
-
-  .text-block li{
-    font-size: 1.2em ;
-    line-height: 25px;
-  }
-
-
-  .list-of-thesis ul>li {
-    font-size: 1.2em;
-  }
-
-  .calculator {
-    height: 150px;
-    width: 150px;
-  }
-
-
   /*----------Aplikace---------*/
-
-  .item-1, .item-4 {
-    margin-left: 3%;
-  }
-
-  .item-3, .item-6 {
-    margin-right: 3%;
-  }
 
   .app-block-desc {
     padding-top: 1%;
@@ -1290,37 +545,9 @@
 
 }
 
-
-/*------------------------------768 px------------------------------------*/
-@media only screen and (max-width: 768px){
-
-}
-
-
-/*------------------------------------------------------------------------*/
-
 /*------------------------------700 px------------------------------------*/
 
 @media only screen and (max-width: 700px) {
-
-
-
-
-
-
-/*-----Index--------*/
-
-  .header-top-title-text {
-    font-size: 1.5em;
-  }
-
-  .calculator {
-    display: none;
-  }
-
-  .list-of-thesis-row-1 ul{
-    max-width: 96%;
-  }
 
 /*--------------------------Aplications-------------------------*/
 
@@ -1329,272 +556,13 @@
     font-size: 0.85em;
   }
 
-
-
-
-/*-----------------------------About--------------------------*/
-
- .about-header {
-   width: 96%;
-   padding-bottom: 40px;
- }
-
- .about-header h1 {
-   font-size: 1.6em;
- }
-
 }
-/*------------------------------------------------------------------------*/
-
-/*------------------------------600 px------------------------------------*/
-@media only screen and (max-width: 600px){
-
-
-
-/*-----------------Deposit-form-600-----------------*/
-
-
-
-
-
-  /*.add_input_fields_deposit_items .first-field-deposit {*/
-  /*  position: unset;*/
-  /*}*/
-
-
-
-
-  /*.add_deposit_added_field input {*/
-  /*  width: 49.5%;*/
-  /*}*/
-
-  /*.add_deposit_added_field .right-field {*/
-  /*  margin-left: 0;*/
-  /*}*/
-
-  /*.dates_append {*/
-
-  /*  flex-direction: column;*/
-  /*  align-items: flex-start;*/
-  /*  margin-left: 17.5%;*/
-  /*}*/
-
-  /*.add_input_fields_deposit_items input {*/
-  /*  width: 49.6%;*/
-  /*}*/
-
-  /*.dates_append label {*/
-  /*  margin-left: 0;*/
-  /*}*/
-
-  /*.zalohy_deposit {*/
-  /*  display: block;*/
-
-  /*}*/
-
-  /*.zalohy_deposit_label {*/
-  /*  width: 100%;*/
-  /*}*/
-  /*.field-ceny-deposit {*/
-  /*  width: 56.8%;*/
-  /*}*/
-
-  /*---------------Universal-600--------------*/
-
-
-
-  /*.meters-universal {*/
-  /*  display: block;*/
-  /*}*/
-
-  /*.meter-universal-field {*/
-  /*  width: 59%;*/
-  /*}*/
-
-  /*.cena_universal {*/
-  /*  display: block;*/
-  /*}*/
-
-  /*.cena_universal .label_text {*/
-  /*  width: 100%;*/
-  /*  margin-bottom: 7px;*/
-  /*}*/
-
-  /*.cena_universal input {*/
-  /*  width: 57%;*/
-  /*}*/
-
-  /*.cena_universal .icon_help {*/
-  /*  margin-right: 45%;*/
-
-  /*}*/
-
-  /*.zalohy_universal {*/
-  /*  display: block;*/
-  /*}*/
-
-  /*.zalohy_universal .label_text {*/
-  /*  width: 150%;*/
-  /*  margin-bottom: 7px;*/
-  /*}*/
-
-  /*.zalohy_universal input {*/
-  /*  width: 57%;*/
-  /*}*/
-
-
-
-
-
-
-  /*------------------------Applications 600px---------------*/
-
-
-  /*.calculation-header {*/
-  /*  width: 80%;*/
-  /*  padding-bottom: 60px;*/
-  /*}*/
-
-
-  /*.app-grid-container {*/
-  /*  grid-template-columns: 50% 50%;*/
-  /*}*/
-
-
-
-  /*.app-grid-container [class*="item-"] {*/
-  /*  margin: 0 3% 15px 3%;*/
-  /*}*/
-
-  /*.app-block-desc{*/
-  /*  padding-top: 5%;*/
-  /*}*/
-
-
-/*----------------------Index 600px-----------------------*/
-
-  .header-top-title-text  {
-    font-size: 1.2em;
-    line-height: 35px;
-  }
-
-  .top-title-wrapper a {
-    font-size: 1.1em;
-  }
-
-  .text-block-1, .text-block-2 {
-    flex-direction: column;
-
-  }
-
-  .text-block {
-    width: 100%;
-    margin-bottom: 15px;
-    height: 210px;
-  }
-
-  .picture-block {
-    height: 210px;
-    width: 100%;
-  }
-
-  .try-app a {
-    font-size: 1.3em;
-  }
-
-  .features {
-    flex-direction: column;
-  }
-
-  .feature {
-    height: 200px;
-    margin-bottom: 15px;
-    width: 100%;
-  }
-
-  .first-feature::after,
-  .second-feature::after,
-  .third-feature::after
-  {
-    height: 200px;
-  }
-
-  .final-thesis {
-    padding-top: 0;
-    margin-bottom: 15px;
-  }
-
-  .list-of-thesis ul>li {
-    font-size: 1.1em;
-  }
-  .final-button a {
-    font-size: 1.1em;
-  }
-
-  .text-block li:first-child{
-      width: 100%;
-  }
-
-}
-
-
-
-/*-------------------------------------------------------------------------*/
 
 /*-------------------------------500 px--------------------------------------*/
 
 @media only screen and (max-width: 500px) {
 
-  /*.zakladni_slozka, .spotrebni_slozka, .zalohy {*/
-  /*  width: 104%;*/
-  /*}*/
-
-  /*.spotrebni_slozka .label_text {*/
-  /*  width: 45%;*/
-  /*}*/
-
-
-
-  /*------------------Applications--------------------*/
-  /*.app-grid-container {*/
-  /*  grid-template-columns: 100%;*/
-  /*}*/
-
-
-
-  /*.app-grid-container [class*="item-"] {*/
-  /*  margin: 0 5% 30px 5%;*/
-  /*}*/
-
-  /*.app-block {*/
-  /*  height: 103px;*/
-  /*  overflow: scroll;*/
-
-  /*}*/
-
-  /*.app-block a {*/
-  /*  padding-top: 5px;*/
-  /*}*/
-
-  /*.app-block p {*/
-  /*  padding: 0 2% 0 2%;*/
-  /*  margin: 0;*/
-
-  /*}*/
-
-  /*.app-block-desc {*/
-  /*  font-size: 0.8em;*/
-  /*}*/
-
-  /*.try-app a {*/
-  /*  line-height: 22px;*/
-  /*}*/
-
-/*------------------------------About--------------------------------*/
-
-  .about-text p {
-      font-size: 1.1em;
-  }
+/*------------------ Register messages ------------------*/
 
   .register-message {
     max-width: 100%;
@@ -1610,76 +578,12 @@
 
 }
 
-/*-------------------------------458 px------------------------------------*/
-/*----------Index-----------*/
-@media only screen and (max-width: 458px) {
-  .main-phrases {
-    bottom: 155px;
-  }
-/*-----------Applications-------------*/
-/*  .app-block-title{*/
-/*    margin-bottom: 1%!important;*/
-/*  }*/
-
-/*  .calc-hidden {*/
-/*    display: none;*/
-/*  }*/
-
-/*  .about-header h1 {*/
-/*    font-size: 1.3em;*/
-/*    padding-bottom: 40px;*/
-/*  }*/
-
-}
-
-
 
 /*-------------------------------400 px------------------------------------*/
 
 @media only screen and (max-width: 400px){
 
-
-/*----------------------Deposit-form-400px-----------------*/
-
-
-  /*.add_deposit_added_field .select2{*/
-  /*  width: 83.5% !important;*/
-  /*}*/
-
-  /*.add_input_fields_deposit_items input {*/
-  /*  width: 83.5%;*/
-  /*}*/
-
-  /*.field-ceny-deposit {*/
-
-  /*width: 95.8%;*/
-  /*}*/
-
- /*---------------------Universal -400px ----------------*/
-
-  /*.meter-universal-field {*/
-  /*  width: 99%;*/
-  /*}*/
-
-  /*.cena_universal input {*/
-  /*  width: 96%;*/
-  /*}*/
-
-  /*.cena_universal .icon_help {*/
-  /*  margin-right: 5%;*/
-  /*}*/
-
-  /*.zalohy_universal .label_text {*/
-  /*  width: 200%;*/
-  /*}*/
-
-  /*.zalohy_universal input {*/
-  /*  width: 96%;*/
-  /*}*/
-
-
-
-  /*------------------Contact-------------------*/
+  /*---------------- Spinning loader ----------------*/
 
   .loader {
     border: 6px solid #c2c2c2;
@@ -1689,78 +593,4 @@
 
   }
 
-  /*---------------------Index----------------------*/
-  .try-app a {
-    font-size: 1em;
-  }
-
-  .list-of-thesis-row-1 ul {
-    padding-left: 30px;
-  }
-
-  .list-of-thesis ul>li {
-    line-height: 25px;
-  }
-
-  .features span {
-    font-size: 1.7em;
-  }
-
 }
-
-/*-----------------------Applications-------------------------------------*/
-
-/*.calculation-header h1 {*/
-/*  font-size: 1.7em;*/
-/*}*/
-
-/*-------------------------------350 px------------------------------------*/
-
-@media only screen and (max-width: 350px) {
-  .about-header {
-    padding-bottom: 20px;
-  }
-
-}
-
-/*-------------------------------317 px------------------------------------*/
-
-@media only screen and (max-width: 317px){
-  .main-phrases {
-    bottom: 200px;
-  }
-
-
-  .try-app a {
-    line-height: 25px;
-  }
-
-  .text-block li {
-    font-size: 1.1em;
-  }
-
-  .header-top-title-text{
-    line-height: 30px;
-  }
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

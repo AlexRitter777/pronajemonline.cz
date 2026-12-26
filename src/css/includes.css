@@ -69,12 +69,6 @@
     cursor: pointer;
 }
 
-.header-menu {
-    display: flex;
-    text-transform: uppercase;
-
-}
-
 
 .login_link:hover,
 .user_name:hover {
@@ -138,7 +132,6 @@
 }
 
 
-
 /* -----------------Hamburger----------------*/
 
 .burger {
@@ -149,9 +142,6 @@
 /*-----------------Responsive----------------------------*/
 
 @media only screen and (max-width: 1024px) {
-    .header-menu {
-        margin-right: 1%;
-    }
     .header-logo{
         margin-left: 1%;
     }
@@ -208,38 +198,6 @@
         justify-content: center!important;
         display: none;
     }
-    
-    .header-menu {
-
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        background-color: #ffffff;
-        text-align: right;
-        position: absolute;
-        right: 0;
-        top: 80px;
-        margin-right: 0;
-        border-top: solid 1px #C9EED2;
-        border-bottom: solid 1px #C9EED2;
-        box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%);
-    }
 
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

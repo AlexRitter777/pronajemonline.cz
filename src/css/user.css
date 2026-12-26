@@ -6,7 +6,6 @@
     --color-accent-hover: #5850ec;
     --sidebar-color-bg: #f9fafb;
     --sidebar-color-border: #e5e7eb;
-    --content-color-border: #e2e8f0;
     --table-header-bg: #f6f8fb;
     --table-header-text: #475569;
     --table-border: #e2e8f0;
@@ -93,7 +92,6 @@ p {
 }
 
 
-
 /*--------------Forms elements---------------------*/
 input, select, textarea {
     padding: 6px 5px;
@@ -120,10 +118,6 @@ input, select, textarea {
     /*font-family: 'Open Sans', sans-serif;*/
     font-size: 12.5px!important;
     font-weight: 300;
-}
-
-.calc-form .select2-container {
-    width: 96% !important;
 }
 
 /* =========== Content layout =========== */
@@ -311,30 +305,6 @@ table{
     cursor: pointer;
     transition: background .1s linear;
 }
-
-.small_modal_btn {
-    /*opacity: 0.75;*/
-    /*transition: opacity 0.8ms linear;*/
-    font-weight: 600;
-}
-
-.small_modal_input_btn{
-    border: none;
-    height: unset;
-    margin: 0;
-    padding: 0;
-    box-shadow: unset;
-    font-family: inherit;
-}
-
-.small_modal_btn_span {
-}
-
-.small_modal_btn:hover{
-    cursor: pointer;
-    color: var(--color-accent-hover);
-}
-
 
 
 /*Calculations dashboard table columns widths*/
@@ -528,8 +498,6 @@ table{
 }
 
 
-
-
     /*Dashboard buttons containers*/
 .dashboard-buttons-container,
 .dashboard-calculations-container{
@@ -665,9 +633,6 @@ table{
 }
 
 
-
-
-
 /*============== Calculations =================*/
 
 .main-container {
@@ -769,7 +734,6 @@ table{
 /*============== Services calc form =====================*/
 
 
-
 .last-field{
     margin-bottom: 0px!important;
 }
@@ -829,16 +793,6 @@ table{
 /*============== Deposit calc form =====================*/
 
 /*----------------------------Deposit-form (add. to electro-form) ----------------------------*/
-
-.field-start-deposit {
-    margin: 0 -60px 0 0;
-    width: 33%;
-}
-
-.field-finish-deposit {
-    margin: 0 -58px 0 0;
-    width: 33%;
-}
 
 .zalohy_deposit {
     display: flex;
@@ -1005,8 +959,6 @@ table{
 }
 
 
-
-
 /*=============== Validation and errors =================*/
 
 
@@ -1111,41 +1063,6 @@ table{
     line-height: 23px;
 }
 
-.tenant-profile-buttons {
-    margin: 0 auto;
-    width: 60%;
-    display: flex;
-    justify-content: space-around;
-}
-
-.tenant-add-buttons, .property-add-buttons {
-    margin: 0 auto 40px;
-    width: 30%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.tenant-add-buttons a, .tenant-add-buttons input, .property-add-buttons a, .property-add-buttons input{
-    text-decoration: none;
-    border: 2px solid var(--color-accent);
-    border-radius: 3px;
-    padding: 3px 18px;
-    font-weight: 700;
-    margin: 0;
-    color: var(--color-accent);
-    height: auto;
-    width: 80px;
-}
-
-.tenant-add-buttons input:hover,
-.property-add-buttons input:hover{
-    cursor: pointer;
-}
-.new-item-btn-container
-{
-    margin-bottom: 8%;
-}
-
 .property-profile-table .col-1 {
     width: 30%;
 }
@@ -1153,45 +1070,6 @@ table{
 .property-profile-table .icon_help {
     display: unset;
     margin-top: 0;
-}
-
-
-.tenant-profile-buttons a, .new-item-btn
-{
-    text-decoration: none;
-
-    border: 2px solid var(--color-accent);
-    border-radius: 3px;
-    padding: 3px 5px;
-    font-weight: 700;
-    width: 110px;
-}
-
-.tenant-profile-buttons button{
-    color: var(--color-accent);
-    /*font-family: 'Open Sans', sans-serif;*/
-    border: 2px solid var(--color-accent);
-    border-radius: 3px;
-    padding: 3px 5px;
-    font-weight: 700;
-    width: 110px;
-    background-color: #ffffff;
-}
-
-
-.tenant-profile-buttons a:hover, .new-item-btn:hover, .tenant-add-buttons input:hover, .tenant-add-buttons a:hover {
-    background-color:#f5f5f5;
-
-}
-.tenant-profile-buttons button:hover{
-    background-color:#f5f5f5;
-    cursor: pointer;
-}
-
-
-.submit_button_profile_pushed {
-    color: #C2D0E0!important;
-    border-color: #C2D0E0!important;
 }
 
 .input-profile {
@@ -1217,8 +1095,6 @@ table{
 .entity-table .errors_field_table{
     margin-bottom: 30px;
 }
-
-
 
 
 /*======================= Flash messages =========================*/
@@ -1268,51 +1144,6 @@ table{
     margin: -30px auto 20px;
 }
 
-
-.calculation-select-type{
-    margin-bottom: 15px;
-}
-
-.calculation-select-type label{
-    color: var(--color-accent);
-    font-weight: bold;
-    font-size: 1.1em;
-    margin-right: 5px;
-}
-
-.calculation-select-type .select2-container .select2-selection--single{
-    height: 25px!important;
-
-}
-
-.calculation-select-type .select2-container .select2-selection--single .select2-selection__rendered{
-    line-height: 23px;
-    color: var(--color-accent);
-    font-weight: bold;
-}
-
-.calculation-select-type .select2-container{
-    width: 350px!important;
-    margin-right: 5px;
-}
-
-.sbm_calc_type {
-    color: var(--color-accent);
-    /*font-family: 'Open Sans', sans-serif;*/
-    border: 2px solid var(--color-accent);
-    border-radius: 3px;
-    font-weight: 700;
-    width: 70px;
-    height: 25px;
-    background-color: #ffffff;
-    padding: 0;
-}
-
-.sbm_calc_type:hover{
-    background-color:#f5f5f5;
-    cursor: pointer;
-}
-
 .title-order {
     display: flex;
 }
@@ -1345,47 +1176,6 @@ table{
     font-size: 1.3em;
     margin-bottom: 30px;
 }
-
-.modal_del_confirmation,
-.modal_del_confirmation_ajax {
-
-    position: absolute;
-    right: 30px;
-    top: 20px;
-    color: var(--color-accent);
-    padding: 8px 10px;
-    width: 140px;
-    text-align: center;
-    font-size: 12px !important;
-    font-weight: 600;
-    line-height: 135%;
-    white-space: normal !important;
-    z-index: 3000;
-    border: solid 1px #C9EED2;
-    background: #fff;
-    border-radius: 6px;
-    box-shadow: 0 4px 16px 0 rgb(0 0 0 / 16%);
-
-
-}
-
-.small_modal_wrapper {
-    display: flex;
-    justify-content: space-around;
-}
-
-.modal_confirm_btn:hover, .modal_cancel_btn:hover, .modal_confirm_btn_ajax:hover, .modal_cancel_btn_ajax:hover {
-
-    cursor: pointer;
-    text-decoration: underline;
-
-}
-
-.item_delete_button:hover,
-.item_delete_button_ajax:hover{
-    color: var(--color-accent-hover);
-}
-
 
 
 /*-------------j-box additional styles-----------------*/
@@ -1426,7 +1216,6 @@ table{
     color: var(--color-accent);
     text-transform: uppercase;
 }
-
 
 
 .jBox-Confirm-footer {
@@ -1480,11 +1269,6 @@ table{
 }
 
 
-
-
-
-
-
 /*----------------------------Select-2 items list(Add property) ---------------------------*/
 
 .tenant .select2-container,
@@ -1504,8 +1288,6 @@ table{
 }
 
 
-.person_added_btn,
-.admin_added_btn,
 .btn_open_modal {
     background-color: #ffffff;
     margin-left: 1.5%;
@@ -1518,8 +1300,6 @@ table{
     width: 50px;
 }
 
-.person_added_btn:hover,
-.admin_added_btn:hover,
 .btn_open_modal:hover {
     cursor: pointer;
     color: var(--color-accent-hover);
@@ -1562,16 +1342,7 @@ table{
     width: 100%;
 }
 
-/*.submit_button_modal{*/
-/*    width: 80px;*/
-/*    min-width: 60px;*/
-/*    height: 30px;*/
-/*    margin: 0;*/
-/*    padding: 0;*/
-/*}*/
-
-.submit_button_refresh_modal,
-.submit_button_refresh_modal_old{
+.submit_button_refresh_modal{
     /*background-color: #ffffff;*/
     /*width: 80px;*/
     /*min-width: 60px;*/
@@ -1626,35 +1397,6 @@ table{
     left: unset;
 }
 
-/*------ Login modal window (form Calculation) ------------*/
-
-.login-calculation .col-1 {
-    width: 30%;
-}
-
-.stay-in-account-modal {
-    margin-left: 5px;
-    font-size: 0.9em;
-}
-
-.login-calculation .row-3 {
-    height: 40px;
-}
-
-.login-calculation .forgot-password {
-    text-decoration: none;
-}
-
-.login-calculation .forgot-password:hover {
-    text-decoration: underline;
-}
-
-.login-modal .submit_button,
-.login-modal .submit_button_refresh {
-    margin-top: 5px;
-}
-
-
 
 /*----------------- Pagination---------------------*/
 
@@ -1706,24 +1448,6 @@ table{
 }
 
 
-.user-settings-table .row-2{
-    height: 50px;
-}
-
-.user-settings-table .row-2{
-    vertical-align: top;
-}
-
-.user-settings-table {
-    margin-bottom: 60px;
-}
-
-.save-settings-btn {
-    width: 60%;
-    justify-content: right;
-}
-
-
 /*--------------------Change password modal--------------------------------*/
 
 .change-password-table .col-1 {
@@ -1731,18 +1455,8 @@ table{
 }
 
 
-
-
 /*-------------------------------Responsive design-------------------------------*/
 /*-------------------------------------------------------------------------------*/
-
-
-/*------------------------------1152 px------------------------------------*/
-
-@media only screen and (max-width: 1152px){
-
-}
-
 
 
 /*------------------------------1024 px------------------------------------*/
@@ -1769,7 +1483,6 @@ table{
     .form-prices-group .label_text {
         max-width: 60%;
     }
-
 
 
 }
@@ -1821,31 +1534,9 @@ table{
 }
 
 
-
 /*------------------------------840 px------------------------------------*/
 
 @media only screen and (max-width: 840px) {
-
-
-
-
-    /*------------- My Account - New landlord, New Tenant -------------*/
-
-    .tenant-add-buttons {
-        width: 50%;
-    }
-
-    /*------------- My Account - New property -------------*/
-
-    .property-add-buttons {
-        width: 50%;
-    }
-
-    /*------------- My Account - Landlord profile, Tenant profile -------------*/
-    .tenant-profile-buttons button,
-    .tenant-profile-buttons a {
-        width: 80px;
-    }
 
 
     /*------------- My Account - Property profile -------------*/
@@ -1853,7 +1544,6 @@ table{
     .property-profile-table {
         width: 90%;
     }
-
 
 
 }
@@ -1903,19 +1593,6 @@ table{
 
     .show-ul {
         transform: translate(48%, 0);
-    }
-
-    .burger-sidebar {
-        position: absolute;
-        top: 110px;
-        right: 2%;
-        display: block;
-        background: none;
-        border: 0;
-        cursor: pointer;
-        margin-right: 1%;
-        padding: 9px 2px;
-
     }
 
     .hide-burger-sidebar {
@@ -1991,11 +1668,6 @@ table{
         margin-bottom: 5px;
     }
 
-    /*Dashboard tables*/
-    .dashboard-table {
-        font-size: 0.9rem;
-    }
-
     /*-------- Spinning Loader ---------*/
     .loader {
         border: 8px solid #c2c2c2;
@@ -2017,7 +1689,6 @@ table{
 }
 
 
-
 /*------------------------------600 px------------------------------------*/
 
     @media only screen and (max-width: 600px) {
@@ -2034,16 +1705,6 @@ table{
             margin-right: 2px;
         }
 
-        /*------------- My Account - Landlords, Tenants, Admins, Elsuppliers -------------*/
-
-        .user-landlords-table,
-        .user-tenants-table,
-        .user-elsuppliers-table{
-            width: 95%;
-        }
-
-
-
 
     }
 
@@ -2051,11 +1712,6 @@ table{
 /*------------------------------576 px------------------------------------*/
 
 @media only screen and (max-width: 576px) {
-
-    /*Dashboard tables*/
-    .dashboard-table .col-6 {
-        display: none;
-    }
 
     /*------------- My Account - All New items, edit All items -------------*/
 
@@ -2076,11 +1732,6 @@ table{
 
     .calculation-form {
         margin: 0 20px;
-    }
-
-
-    .subtitle, .h3-subtitle {
-        font-size: 1em;
     }
 
     .label_text {
@@ -2111,9 +1762,6 @@ table{
     }
 
 }
-
-
-
 
 
 /*------------------------------512 px------------------------------------*/
@@ -2150,9 +1798,6 @@ table{
     .dashboard-buttons-container .new-dashboard-btn:nth-last-child(-n + 3) {
         margin-bottom: 0;
     }
-
-
-
 
 
     /*Dashboard new calculations buttons*/
@@ -2432,7 +2077,6 @@ table{
 }
 
 
-
 /*------------------------------448 px------------------------------------*/
 
 
@@ -2443,41 +2087,6 @@ table{
 
     .account-items-container {
         font-size: 1rem;
-    }
-
-    /*------------- My Account - index page -------------*/
-
-    .dashboard-table .col-6{
-        display: none;
-    }
-
-    /*------------- My Account - Landlords, Tenants -------------*/
-    .user-landlords-table .col-3,
-    .user-tenants-table .col-3
-    {
-        display: none;
-    }
-    .user-landlords-table .col-4,
-    .user-tenants-table .col-4
-    {
-        width: 0%;
-    }
-
-    /*------------- My Account - New landlord -------------*/
-
-    .tenant-add-buttons {
-        width: 70%;
-    }
-
-    /*------------- My Account - New property -------------*/
-    .property-add-buttons {
-        width: 70%;
-    }
-
-    /*------------- My Account - Landlord profile -------------*/
-
-    .tenant-profile-buttons {
-        width: 80%;
     }
 
 
@@ -2567,11 +2176,6 @@ table{
 
 
 @media only screen and (max-width: 384px){
-
-    /*Dashboard tables*/
-    .dashboard-table .col-5{
-        display: none;
-    }
 
     /*Services form*/
     .remove_meters{
