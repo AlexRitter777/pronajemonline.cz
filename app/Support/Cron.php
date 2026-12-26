@@ -65,7 +65,7 @@ class Cron
 
             foreach ($properties as $index => $property) {
                 $user = R::findOne('users', 'id = ?', [$property->user_id]);
-                $result = EmailSender::sendEmail($user->email, 'Vyúčtováno! - termín ukončení smlouvy', 'contract_finish_email', compact('property', 'user'),'info@pronajemonline.cz', 'Vyúčtováno!');
+                $result = EmailSender::sendEmail($user->email, 'Vyúčtováno! - termín ukončení smlouvy', 'contract_finish_email', compact('property', 'user'),'info@vyuctovano.cz', 'Vyúčtováno!');
                 if ($result) {
                     $successfullySent++;
                 }
