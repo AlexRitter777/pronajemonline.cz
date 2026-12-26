@@ -2,11 +2,11 @@
 
 namespace app\Models;
 
-use app\Support\AppModel;
+use pronajem\base\Model;
 use pronajem\libs\EmailSender;
 use RedBeanPHP\R;
 
-class User extends AppModel
+class User extends Model
 {
 
 

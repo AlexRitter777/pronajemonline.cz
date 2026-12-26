@@ -2,7 +2,6 @@
 
 namespace app\validator_ajax;
 
-use app\Support\AppModel;
 use Exception;
 
 class Validator

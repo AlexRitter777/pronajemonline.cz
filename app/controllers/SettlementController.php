@@ -6,12 +6,12 @@ use app\DTO\SettlementDataResolver;
 use app\DTO\Contracts\SettlementData;
 use app\Enums\SettlementType;
 use app\Enums\SortOrder;
-use app\Models\Depositcalc;
-use app\Models\Easyservicescalc;
-use app\Models\Electrocalc;
+use app\Models\DepositSettlement;
+use app\Models\SimpleServicesSettlement;
+use app\Models\ElectricitySettlement;
 use app\Models\ServicesSettlement;
-use app\Models\Totalcalc;
-use app\Models\Universalcalc;
+use app\Models\TotalSettlement;
+use app\Models\UniversalSettlement;
 use app\Services\Calculations\SaveCalculationService;
 use app\Support\Calculators\CalculatorFactory;
 use DI\Attribute\Inject;
@@ -26,19 +26,19 @@ class SettlementController extends Controller
     private readonly ServicesSettlement $servicesSettlement;
 
     #[Inject]
-    private readonly Easyservicescalc $simpleSettlement;
+    private readonly SimpleServicesSettlement $simpleSettlement;
 
     #[Inject]
-    private readonly Electrocalc $electricitySettlement;
+    private readonly ElectricitySettlement $electricitySettlement;
 
     #[Inject]
-    private readonly Universalcalc $universalSettlement;
+    private readonly UniversalSettlement $universalSettlement;
 
     #[Inject]
-    private readonly Totalcalc $totalSettlement;
+    private readonly TotalSettlement $totalSettlement;
 
     #[Inject]
-    private readonly Depositcalc $depositSettlement;
+    private readonly DepositSettlement $depositSettlement;
 
     #[Inject]
     private readonly SaveCalculationService $saveCalculationService;

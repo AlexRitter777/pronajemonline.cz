@@ -3,7 +3,6 @@
 namespace app\Support\validation;
 
 use app\Models\User;
-use app\Support\AppModel;
 use DateTime;
 
 /**
@@ -17,7 +16,7 @@ use DateTime;
  *
  * For testing and security reasons, data must always be loaded using the load() method.
  */
-class Validation extends AppModel {
+class Validation {
 
 
 
@@ -35,6 +34,87 @@ class Validation extends AppModel {
      * @var array Stores data submitted for validation
      */
     public $data = [];
+
+    /**
+     * @var array Fields that can be loaded from form data, load() rejects any other.
+     * A form must have all the fields it sends here, even those without a validation rule.
+     */
+    protected $attributes = [
+        'landlordName' => '', //services, electro, deposit, universal, total
+        'landlordAddress' =>'', //services, electro, deposit, universal, total
+        'accountNumber' => '', //services, electro, deposit, universal, total
+        'propertyAddress' => '', //services, electro, deposit, universal, total, new Property
+        'propertyType' => '', //services, electro, deposit, universal, total, new Property
+        'tenantName' => '', //services, electro, deposit, universal, total
+        'tenantAddress' => '', //services, electro, deposit, universal, total
+        'adminName' => '', //services
+        'supplierName' => '', //electro
+        'universalSupplierName' => '', //universal
+        'calcStartDate' => '', //services
+        'calcFinishDate' => '', //services
+        'rentStartDate' => '', //services, electro, universal
+        'rentFinishDate' => '', //services, electro, universal
+        'rentYearDate' => '', //easyservices
+        'contractStartDate' => '', //deposit
+        'contractFinishDate' => '', //deposit
+        'rentFinishReason' => '', //deposit
+        'initialValueOne' => '', //electro
+        'endValueOne' => '', //electro
+        'meterNumberOne' => '', //electro
+        'initialValueUniversal' => '', //universal
+        'endValueUniversal' => '', //universal
+        'meterNumberUniversal' => '', //universal
+        'pausalniNaklad' => [], //services
+        'servicesCost' => [], //services
+        'appMeters' => [], //services
+        'initialValue' => [], //services
+        'endValue' => [], //services
+        'meterNumber' => [], //services
+        'coefficientValue' => [], //services
+        'constHotWaterPrice' => '', //services
+        'constHeatingPrice' => '', //services
+        'hotWaterPrice' => '', //services
+        'coldWaterPrice' => '', //services
+        'coldForHotWaterPrice' => '', //services
+        'heatingPrice' => null, //services
+        'changedHeatingCosts' => null,//services
+        'heatingYearSum' => null,//services
+        'servicesCostCorrection' => '', //services
+        'hotWaterCorrection' => '', //services
+        'heatingCorrection' => '',//services
+        'coldWaterCorrection' => '', //services
+        'electroPriceKWh' => '', //electro
+        'electroPriceMonth' => '', //electro
+        'electroPriceAdd' => '',//electro
+        'electroPriceAddDesc' => '',//electro
+        'universalCalcType' => '', //universal
+        'universalPriceMonth' => '', //universal
+        'universalPriceOne' => '', //universal
+        'universalPriceAdd' => '', //universal
+        'universalPriceAddDesc' => '', //universal
+        'depositItems' => [], //deposit, total
+        'depositItemsPrice' => [], //deposit, total
+        'itemsStartDate' => [], //deposit, total
+        'itemsStartDateStyle' => [], //deposit, total
+        'itemsFinishDate' => [], //deposit, total
+        'itemsFinishDateStyle' => [], //deposit, total
+        'damageDesc' => [], //deposit, total
+        'damageDescStyle' => [], //deposit, total
+        'advancedPayments' => '', //services, electro, universal
+        'advancedPaymentsDesc' =>'', //services, electro, universal
+        'deposit' => '', // deposit
+
+        //User Register form
+        //User Login form
+        //User send reset link
+        //User Change password form
+        //User change password form
+        'userName' => '',
+        'userEmail' => '',
+        'userPassword' => '',
+        'userPasswordRepeat' => '',
+
+    ];
 
     /**
      * @var array Czech descriptions for attribute names used for generating error messages
@@ -111,11 +191,6 @@ class Validation extends AppModel {
         'advancedPaymentsDesc' => 'Uhrazené zálohy – poznámka', //S, E, U
         'deposit' => 'Výše kauce', //D
 
-        //Contact form
-        'contactName' => 'Jméno', //K
-        'contactEmail' => 'E-mail', //K
-        'contactMessage' => 'Zpráva', //K
-
         //User registration/login
         'userName' => 'Jméno uživatele', //Signup
         'userEmail' => 'E-mailová adresa',//Signup, Login
@@ -128,6 +203,30 @@ class Validation extends AppModel {
      * @var string Regular expression pattern for allowed characters validation
      */
     protected $regex = '~^[a-zěščřžýáíéúůťň0-9)(+.,!-/@ ?]{1,}$~ui';
+
+    /**
+     * Loads data into attributes from a given array (typically $_POST or $_GET),
+     * ensuring only allowed attributes are set. If an unallowed attribute is found,
+     * an exception is thrown to prevent potential security issues. Throws an exception
+     * if the input data array is empty.
+     *
+     * @param array $data Data to be loaded into attributes.
+     * @throws \Exception If an unallowed attribute is found in the input data or if the input data is empty.
+     */
+    public function load(array $data) {
+        if(empty($data)) {
+            throw new \Exception('No attributes given', 500);
+        }
+
+        foreach ($data as $key => $value) {
+            if(array_key_exists($key, $this->attributes)) {
+                $this->attributes[$key] = $value;
+            } else {
+                throw new \Exception('Not allowed attributes given', 500);
+            }
+        }
+        return $this;
+    }
 
 
     // Validation methods for different forms like validateServices, validateElectro, etc.
@@ -1233,7 +1332,7 @@ class Validation extends AppModel {
 
         if(!empty($this->attributes[$email])) {
 
-            $user = new User($this->pagination);
+            $user = new User();
 
             if (!$user->isUserExist($this->attributes[$email]) || !$user->isUserActiveByEmail($this->attributes[$email])) {
 
