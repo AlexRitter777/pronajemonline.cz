@@ -11,7 +11,6 @@
 use app\Controllers\Ajax\FormValidatorController;
 use app\Controllers\Ajax\MeterTypesOptionsListController;
 use app\Controllers\Ajax\ServicesOptionsListController;
-use app\Controllers\Ajax\ValidatorController;
 use app\Controllers\DashboardController;
 use app\Controllers\LandlordsController;
 use app\Controllers\LogoutController;
@@ -199,47 +198,47 @@ $router->add('authorization', [
 ]);
 
 //Registration
-$router->add('registration', [
-    'controller' => UserController::class,
-    'action' => 'registration',
-    'view' => 'auth/registration',
-    'middleware' => [ Guest::class ],
-]);
+//$router->add('registration', [
+//    'controller' => UserController::class,
+//    'action' => 'registration',
+//    'view' => 'auth/registration',
+//    'middleware' => [ Guest::class ],
+//]);
 
-$router->add('register', [
-    'controller' => UserController::class,
-    'action' => 'register',
-    'view' => null,
-    'middleware' => [ Guest::class, PostMiddleware::class, CsrfMiddleware::class ],
-]);
+//$router->add('register', [
+//    'controller' => UserController::class,
+//    'action' => 'register',
+//    'view' => null,
+//    'middleware' => [ Guest::class, PostMiddleware::class, CsrfMiddleware::class ],
+//]);
 
-$router->add('activation-link-sent', [
-    'controller' => UserController::class,
-    'action' => 'activationLinkSent',
-    'view' => 'auth/activation-link-sent',
-    'middleware' => [ Guest::class ],
-]);
+//$router->add('activation-link-sent', [
+//    'controller' => UserController::class,
+//    'action' => 'activationLinkSent',
+//    'view' => 'auth/activation-link-sent',
+//    'middleware' => [ Guest::class ],
+//]);
 
-$router->add('resend-activation-link', [
-    'controller' => UserController::class,
-    'action' => 'resendActivationLink',
-    'view' => null,
-    'middleware' => [ Guest::class, PostMiddleware::class ],
-]);
+//$router->add('resend-activation-link', [
+//    'controller' => UserController::class,
+//    'action' => 'resendActivationLink',
+//    'view' => null,
+//    'middleware' => [ Guest::class, PostMiddleware::class ],
+//]);
 
-$router->add('activate', [
-    'controller' => UserController::class,
-    'action' => 'activate',
-    'view' => null,
-    'middleware' => [ Guest::class ],
-]);
+//$router->add('activate', [
+//    'controller' => UserController::class,
+//    'action' => 'activate',
+//    'view' => null,
+//    'middleware' => [ Guest::class ],
+//]);
 
-$router->add('activation-result', [
-    'controller' => UserController::class,
-    'action' => 'activationResult',
-    'view' => 'auth/activation-result',
-    'middleware' => [ Guest::class ],
-]);
+//$router->add('activation-result', [
+//    'controller' => UserController::class,
+//    'action' => 'activationResult',
+//    'view' => 'auth/activation-result',
+//    'middleware' => [ Guest::class ],
+//]);
 
 //Settings
 $router->add('settings', [
