@@ -279,9 +279,8 @@ $(document).ready(function () {
                     if(newRecord['landlordAddress']) {
                         $('#landlordAddress').val(newRecord['landlordAddress']);
                     }
-                    if(newRecord['accountNumber']) {
-                        $('#accountNumber').val(newRecord['accountNumber']);
-                    }
+                    // Always overwrite, the account of the previous landlord must not stay in the form
+                    $('#accountNumber').val(newRecord['landlordAccount'] ?? '');
                     break;
 
                 case 'tenant':

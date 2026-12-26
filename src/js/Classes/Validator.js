@@ -469,7 +469,7 @@ export class Validator {
             })
             .fail(function(data){
                 $(".errors_field").append(
-                    '<p class = "errors">Server connection error! Please try later!</p>'
+                    '<p class = "errors">Chyba připojení k serveru! Zkuste to prosím později.</p>'
                 );
             })
 

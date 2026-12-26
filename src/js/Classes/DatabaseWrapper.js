@@ -98,7 +98,7 @@ export class DatabaseWrapper{
     getServerErrorMessage(){
 
         $(".modal_errors_field").append(
-            '<p class = "errors">Server connection error! Please try again later!</p>'
+            '<p class = "errors">Chyba připojení k serveru! Zkuste to prosím později.</p>'
         );
 
     }
