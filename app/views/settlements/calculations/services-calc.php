@@ -1,5 +1,6 @@
-
-
+<?php
+$e = static fn(?string $value): string => htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
+?>
 <div class="sheet">
 
     <!-- action bar: what used to be the full-width paper toolbar -->
@@ -7,9 +8,9 @@
         <div class="settlement-title">
             Vyúčtování služeb
             <small>
-                <?= $result->input->propertyAddress;?>
+                <?= $e($result->input->propertyAddress) ;?>
                 —
-                <?= $result->input->tenantName;?>
+                <?= $e($result->input->tenantName) ;?>
             </small>
         </div>
         <a class="btn" href="/settlements">Seznam</a>
@@ -65,7 +66,7 @@
             </span>
             <?php if($isNegative):?>
                 <div class="paid">
-                    K úhradě na účet  <?= $result->input->accountNumber ;?>
+                    K úhradě na účet  <?= $e($result->input->accountNumber) ;?>
                 </div>
             <?php endif;?>
         </div>
@@ -78,44 +79,44 @@
             <div class="field">
                 <label>Pronajímatel</label>
                 <div class="val strong">
-                    <?= $result->input->landlordName ;?>
+                    <?= $e($result->input->landlordName) ;?>
                 </div>
                 <div class="val muted">
-                    <?= $result->input->landlordAddress ;?>
+                    <?= $e($result->input->landlordAddress) ;?>
                 </div>
             </div>
             <div class="field">
                 <label>Nájemník</label>
                 <div class="val strong">
-                    <?= $result->input->tenantName ;?>
+                    <?= $e($result->input->tenantName) ;?>
                 </div>
                 <div class="val muted">
-                    <?= $result->input->tenantAddress ;?>
+                    <?= $e($result->input->tenantAddress) ;?>
                 </div>
             </div>
             <div class="field">
                 <label>Adresa nemovitosti</label>
                 <div class="val">
-                    <?= $result->input->propertyAddress ;?>
+                    <?= $e($result->input->propertyAddress) ;?>
                 </div>
             </div>
             <div class="field">
                 <label>Druh nemovitosti</label>
                 <div class="val">
-                    <?= $result->input->propertyType ;?>
+                    <?= $e($result->input->propertyType) ;?>
                 </div>
             </div>
             <div class="field">
                 <label>Správce domu</label>
                 <div class="val">
-                    <?= $result->input->adminName ?? '-' ;?>
+                    <?= $e($result->input->adminName ?: '-') ;?>
                 </div>
             </div>
             <div class="field">
                 <?php if($isNegative && $result->input->accountNumber): ?>
                     <label>Účet pro úhradu</label>
                     <div class="val">
-                        <?= $result->input->accountNumber ;?>
+                        <?= $e($result->input->accountNumber) ;?>
                     </div>
                 <?php endif;?>
             </div>
@@ -142,10 +143,10 @@
                 <?php foreach ($result->input->appMeters as $index => $meter): ?>
                     <tr>
                         <td class="meter-name">
-                            <?= $meter ;?>
+                            <?= $e($meter) ;?>
                         </td>
                         <td class="muted">
-                            <?= $result->input->meterNumber[$index] ;?>
+                            <?= $e($result->input->meterNumber[$index]) ;?>
                         </td>
                         <td class="num">
                             <?= number($result->input->initialValue[$index]) ;?>
