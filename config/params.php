@@ -32,12 +32,12 @@ if(is_file(CONF . '/config_smtp.php')) {
 return [
 
     // General application settings
-    'admin_email' => 'admin@pronajemonline.cz',
+    'admin_email' => 'admin@vyuctovano.cz',
     'app_name' => 'Vyúčtováno!',
 
 
     // Additional email settings
-    'info_email' => 'info@pronajemonline.cz',
+    'info_email' => 'info@vyuctovano.cz',
     'info_email_name' => 'Vyúčtováno!',
 
     // Layout includes configuration for different view contexts
