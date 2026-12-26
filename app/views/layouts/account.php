@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <meta name="csrf-token" content="<?= pronajem\libs\CSRF::createCsrfToken() ?>">
+    <meta name="csrf-token" content="<?= wolfy\libs\CSRF::createCsrfToken() ?>">
     <base href="/">
     <link rel="icon" type="image/png" href="<?= public_asset('img/favicon.png') ?>">
     <?= vite_tags('src/css/app.css') ?>

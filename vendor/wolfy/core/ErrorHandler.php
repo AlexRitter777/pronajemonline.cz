@@ -1,6 +1,6 @@
 <?php
 
-namespace pronajem;
+namespace wolfy;
 
 /**
  * ErrorHandler class manages exception handling throughout the application.

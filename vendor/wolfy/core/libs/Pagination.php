@@ -1,6 +1,6 @@
 <?php
 
-namespace pronajem\libs;
+namespace wolfy\libs;
 
 /**
  * Pagination class handles the logic of dividing content into discrete pages

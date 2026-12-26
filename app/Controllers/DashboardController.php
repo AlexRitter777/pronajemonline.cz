@@ -4,7 +4,7 @@ namespace app\Controllers;
 
 use app\Enums\SettlementType;
 use app\Support\Account;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 use RedBeanPHP\R;
 
 class DashboardController extends Controller

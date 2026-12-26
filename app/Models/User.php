@@ -2,8 +2,8 @@
 
 namespace app\Models;
 
-use pronajem\base\Model;
-use pronajem\libs\EmailSender;
+use wolfy\base\Model;
+use wolfy\libs\EmailSender;
 use RedBeanPHP\R;
 
 class User extends Model

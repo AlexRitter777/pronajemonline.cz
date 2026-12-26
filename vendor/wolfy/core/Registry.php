@@ -1,6 +1,6 @@
 <?php
 
-namespace pronajem;
+namespace wolfy;
 
 /**
  * Registry class using the Singleton pattern through TSingletone trait.

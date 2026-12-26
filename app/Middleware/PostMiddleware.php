@@ -2,7 +2,7 @@
 
 namespace app\Middleware;
 
-use pronajem\base\Middleware;
+use wolfy\base\Middleware;
 
 /**
  * Ensures the request method is POST.

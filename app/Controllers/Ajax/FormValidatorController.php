@@ -3,7 +3,7 @@
 namespace app\Controllers\Ajax;
 
 use app\Support\Validation\Validation;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class FormValidatorController extends Controller {
 

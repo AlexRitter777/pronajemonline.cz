@@ -1,7 +1,7 @@
 {
   "autoload": {
     "psr-4": {
-      "pronajem\\": "vendor/pronajemonline/core",
+      "wolfy\\": "vendor/wolfy/core",
       "app\\": "app"
     }
   },

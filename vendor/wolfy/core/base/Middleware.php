@@ -1,6 +1,6 @@
 <?php
 
-namespace pronajem\base;
+namespace wolfy\base;
 
 interface Middleware
 {

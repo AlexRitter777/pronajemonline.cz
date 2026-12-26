@@ -14,8 +14,8 @@ use app\Validation\Core\ErrorBag;
 use app\Validation\Validators\LandlordValidator;
 use DI\Attribute\Inject;
 use Exception;
-use pronajem\base\Controller;
-use pronajem\libs\CSRF;
+use wolfy\base\Controller;
+use wolfy\libs\CSRF;
 use RedBeanPHP\RedException\SQL;
 
 class LandlordsController extends Controller {

@@ -12,7 +12,7 @@ require_once ROOT . '/vendor/autoload.php';
 
 //use classes
 use app\Support\Cron;
-use pronajem\ErrorHandler;
+use wolfy\ErrorHandler;
 use RedBeanPHP\R;
 
 //Run error handler

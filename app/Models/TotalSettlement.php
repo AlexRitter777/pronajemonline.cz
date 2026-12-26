@@ -2,7 +2,7 @@
 
 namespace app\Models;
 
-use pronajem\base\Model;
+use wolfy\base\Model;
 
 class TotalSettlement extends Model
 {

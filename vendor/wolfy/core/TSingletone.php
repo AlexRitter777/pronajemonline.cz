@@ -1,6 +1,6 @@
 <?php
 
-namespace pronajem;
+namespace wolfy;
 
 trait TSingletone {
 

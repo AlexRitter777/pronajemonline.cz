@@ -90,11 +90,11 @@ function is_admin(){
 function flash(string $name = '', string $message = '', string $type = ''): void
 {
     if ($name !== '' && $message !== '' && $type !== '') {
-        \pronajem\libs\FlashMessages::create_flash_message($name, $message, $type);
+        \wolfy\libs\FlashMessages::create_flash_message($name, $message, $type);
     } elseif ($name !== '' && $message === '' && $type === '') {
-        \pronajem\libs\FlashMessages::display_flash_message($name);
+        \wolfy\libs\FlashMessages::display_flash_message($name);
     } elseif ($name === '' && $message === '' && $type === '') {
-        \pronajem\libs\FlashMessages::display_all_flash_messages();
+        \wolfy\libs\FlashMessages::display_all_flash_messages();
     }
 }
 
@@ -219,7 +219,7 @@ function vite_tags(string $entry): string
  */
 function componet(string $name, array $data = []): string
 {
-    return (new \pronajem\libs\Component())->render($name, $data);
+    return (new \wolfy\libs\Component())->render($name, $data);
 }
 
 
@@ -240,7 +240,7 @@ function sanitize(array $data): array {
 
 function checkCsrfOrRedirect(string $token) : void
 {
-    if (empty($_POST['token']) || !\pronajem\libs\CSRF::checkCsrfToken($_POST['token'])) {
+    if (empty($_POST['token']) || !\wolfy\libs\CSRF::checkCsrfToken($_POST['token'])) {
         flash('error', 'Něco se nepovedlo, zkuste to prosím znovu.', 'error');
         redirect();
     }

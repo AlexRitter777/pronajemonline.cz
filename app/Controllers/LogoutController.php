@@ -3,7 +3,7 @@
 namespace app\Controllers;
 
 use app\Models\User;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class LogoutController extends Controller
 {

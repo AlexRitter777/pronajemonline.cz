@@ -11,7 +11,7 @@
     <?php else: ?>
         <meta name="robots" content="noindex">
     <?php endif; ?>
-    <meta name="csrf-token" content="<?= pronajem\libs\CSRF::createCsrfToken() ?>">
+    <meta name="csrf-token" content="<?= wolfy\libs\CSRF::createCsrfToken() ?>">
     <base href="/">
     <link rel="icon" type="image/png" href="<?= public_asset('img/favicon.png') ?>">
     <?= vite_tags('src/css/app.css') ?>

@@ -2,7 +2,7 @@
 
 namespace app\Controllers\Ajax;
 
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class SettlementYearsController extends Controller
 {

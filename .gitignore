@@ -5,7 +5,7 @@ config/init.php
 
 # Composer vendor
 vendor/*
-!vendor/pronajemonline/
+!vendor/wolfy/
 
 # Temp files
 tmp/

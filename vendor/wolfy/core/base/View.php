@@ -1,8 +1,8 @@
 <?php
 
-namespace pronajem\base;
+namespace wolfy\base;
 use DI\Attribute\Inject;
-use pronajem\App;
+use wolfy\App;
 
 
 

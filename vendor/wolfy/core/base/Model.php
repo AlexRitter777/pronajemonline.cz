@@ -1,9 +1,9 @@
 <?php
 
-namespace pronajem\base;
+namespace wolfy\base;
 
-use pronajem\Db;
-use pronajem\libs\Pagination;
+use wolfy\Db;
+use wolfy\libs\Pagination;
 use RedBeanPHP\R as R;
 
 /**

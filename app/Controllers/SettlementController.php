@@ -17,8 +17,8 @@ use app\Support\Calculators\CalculatorFactory;
 use app\Support\SettlementHelper;
 use DI\Attribute\Inject;
 use DateTimeInterface;
-use pronajem\base\Controller;
-use pronajem\libs\CSRF;
+use wolfy\base\Controller;
+use wolfy\libs\CSRF;
 
 class SettlementController extends Controller
 {

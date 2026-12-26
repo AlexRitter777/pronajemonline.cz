@@ -6,7 +6,7 @@ use app\Actions\Elsupplier\CreateElsupplierAction;
 use app\Factories\ElsupplierDataFactory;
 use app\Models\Elsupplier;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class ElsuppliersController extends Controller
 {

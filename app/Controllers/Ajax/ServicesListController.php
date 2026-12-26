@@ -4,7 +4,7 @@ namespace app\Controllers\Ajax;
 
 use app\Support\Services;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class ServicesListController extends Controller
 {

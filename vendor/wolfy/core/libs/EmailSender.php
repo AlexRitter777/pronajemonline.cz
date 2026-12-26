@@ -1,9 +1,9 @@
 <?php
 
-namespace pronajem\libs;
+namespace wolfy\libs;
 
 use PHPMailer\PHPMailer\PHPMailer;
-use pronajem\App;
+use wolfy\App;
 
 
 /**

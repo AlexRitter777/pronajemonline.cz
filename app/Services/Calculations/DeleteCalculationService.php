@@ -2,7 +2,7 @@
 
 namespace app\Services\Calculations;
 
-use pronajem\libs\CSRF;
+use wolfy\libs\CSRF;
 
 class DeleteCalculationService
 {

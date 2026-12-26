@@ -2,7 +2,7 @@
 
 namespace app\Controllers;
 
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class NewSettlementController extends Controller
 {

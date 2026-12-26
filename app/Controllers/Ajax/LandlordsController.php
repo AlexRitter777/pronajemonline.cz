@@ -6,7 +6,7 @@ use app\Actions\Landlord\CreateLandlordAction;
 use app\Factories\LandlordDataFactory;
 use app\Models\Landlord;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class LandlordsController extends Controller
 {

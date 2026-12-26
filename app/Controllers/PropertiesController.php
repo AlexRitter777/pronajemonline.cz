@@ -16,8 +16,8 @@ use app\Services\Property\PropertyPersonsService;
 use app\Validation\Core\ErrorBag;
 use app\Validation\Validators\PropertyValidator;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
-use pronajem\libs\CSRF;
+use wolfy\base\Controller;
+use wolfy\libs\CSRF;
 use RedBeanPHP\OODBBean;
 
 class PropertiesController extends Controller {

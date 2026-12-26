@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace app\Services\Calculations;
 
 
-use pronajem\base\Model;
+use wolfy\base\Model;
 
 final class SaveCalculationService
 {

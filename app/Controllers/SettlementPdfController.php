@@ -9,7 +9,7 @@ use app\DTO\PdfFile;
 use app\Support\SettlementHelper;
 use DateTimeImmutable;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class SettlementPdfController extends Controller
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace pronajem\base;
+namespace wolfy\base;
 
-use pronajem\libs\Pagination;
+use wolfy\libs\Pagination;
 
 final readonly class PaginatedResult
 { 

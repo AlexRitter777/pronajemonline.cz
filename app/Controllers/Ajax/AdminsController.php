@@ -6,7 +6,7 @@ use app\Actions\Admin\CreateAdminAction;
 use app\Factories\AdminDataFactory;
 use app\Models\Admin;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class AdminsController extends Controller
 {

@@ -6,7 +6,7 @@ use app\Actions\Property\CreatePropertyAction;
 use app\DTO\PropertyData;
 use app\Models\Property;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class PropertiesController extends Controller
 {

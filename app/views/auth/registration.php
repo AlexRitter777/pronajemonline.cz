@@ -8,7 +8,7 @@
 
             <div class="login-area">
                 <form method="POST" class="register-form" name="register">
-                    <?= pronajem\libs\CSRF::createCsrfInput(); ?>
+                    <?= wolfy\libs\CSRF::createCsrfInput(); ?>
                     <div class="name-container">
                         <label for="userName" class="label_text">Jméno *</label>
                         <input type="text" name="userName" id="userName" class="field-1" maxlength="25" autocomplete="name">

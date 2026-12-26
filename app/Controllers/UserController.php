@@ -5,7 +5,7 @@ namespace app\Controllers;
 use app\Models\User;
 use app\Support\Validation\Validation;
 use Exception;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class UserController extends Controller
 {

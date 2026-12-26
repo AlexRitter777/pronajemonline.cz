@@ -2,8 +2,8 @@
 
 namespace app\Middleware;
 
-use pronajem\base\Middleware;
-use pronajem\libs\CSRF;
+use wolfy\base\Middleware;
+use wolfy\libs\CSRF;
 
 /**
  * Verifies CSRF token for state-changing requests.

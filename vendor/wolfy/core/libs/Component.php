@@ -1,6 +1,6 @@
 <?php
 
-namespace pronajem\libs;
+namespace wolfy\libs;
 
 class Component
 {

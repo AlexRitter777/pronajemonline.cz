@@ -6,7 +6,7 @@ use app\Actions\Tenant\CreateTenantAction;
 use app\Factories\TenantDataFactory;
 use app\Models\Tenant;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
+use wolfy\base\Controller;
 
 class TenantsController extends Controller
 {

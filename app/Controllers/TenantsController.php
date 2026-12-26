@@ -14,8 +14,8 @@ use app\Support\Account;
 use app\Validation\Core\ErrorBag;
 use app\Validation\Validators\TenantValidator;
 use DI\Attribute\Inject;
-use pronajem\base\Controller;
-use pronajem\libs\CSRF;
+use wolfy\base\Controller;
+use wolfy\libs\CSRF;
 
 class TenantsController extends Controller
 {

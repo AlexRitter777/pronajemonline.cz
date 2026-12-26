@@ -3,7 +3,7 @@
 namespace app\Support;
 
 use DateTime;
-use pronajem\libs\EmailSender;
+use wolfy\libs\EmailSender;
 use RedBeanPHP\R;
 
 class Cron

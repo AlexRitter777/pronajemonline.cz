@@ -1,9 +1,9 @@
 <?php
 
-namespace pronajem\base;
+namespace wolfy\base;
 
-use pronajem\App;
-use pronajem\Registry;
+use wolfy\App;
+use wolfy\Registry;
 
 
 abstract class Controller
