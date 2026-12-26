@@ -98,11 +98,6 @@ function flash(string $name = '', string $message = '', string $type = ''): void
     }
 }
 
-
-function logErrors($message = '', $file = '', $line = ''){
-    error_log("[" . date('Y-m-d H:i:s') . "] Error: {$message} | File: {$file} | Line: {$line}\n============================\n", 3, ROOT . '/tmp/errors.log');
-}
-
 /**
  * Get the correct path for Vite assets based on the environment.
  *
