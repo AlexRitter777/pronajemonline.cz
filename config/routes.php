@@ -19,6 +19,7 @@ use app\Controllers\NewSettlementController;
 use app\Controllers\PropertiesController;
 use app\Controllers\SettingsController;
 use app\Controllers\SettlementController;
+use app\Controllers\SettlementPdfController;
 use app\Controllers\AdminsController;
 use app\Controllers\ElsuppliersController;
 use app\Controllers\TenantsController;
@@ -75,6 +76,14 @@ $router->add('settlements/(?P<id>\d+)', [
     'action' => 'show',
     'view' => 'settlements/show',
     'middleware' =>[ Auth::class ],
+]);
+
+// PDF of a settlement: shown in the browser, with ?download=1 sent as a file
+$router->add('settlements/(?P<id>\d+)/pdf', [
+    'controller' => SettlementPdfController::class,
+    'action' => 'show',
+    'view' => null,
+    'middleware' => [ Auth::class ],
 ]);
 
 

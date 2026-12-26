@@ -14,8 +14,8 @@
         </div>
         <a class="btn" href="/settlements">Seznam</a>
         <a class="btn" href="/settlements/<?= $settlementId ?>/edit?type=<?= $settlementType->value ?>">Upravit</a>
-        <a class="btn" href="#">PDF</a>
-        <a class="btn btn-primary" href="#">Tisk</a>
+        <a class="btn" href="/settlements/<?= $settlementId ?>/pdf?type=<?= $settlementType->value ?>&amp;download=1">PDF</a>
+        <a class="btn btn-primary" href="/settlements/<?= $settlementId ?>/pdf?type=<?= $settlementType->value ?>" target="_blank">Tisk</a>
     </div>
 
     <!-- result hero: the thing the landlord actually opens this for -->
