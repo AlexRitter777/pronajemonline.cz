@@ -419,8 +419,6 @@ export class Validator {
             encode: true,
         })
             .done((data) => {
-                // console.log(data); //vypnout v produkcnim provozu!
-
                 this.data = data;
 
                 if (!data.success) {
@@ -470,7 +468,6 @@ export class Validator {
 
             })
             .fail(function(data){
-                console.log("error");
                 $(".errors_field").append(
                     '<p class = "errors">Server connection error! Please try later!</p>'
                 );

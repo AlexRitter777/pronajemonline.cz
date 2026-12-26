@@ -1,13 +1,8 @@
 export class DatabaseWrapper{
 
-
-
-    _formData = {};
     formName;
 
     constructor(formName) {
-        // const $form = $(form);
-        // const formName = $form.attr('name'); //form -> attr "name" value
         this.formData = this.getInputValues(formName);
         this.formName = formName;
         this.token = $('meta[name="csrf-token"]').attr('content');
@@ -48,7 +43,6 @@ export class DatabaseWrapper{
         return new Promise((resolve,reject)=>{
 
             $.ajax({
-                //url: 'user/' + name + 's/save-modal',
                 url: this.getSaveModalUrl(name),
                 method: 'post',
                 headers: {
@@ -60,18 +54,13 @@ export class DatabaseWrapper{
             })
                 .done((response) => {
 
-                    // console.log(response) //debugging
                     resolve(response);
 
 
                 })
                 .fail(() => {
 
-                    console.log('Server response: "failed!"') //debugging
                     resolve(false);
-                    /*$(".modal_errors_field").append(
-                        '<p class = "errors">Server connection error! Please try again later!</p>');*/
-
                 })
 
         })
@@ -82,22 +71,7 @@ export class DatabaseWrapper{
     }
 
 
-    /**
-     * Check is string is 'property' word, if yes returns 'propertie' string for correct building ajax URL
-     * @param name
-     * @returns {string|*}
-     */
-    isItProperty(name){
-        if(name === 'property'){
-            return 'propertie'
-        }
-        return name;
-    }
-
     getSaveModalUrl(name){
-        // if(name === 'landlord'){
-        //     return 'ajax/landlords/store';
-        // }
         switch (name) {
             case 'property':
                 return 'ajax/properties/store';
@@ -111,21 +85,6 @@ export class DatabaseWrapper{
                 return 'ajax/elsuppliers/store';
 
         }
-
-        // return 'user/' + this.isItProperty(name) + 's/save-modal';
-    }
-
-
-
-    /**
-     * Finds a closest parent element <form> and gets attribute name value
-     *
-     */
-    getFormName(element){
-
-        return $(element).parents().closest('form').prop('name');
-
-
     }
 
 
@@ -162,11 +121,5 @@ export class DatabaseWrapper{
         );
 
     }
-
-
-    getData(){
-        console.log(this.formData);
-    }
-
 
 }

@@ -3,18 +3,6 @@ import {ModalValidator} from "./Classes/ModalValidator.js";
 import {AjaxProcessor} from "./Classes/AjaxProcessor.js";
 import {loaderSpinnerModalOff, loaderSpinnerModalOn} from "./loader_spinner";
 
-//Print page
-$(document).ready(function (){
-    $('#print-button').click(function (e){
-        e.preventDefault();
-        window.print();
-    })
-});
-
-
-
-
-
 //hide and show left sidebar
 $(document).ready(function() {
 

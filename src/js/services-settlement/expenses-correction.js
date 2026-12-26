@@ -40,7 +40,6 @@ $(document).ready(function () {
 function initSelection() {
 
     if ($('#servicesCostCorrection').val() == null &&
-        $('#hotWaterAndHeatingCorrection').val() == null &&
         $('#coldWaterCorrection').val() == null){
 
         $('#costCorrectionNo').prop('checked', true);

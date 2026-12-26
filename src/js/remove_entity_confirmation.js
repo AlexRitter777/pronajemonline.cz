@@ -34,8 +34,6 @@ $(document).ready(function (){
 
                     const $form = createDeleteForm(entityId, delPath, entityName);
 
-                    $form.attr('action', delPath);
-                    $('body').append($form);
                     $form.trigger('submit');
 
                 }

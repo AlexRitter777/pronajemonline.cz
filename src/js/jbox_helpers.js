@@ -13,11 +13,3 @@ export function closeModalOnButton(modalWindow = null, id = 'jBox'){
     })
 
 }
-
-function removeJboxTraces(){
-    //everytime JBox create new Modal window,
-    //every time after close modal window we should delete the old one
-    //because we have more than one modal box in different files, we dont use destroy() method
-    document.querySelectorAll('.jBox-wrapper').forEach(element => element.remove());
-    document.querySelectorAll('.jBox-overlay').forEach(element => element.remove());
-}

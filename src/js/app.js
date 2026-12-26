@@ -1,6 +1,6 @@
-
+import "./globals.js";
 import Alpine from 'alpinejs';
-import select2 from "./components/select2";
+import "./components/select2";
 
 import sidebar from "./sidebar";
 
@@ -22,13 +22,7 @@ import "./universal-settlement/calculation-types.js"
 import "./tooltips.js";
 
 
-window.$ = $;
-window.jQuery = $;
-
-
 window.Alpine = Alpine;
-
-Alpine.data('select2', select2);
 
 Alpine.start();
 
@@ -40,5 +34,3 @@ $(document).ready(function () {
         window.location = $(this).data('href');
     });
 });
-
-console.log('vite is running...')

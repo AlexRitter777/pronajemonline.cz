@@ -34,8 +34,6 @@ export class Select2Dropdown {
                     };
                 },
                 processResults: function (data) {
-                    // console.log(data); //debugging
-
                     return {
                         results: data
                     };

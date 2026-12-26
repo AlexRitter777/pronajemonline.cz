@@ -23,14 +23,12 @@ export class AjaxProcessor {
             })
                 .done((response) => {
 
-                    //console.log(response) //debugging
                     resolve(response);
 
 
                 })
                 .fail(() => {
 
-                    console.log('Server response: "failed!"') //debugging
                     resolve(false);
 
                 })
@@ -50,13 +48,11 @@ export class AjaxProcessor {
                 dataType: "json",
             })
             .done((response) => {
-                // console.log(response) //debugging
                 resolve(response);
 
             })
             .fail(() => {
 
-                console.log('Server response: "failed!"') //debugging
                 resolve(false);
 
             })

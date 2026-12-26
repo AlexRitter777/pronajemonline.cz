@@ -3,7 +3,6 @@ export class ModalValidator{
     formData = {};
     formName;
     formType;
-    actionPath;
 
 
     constructor(form) {
@@ -12,8 +11,6 @@ export class ModalValidator{
         this.formData = this.getInputEasyValues(formName);
         this.formName = formName;
         this.formType = this.getFormType(form);
-        this.formObject = this.getFormObject(form);
-        this.actionPath = this.getActionPath(form);
         this.token = $('meta[name="csrf-token"]').attr('content');
 
     }
@@ -77,27 +74,8 @@ export class ModalValidator{
 
     }
 
-    /**
-     * Finds a closest parent element <form> and gets attribute name value
-     *
-     */
-    // getFormName(element){
-    //
-    //     return  $(element).parents().closest('form').prop('name');
-    //
-    // }
-
     getFormType(element){
         return  $(element).closest('form').data('type');
-    }
-
-    getFormObject(element){
-        return  $(element).closest('form');
-
-    }
-
-    getActionPath(element){
-        return $(element).closest('form').prop('action');
     }
 
     /**
@@ -127,7 +105,6 @@ export class ModalValidator{
 
             })
                 .done((response) => {
-                    //console.log(response); //debugging
                     resolve(response);
                 })
                 .fail(() => {
@@ -154,8 +131,7 @@ export class ModalValidator{
 
     /**
      * Appends errors area like unordered list <ul>
-     * into <div class = "modal_errors_field"></div> or
-     * into <div class = "errors_field"></div>
+     * into <div class = "modal_errors_field"></div>
      */
     insertErrorsArea(formType){
 
@@ -164,12 +140,6 @@ export class ModalValidator{
                 '<ul class = "errors" id = "errors"></ul>'
             );
         }
-        if(formType === 'classic'){
-            $(".errors_field").append(
-                '<ul class = "errors" id = "errors"></ul>'
-            );
-        }
-
 
     }
 
@@ -232,19 +202,6 @@ export class ModalValidator{
             }
         }
 
-        //return anything good
-
     }
-
-    submitForm(formObject, path){
-        console.log(formObject);
-        formObject.attr('action', path).off('submit').submit();
-
-    }
-
-    getData(){
-        console.log(this.formData);
-    }
-
 
 }

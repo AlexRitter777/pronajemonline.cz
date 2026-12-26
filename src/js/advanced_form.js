@@ -225,12 +225,7 @@ $(document).ready(function () {
          */
         const modalValidator = new ModalValidator(this);
 
-        //modalValidator.getData();//debugging
-
         let validationResult = await modalValidator.validate();
-
-        // console.log('validationResult: ' + validationResult);//Debugging
-
 
 
         /*
@@ -244,7 +239,6 @@ $(document).ready(function () {
         const entity = $(this).attr('name');
 
         const databaseWrapper = new DatabaseWrapper(entity);
-        //databaseWrapper.getData(); debugging
 
         try {
             const newRecord =  await databaseWrapper.saveToDatabase();

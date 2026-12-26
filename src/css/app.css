@@ -3,3 +3,5 @@
 @import "./includes.css";
 @import "./components.css";
 @import "./guest.css";
+@import "select2/dist/css/select2.min.css";
+@import "jbox/dist/jBox.all.min.css";
