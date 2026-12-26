@@ -15,7 +15,12 @@ class UserController extends Controller
 
     public function login()
     {
-        $this->setMeta('Přihlášení uživatele');
+        $this->setMeta(
+            'Přihlášení | Vyúčtováno!',
+            'Přihlaste se do aplikace Vyúčtováno! a spravujte vyúčtování služeb, elektřiny a kauce pro své nájemníky.'
+        );
+        // "/" shows the same form, so search engines are pointed to one address
+        $this->set(['canonicalPath' => 'login']);
     }
 
 
@@ -209,7 +214,11 @@ class UserController extends Controller
 
     public function registration()
     {
-        $this->setMeta('Registrace uživatele');
+        $this->setMeta(
+            'Registrace | Vyúčtováno!',
+            'Zaregistrujte se do aplikace Vyúčtováno! a připravte vyúčtování služeb, elektřiny a kauce pro své nájemníky.'
+        );
+        $this->set(['canonicalPath' => 'registration']);
     }
 
 
