@@ -32,9 +32,11 @@
                         <a href="reset-password" class="forgot-password">Zapomněl jsem heslo</a>
                     </div>
 
+                    <?php if(false): ?>
                     <div class="register-account">
                         <a href="registration" class="forgot-password">Chci se registrovat</a>
                     </div>
+                    <?php endif; ?>
 
                     <div class="errors_field user_errors_field"></div>
 
