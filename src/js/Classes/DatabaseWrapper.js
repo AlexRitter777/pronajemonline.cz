@@ -9,33 +9,14 @@ export class DatabaseWrapper{
     }
 
     /**
-     * Saves data from _formData to database
-     * @returns {Promise<unknown>}
+     * Saves form data to database
+     * @returns {Promise<Object|false>} saved record, false if the request failed
      */
     saveToDatabase(){
 
-        return new Promise(async (resolve) => {
-
-            let saveResult = await this.sendAjaxRequest(this.formName).catch((e) => {
-                console.error(e);
-                this.getServerErrorMessage();
-                return false;
-            })
-
-            if(!saveResult){
-                resolve(false);
-
-            }
-
-            resolve(saveResult);
-
-
-        } )
-
+        return this.sendAjaxRequest(this.formName);
 
     }
-
-
 
 
     sendAjaxRequest(name){

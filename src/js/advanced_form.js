@@ -240,12 +240,17 @@ $(document).ready(function () {
 
         const databaseWrapper = new DatabaseWrapper(entity);
 
-        try {
-            const newRecord =  await databaseWrapper.saveToDatabase();
+        const newRecord = await databaseWrapper.saveToDatabase();
 
-            if(newRecord) {
-                $(document).trigger('entity:created', [entity, newRecord]);
-            }
+        // Keep the window open, so that the entered data is not lost
+        if(!newRecord) {
+            databaseWrapper.getServerErrorMessage();
+            loaderSpinnerModalOff();
+            return;
+        }
+
+        try {
+            $(document).trigger('entity:created', [entity, newRecord]);
 
             switch (entity) {
                 case 'property':

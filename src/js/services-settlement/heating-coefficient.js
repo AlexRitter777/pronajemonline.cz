@@ -1,75 +1,78 @@
 // Toggle between ANO/NE, connect the first row
+const MAX_FIELDS = 3; // including the first field
+
 $(document).ready(function () {
 
-    const lenCoefficientAll = $('.coefficient_field').length;
+    initSelection($('.coefficient_field').length);
 
-    initSelection(lenCoefficientAll);
-
-    const lenCoefficient = $('.coefficient_added_field').length; //Coefficient fields, excluding the first field
-    const max_coefficients = 3;
-
+    const container = $('.coefficient');
     const coefficientDiv = $('<div class = "add_coefficient"><div class = "add_coefficient_field" ><input type = "number" class = "coefficient_field" id = "coefficientValue1" name = "coefficientValue[]" step = "any" placeholder = "Zadejte koeficient"/><br/></div><a href="#" class="add_coefficient_button"><svg class="icon_plus"><use xlink: href = "#plus"></use></svg><span class="icon_title">Přidat koeficient</span></a></div>');
-    const checkedAno = $('#ano_coefficient');
-    const checkedNe = $('#ne_coefficient');
-    let z = 1; // Counter for dynamically added coefficient fields
-    // The max number of fields is set globally
 
-    $(checkedAno).change(function () {
-            $('.coefficient').append(coefficientDiv);
-        }
-    );
+    toggleAddButton();
 
-    $(checkedNe).change(function () {
+    $('#ano_coefficient').on('change', function () {
+        container.append(coefficientDiv);
+        toggleAddButton();
+    });
+
+    $('#ne_coefficient').on('change', function () {
         $('.add_coefficient').remove(); // Remove coefficient fields when "NE" is selected
     });
 
-    // Adding rows with coefficients
-
-    $('.coefficient').on("click", ".add_coefficient_button", function (e) {
+    container.on('click', '.add_coefficient_button', function (e) {
         e.preventDefault();
-        if (z + lenCoefficient < max_coefficients) { // Check if the max number of coefficients hasn't been reached
-            z++;
-            $('.add_coefficient_field').append('<div class = "coefficient_added_field" id="' + (z + lenCoefficient) + '"><input type="number" class="coefficient_field" id="coefficientValue' + (z + lenCoefficient) + '" name="coefficientValue[]" step="any" placeholder="Zadejte koeficient" /><a href="#" class="remove_coefficients"><svg class="icon_minus"><use xlink: href = "#minus" ></use ></svg ><span class = "icon_title">Odebrat</span></a></div>');
-        }
-        if (z + lenCoefficient === max_coefficients) {
-            $('.add_coefficient_button').css('display', 'none'); // Hide add button if max coefficients reached
+
+        const number = fields().length + 1;
+
+        if (number > MAX_FIELDS) {
+            return;
         }
 
+        $('.add_coefficient_field').append(rowTemplate(number));
+        toggleAddButton();
     });
 
-
-    // Removing rows with coefficients
-    $('.coefficient').on("click", ".remove_coefficients", function (e) {
+    container.on('click', '.remove_coefficients', function (e) {
         e.preventDefault();
-        let removedRow = $(this).parent('div').attr('id');
-        $(this).parent('div').remove();
-        if (removedRow !== (z + lenCoefficient)){
-            for (let i= (lenCoefficient + z - removedRow); i <= (z + lenCoefficient); i++) {
-                if (i !== 1) {
 
-                    $('.add_coefficient_field').children('#' + i).attr('id', i - 1);
-                    $('#coefficientValue' + i).attr('id', 'coefficientValue' + (i-1));
+        $(this).closest('.coefficient_added_field').remove();
 
-                }
-            }
-        }
-
-        z--; // Decrement the counter for dynamically added coefficient fields
-
-        if (z + lenCoefficient === max_coefficients - 1) {
-            $('.add_coefficient_button').css('display', ''); // Show add button again if it was hidden
-        }
+        renumberFields();
+        toggleAddButton();
     });
 
-    
-
-    // Hide the "Add" button if the maximum number of coefficient fields is reached
-    if (lenCoefficient + 1 === max_coefficients) {
-        $('.add_coefficient_button').css('display', 'none');
+    function fields() {
+        return container.find('[name="coefficientValue[]"]');
     }
 
+    function toggleAddButton() {
+        $('.add_coefficient_button').css('display', fields().length < MAX_FIELDS ? '' : 'none');
+    }
+
+    // Validator finds the fields by number, so the numbers must have no gaps
+    function renumberFields() {
+        fields().each(function (index) {
+            const number = index + 1;
+
+            $(this).attr('id', 'coefficientValue' + number);
+            $(this).parent('.coefficient_added_field').attr('id', number);
+        });
+    }
 
 });
+
+function rowTemplate(number) {
+    return `
+        <div class="coefficient_added_field" id="${number}">
+            <input type="number" class="coefficient_field" id="coefficientValue${number}" name="coefficientValue[]" step="any" placeholder="Zadejte koeficient" />
+            <a href="#" class="remove_coefficients">
+                <svg class="icon_minus">
+                    <use xlink:href="#minus"></use>
+                </svg>
+                <span class="icon_title">Odebrat</span>
+            </a>
+        </div>`;
+}
 
 function initSelection(lenCoefficientAll){
     if (lenCoefficientAll !== 0) {
