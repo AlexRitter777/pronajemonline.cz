@@ -7,18 +7,11 @@ use app\Enums\SettlementType;
 class Services
 {
     private array $services;
+
     public function __construct()
     {
-        $this->services = require_once CONF . '/pronajemonline.php';
-
+        $this->services = config('pronajemonline');
     }
-
-
-
-    public $originsElectro = array(
-        'Vyúčtování dodavatele',
-        'Předávací protokol'
-    );
 
     public $rentFinishReasons = array(
         'Výpověď',
@@ -42,19 +35,15 @@ class Services
         'Jiný přeplatek',
         'Jiný nedoplatek',
         'Vada/poškození'
-
-    );// в main.js ругклярка - смотрит Preplatek или Nedoplatek в начале фразы - выдает даты, в остальных случаях -  текстовое поле.
+    );
 
     public $calculationType = array(
         'Vyúčtování spotřeby plynu',
         'Vyúčtování spotřeby vody',
         'Vyúčtování stočného'
+    );
 
-    ); //при добавлении, добавить условие в UniversalSettlementCalculator, mediumAndUnit method.
-
-
-
-    public function getServicesAndUtilities() {
+    private function getServicesAndUtilities() {
         return array_merge(
             $this->services['services'],
             $this->services['utilities']
@@ -72,12 +61,8 @@ class Services
             : $this->getServices();
     }
 
-    public function getServices() {
+    private function getServices() {
         return $this->services['services'];
-    }
-
-    public function getJsonList($data){
-        echo json_encode($data);
     }
 
     public function getSimplyList($data){
@@ -90,7 +75,4 @@ class Services
             $i++;
         }
     }
-
-
-
 }
