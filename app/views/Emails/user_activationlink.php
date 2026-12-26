@@ -8,25 +8,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style type="text/css">
         /**
-         * Google webfonts. Recommended to include the .woff version for cross-client compatibility.
-         */
-        @media screen {
-            @font-face {
-                font-family: 'Source Sans Pro';
-                font-style: normal;
-                font-weight: 400;
-                src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'), url(https://fonts.gstatic.com/s/sourcesanspro/v10/ODelI1aHBYDBqgeIAH2zlBM0YzuT7MdOe03otPbuUS0.woff) format('woff');
-            }
-
-            @font-face {
-                font-family: 'Source Sans Pro';
-                font-style: normal;
-                font-weight: 700;
-                src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'), url(https://fonts.gstatic.com/s/sourcesanspro/v10/toadOcfmlt9b38dHJxOBGFkQc6VGVFSmCnC_l7QZG60.woff) format('woff');
-            }
-        }
-
-        /**
          * Avoid browser level font resizing.
          * 1. Windows Mobile
          * 2. iOS / OSX
@@ -125,7 +106,7 @@
 
                 <!-- start title -->
                 <tr>
-                    <td align="left" bgcolor="#ffffff" style="padding: 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
+                    <td align="left" bgcolor="#ffffff" style="padding: 24px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
                         <h2 style="margin: 0;">Vyúčtováno! - Ověření emailové adresy</h2>
                     </td>
                 </tr>
@@ -134,7 +115,7 @@
 
                 <!-- start copy -->
                 <tr>
-                    <td align="left" bgcolor="#ffffff" style="padding: 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
+                    <td align="left" bgcolor="#ffffff" style="padding: 24px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
                         <p style="margin: 0;">Pro ověření emailové adresy prosím kliknete na tlačítko dole. Jestli jste se neregistrovali na webových stránkách <a href="<?= PATH; ?>" target="_blank">Vyúčtováno!</a>, můžete tento e-mail bezpečně smazat.</p>
                     </td>
                 </tr>
@@ -149,7 +130,7 @@
                                     <table border="0" cellpadding="0" cellspacing="0">
                                         <tr>
                                             <td align="center" bgcolor="#1a82e2" style="border-radius: 6px;">
-                                                <a href="<?= $activationLink; ?>" target="_blank" style="display: inline-block; padding: 16px 36px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; color: #ffffff; text-decoration: none; border-radius: 6px;">Ověřit e-mail</a>
+                                                <a href="<?= $activationLink; ?>" target="_blank" style="display: inline-block; padding: 16px 36px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; color: #ffffff; text-decoration: none; border-radius: 6px;">Ověřit e-mail</a>
                                             </td>
                                         </tr>
                                     </table>
@@ -162,7 +143,7 @@
 
                 <!-- start copy -->
                 <tr>
-                    <td align="left" bgcolor="#ffffff" style="padding: 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
+                    <td align="left" bgcolor="#ffffff" style="padding: 24px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
                         <p style="margin: 0;">Pokud ověření tlačítkem nefunguje správně, zkopírujte a vložte následující odkaz do Vašeho prohlížeče:</p>
                         <p style="margin: 0;"><a href="<?= $activationLink; ?>" target="_blank"><?= $activationLink; ?></a></p>
                     </td>
@@ -192,7 +173,7 @@
 
                 <!-- start permission -->
                 <tr>
-                    <td align="center" bgcolor="#e9ecef" style="padding: 6px 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #666;">
+                    <td align="center" bgcolor="#e9ecef" style="padding: 6px 24px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #666;">
                         <p style="margin: 0;">Vyúčtováno!</p>
                     </td>
                 </tr>

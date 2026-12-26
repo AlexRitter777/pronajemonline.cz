@@ -8,25 +8,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style type="text/css">
         /**
-         * Google webfonts. Recommended to include the .woff version for cross-client compatibility.
-         */
-        @media screen {
-            @font-face {
-                font-family: 'Source Sans Pro';
-                font-style: normal;
-                font-weight: 400;
-                src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'), url(https://fonts.gstatic.com/s/sourcesanspro/v10/ODelI1aHBYDBqgeIAH2zlBM0YzuT7MdOe03otPbuUS0.woff) format('woff');
-            }
-
-            @font-face {
-                font-family: 'Source Sans Pro';
-                font-style: normal;
-                font-weight: 700;
-                src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'), url(https://fonts.gstatic.com/s/sourcesanspro/v10/toadOcfmlt9b38dHJxOBGFkQc6VGVFSmCnC_l7QZG60.woff) format('woff');
-            }
-        }
-
-        /**
          * Avoid browser level font resizing.
          * 1. Windows Mobile
          * 2. iOS / OSX
@@ -125,7 +106,7 @@
 
                 <!-- start title -->
                 <tr>
-                    <td align="left" bgcolor="#ffffff" style="padding: 17px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px;">
+                    <td align="left" bgcolor="#ffffff" style="padding: 17px; font-family: Helvetica, Arial, sans-serif; font-size: 16px;">
                         <h2 style="margin: 0;">Vyúčtováno! - Potvrzení změny hesla </h2>
                     </td>
                 </tr>
@@ -134,7 +115,7 @@
 
                 <!-- start copy -->
                 <tr>
-                    <td align="left" bgcolor="#ffffff" style="padding: 0 24px 24px 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
+                    <td align="left" bgcolor="#ffffff" style="padding: 0 24px 24px 24px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
                         <p style="margin-bottom: 5px;">Gratulujeme! Úspěšně jste změnil/a heslo na webových stránkách <span style="margin-bottom: 5px"><a href="<?= PATH; ?>" target="_blank">Vyúčtováno!</a></span></p>
                         <p style="margin-bottom: 5px">Přihlášení: <a href="<?= PATH; ?>/login" target="_blank">Můj účet</a></p>
                     </td>
@@ -165,7 +146,7 @@
 
                 <!-- start permission -->
                 <tr>
-                    <td align="center" bgcolor="#e9ecef" style="padding: 6px 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #666;">
+                    <td align="center" bgcolor="#e9ecef" style="padding: 6px 24px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #666;">
                         <p style="margin: 0;">Vyúčtováno!</p>
                     </td>
                 </tr>

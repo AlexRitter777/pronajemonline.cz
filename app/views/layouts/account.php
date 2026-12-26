@@ -15,8 +15,6 @@
     <?php endif; ?>
     <?= vite_tags('src/js/app.js') ?>
     <link rel="stylesheet" type="text/css" href="fonts/Fontawesome/fontawesome-free/css/all.min.css">
-    <?php require_once APP . "/views/Includes/google_tag.php"; ?>
-
 </head>
 
 

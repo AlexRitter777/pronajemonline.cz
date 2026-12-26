@@ -10,8 +10,6 @@
     <link rel="icon" type="image/png" href="<?= public_asset('img/favicon.png') ?>">
     <?= vite_tags('src/css/app.css') ?>
     <?= vite_tags('src/js/app.js') ?>
-
-    <?php require_once APP . "/views/Includes/google_tag.php"; ?>
 </head>
 <body class="guest-page">
 
