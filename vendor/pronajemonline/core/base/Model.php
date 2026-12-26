@@ -390,7 +390,6 @@ abstract class Model {
 
     protected function getRecordsByFields(array $conditions): array
     {
-        // общий persistence helper
     }
 
 

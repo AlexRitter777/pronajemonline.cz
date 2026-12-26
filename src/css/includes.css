@@ -123,12 +123,11 @@
 
 .footer{
     font-size: 12px;
-    color: var(--text); /* серый, похожий на твои тексты */
+    color: var(--text);
     text-align: center;
     padding: 12px 0;
     border-top: 1px solid #e5e7eb;
-    background-color: var(--sidebar-color-bg); /* тот же цвет, что у сайдбара */
-
+    background-color: var(--sidebar-color-bg);
 }
 
 
