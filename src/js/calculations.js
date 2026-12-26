@@ -1,6 +1,6 @@
 //import classes
-import {ModalValidator} from "./Classes/ModalValidator.js";
-import {AjaxProcessor} from "./Classes/AjaxProcessor.js";
+import {ModalValidator} from "./classes/ModalValidator.js";
+import {AjaxProcessor} from "./classes/AjaxProcessor.js";
 import {loaderSpinnerModalOff, loaderSpinnerModalOn} from "./loader_spinner";
 
 //hide and show left sidebar

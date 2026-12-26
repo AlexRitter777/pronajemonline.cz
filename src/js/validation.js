@@ -1,4 +1,4 @@
-import {Validator} from "./Classes/Validator.js";
+import {Validator} from "./classes/Validator.js";
 
 $(document).ready(function (){
 

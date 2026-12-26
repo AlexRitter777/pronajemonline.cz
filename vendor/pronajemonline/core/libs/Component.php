@@ -7,7 +7,7 @@ class Component
 
     public function render(string $name, array $data = []): string
     {
-        $componentPath = ROOT . "/app/views/Components/{$name}.php";
+        $componentPath = ROOT . "/app/views/components/{$name}.php";
 
         if (!file_exists($componentPath)) {
             throw new \Exception("Component file not found: {$componentPath}", 404);

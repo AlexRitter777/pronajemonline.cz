@@ -117,7 +117,7 @@ class EmailSender
      * for the email body. It leverages output buffering to capture the included view file's output
      * as a string.
      *
-     * @param string $mailBody The name of the view file (without the '.php' extension) located in the 'views/Emails' directory.
+     * @param string $mailBody The name of the view file (without the '.php' extension) located in the 'views/emails' directory.
      * @param array $vars Optional associative array of variables to be extracted and made available in the view file.
      * @return string The generated email body content.
      * @throws \Exception Throws an exception if the specified view file does not exist.
@@ -125,7 +125,7 @@ class EmailSender
     protected static function viewMailBody($mailBody, $vars = []) {
 
         if (is_array($vars)) extract($vars);
-        $viewFile = APP . "/views/Emails/{$mailBody}.php";
+        $viewFile = APP . "/views/emails/{$mailBody}.php";
         if(is_file($viewFile)) {
             ob_start();
             require $viewFile;

@@ -53,5 +53,5 @@
 </div>
 
 <template id="change_password-modal">
-    <?php include APP . '/views/modal_templates/change_password.php'; ?>
+    <?php include APP . '/views/modal-templates/change_password.php'; ?>
 </template>

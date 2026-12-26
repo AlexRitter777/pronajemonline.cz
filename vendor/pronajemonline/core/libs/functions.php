@@ -64,7 +64,7 @@ function redirectBack(string $fallback = '/'): never
 function is_user_logged_in(): bool
 {
 
-    $user = new \app\models\User();
+    $user = new \app\Models\User();
 
     return $user->isUserLoggedIn();
 

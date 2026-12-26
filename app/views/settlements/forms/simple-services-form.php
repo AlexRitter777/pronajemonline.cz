@@ -37,7 +37,7 @@
 
     <form method="POST" class="form calculation-form" name="easyservices" action="<?= htmlspecialchars($formAction, ENT_QUOTES, 'UTF-8') ?>">
 
-        <?php require_once APP . "/views/Includes/common_calc_data.php"; ?>
+        <?php require_once APP . "/views/includes/common_calc_data.php"; ?>
 
 
         <!--Správce-->
@@ -175,5 +175,5 @@
 </div>
 
 <template id="admin-modal">
-    <?php include APP . '/views/modal_templates/admin.php'; ?>
+    <?php include APP . '/views/modal-templates/admin.php'; ?>
 </template>

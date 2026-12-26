@@ -32,7 +32,7 @@
             <?= $content; ?>
         </div>
 
-        <?php require_once APP . "/views/Includes/spinner.php"; ?>
+        <?php require_once APP . "/views/includes/spinner.php"; ?>
 
     </section>
 

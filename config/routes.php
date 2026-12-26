@@ -8,21 +8,21 @@
  */
 
 
-use app\controllers\Ajax\FormValidatorController;
-use app\controllers\Ajax\MeterTypesOptionsListController;
-use app\controllers\Ajax\ServicesOptionsListController;
-use app\controllers\Ajax\ValidatorController;
-use app\controllers\DashboardController;
-use app\controllers\LandlordsController;
-use app\controllers\LogoutController;
-use app\controllers\NewSettlementController;
-use app\controllers\PropertiesController;
-use app\controllers\SettingsController;
-use app\controllers\SettlementController;
-use app\controllers\AdminsController;
-use app\controllers\ElsuppliersController;
-use app\controllers\TenantsController;
-use app\controllers\UserController;
+use app\Controllers\Ajax\FormValidatorController;
+use app\Controllers\Ajax\MeterTypesOptionsListController;
+use app\Controllers\Ajax\ServicesOptionsListController;
+use app\Controllers\Ajax\ValidatorController;
+use app\Controllers\DashboardController;
+use app\Controllers\LandlordsController;
+use app\Controllers\LogoutController;
+use app\Controllers\NewSettlementController;
+use app\Controllers\PropertiesController;
+use app\Controllers\SettingsController;
+use app\Controllers\SettlementController;
+use app\Controllers\AdminsController;
+use app\Controllers\ElsuppliersController;
+use app\Controllers\TenantsController;
+use app\Controllers\UserController;
 use app\Middleware\AjaxMiddleware;
 use app\Middleware\Auth;
 use app\Middleware\CsrfMiddleware;
@@ -261,14 +261,14 @@ $router->add('logout', [
 $router->add('properties', [
     'controller' => PropertiesController::class,
     'action' => 'index',
-    'view' => 'Properties/index',
+    'view' => 'properties/index',
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('properties/create', [
     'controller' => PropertiesController::class,
     'action' => 'create',
-    'view' => 'Properties/create',
+    'view' => 'properties/create',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -282,14 +282,14 @@ $router->add('properties/store', [
 $router->add('properties/(?P<id>\d+)', [
     'controller' => PropertiesController::class,
     'action' => 'show',
-    'view' => 'Properties/show',
+    'view' => 'properties/show',
     'middleware' => [ Auth::class ],
 ]);
 
 $router->add('properties/(?P<id>\d+)/edit', [
     'controller' => PropertiesController::class,
     'action' => 'edit',
-    'view' => 'Properties/edit',
+    'view' => 'properties/edit',
     'middleware' => [ Auth::class ],
 ]);
 
@@ -312,21 +312,21 @@ $router->add('properties/destroy', [
 $router->add('landlords', [
     'controller' => LandlordsController::class,
     'action' => 'index',
-    'view' => 'Landlords/index',
+    'view' => 'landlords/index',
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('landlords/(?P<id>\d+)', [
     'controller' => LandlordsController::class,
     'action' => 'show',
-    'view' => 'Landlords/show',
+    'view' => 'landlords/show',
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('landlords/create', [
     'controller' => LandlordsController::class,
     'action' => 'create',
-    'view' => 'Landlords/create',
+    'view' => 'landlords/create',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -340,7 +340,7 @@ $router->add('landlords/store', [
 $router->add('landlords/(?P<id>\d+)/edit', [
     'controller' => LandlordsController::class,
     'action' => 'edit',
-    'view' => 'Landlords/edit',
+    'view' => 'landlords/edit',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -365,7 +365,7 @@ $router->add('landlords/destroy', [
 
 // Property list
 $router->add('ajax/properties/get-list', [
-        'controller' => \app\controllers\Ajax\PropertiesController::class,
+        'controller' => \app\Controllers\Ajax\PropertiesController::class,
         'action' => 'getList',
         'view' => null,
         'middleware' =>[ Auth::class ],
@@ -375,7 +375,7 @@ $router->add('ajax/properties/get-list', [
 
 // Store property
 $router->add('ajax/properties/store', [
-        'controller' => app\controllers\Ajax\PropertiesController::class,
+        'controller' => app\Controllers\Ajax\PropertiesController::class,
         'action' => 'store',
         'view' => null,
         'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
@@ -385,7 +385,7 @@ $router->add('ajax/properties/store', [
 
 // One property record
 $router->add('ajax/properties/(?P<id>\d+)/get-one', [
-        'controller' => \app\controllers\Ajax\PropertiesController::class,
+        'controller' => \app\Controllers\Ajax\PropertiesController::class,
         'action' => 'getOneRecord',
         'view' => null,
         'middleware' =>[ Auth::class ],
@@ -395,7 +395,7 @@ $router->add('ajax/properties/(?P<id>\d+)/get-one', [
 
 // List of properties
 $router->add('ajax/landlords/get-list', [
-    'controller' => app\controllers\Ajax\LandlordsController::class,
+    'controller' => app\Controllers\Ajax\LandlordsController::class,
     'action' => 'getList',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -408,7 +408,7 @@ $router->add('ajax/landlords/get-list', [
 
 // One landlord record
 $router->add('ajax/landlords/(?P<id>\d+)/get-one', [
-        'controller' => app\controllers\Ajax\LandlordsController::class,
+        'controller' => app\Controllers\Ajax\LandlordsController::class,
         'action' => 'getOneRecord',
         'view' => null,
         'middleware' =>[ Auth::class ],
@@ -418,7 +418,7 @@ $router->add('ajax/landlords/(?P<id>\d+)/get-one', [
 
 // Store landlord
 $router->add('ajax/landlords/store', [
-        'controller' => app\controllers\Ajax\LandlordsController::class,
+        'controller' => app\Controllers\Ajax\LandlordsController::class,
         'action' => 'store',
         'view' => null,
         'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
@@ -428,7 +428,7 @@ $router->add('ajax/landlords/store', [
 
 // List of landlords
 $router->add('ajax/tenants/get-list', [
-    'controller' => app\controllers\Ajax\TenantsController::class,
+    'controller' => app\Controllers\Ajax\TenantsController::class,
     'action' => 'getList',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -440,7 +440,7 @@ $router->add('ajax/tenants/get-list', [
 
 // One tenant
 $router->add('ajax/tenants/(?P<id>\d+)/get-one', [
-    'controller' => app\controllers\Ajax\TenantsController::class,
+    'controller' => app\Controllers\Ajax\TenantsController::class,
     'action' => 'getOneRecord',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -448,7 +448,7 @@ $router->add('ajax/tenants/(?P<id>\d+)/get-one', [
 
 // List of tenants
 $router->add('ajax/admins/get-list', [
-    'controller' => app\controllers\Ajax\AdminsController::class,
+    'controller' => app\Controllers\Ajax\AdminsController::class,
     'action' => 'getList',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -456,7 +456,7 @@ $router->add('ajax/admins/get-list', [
 
 // Store tenant
 $router->add('ajax/tenants/store', [
-        'controller' => app\controllers\Ajax\TenantsController::class,
+        'controller' => app\Controllers\Ajax\TenantsController::class,
         'action' => 'store',
         'view' => null,
         'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
@@ -471,7 +471,7 @@ $router->add('ajax/tenants/store', [
 
 // One admin
 $router->add('ajax/admins/(?P<id>\d+)/get-one', [
-    'controller' => app\controllers\Ajax\AdminsController::class,
+    'controller' => app\Controllers\Ajax\AdminsController::class,
     'action' => 'getOneRecord',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -479,7 +479,7 @@ $router->add('ajax/admins/(?P<id>\d+)/get-one', [
 
 // Store admin
 $router->add('ajax/admins/store', [
-        'controller' => app\controllers\Ajax\AdminsController::class,
+        'controller' => app\Controllers\Ajax\AdminsController::class,
         'action' => 'store',
         'view' => null,
         'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
@@ -491,28 +491,28 @@ $router->add('ajax/admins/store', [
 
 
 $router->add('ajax/elsuppliers/get-list', [
-    'controller' => app\controllers\Ajax\ElsuppliersController::class,
+    'controller' => app\Controllers\Ajax\ElsuppliersController::class,
     'action' => 'getList',
     'view' => null,
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('ajax/elsuppliers/(?P<id>\d+)/get-one', [
-    'controller' => app\controllers\Ajax\ElsuppliersController::class,
+    'controller' => app\Controllers\Ajax\ElsuppliersController::class,
     'action' => 'getOneRecord',
     'view' => null,
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('ajax/elsuppliers/store', [
-    'controller' => app\controllers\Ajax\ElsuppliersController::class,
+    'controller' => app\Controllers\Ajax\ElsuppliersController::class,
     'action' => 'store',
     'view' => null,
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
 ]);
 
 $router->add('ajax/validate/(?P<form>[a-z0-9_-]+)', [
-    'controller' => app\controllers\Ajax\ValidatorController::class,
+    'controller' => app\Controllers\Ajax\ValidatorController::class,
     'action' => 'validate',
     'view' => null,
     'middleware' =>[ Auth::class, AjaxMiddleware::class, PostMiddleware::class, CsrfMiddleware::class ],
@@ -520,14 +520,14 @@ $router->add('ajax/validate/(?P<form>[a-z0-9_-]+)', [
 
 
 $router->add('ajax/settlements/get-years-list', [
-    'controller' =>  app\controllers\Ajax\SettlementYearsController::class,
+    'controller' =>  app\Controllers\Ajax\SettlementYearsController::class,
     'action' => 'getList',
     'view' => null,
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('ajax/settlements/get-services-list', [
-    'controller' =>  app\controllers\Ajax\ServicesListController::class,
+    'controller' =>  app\Controllers\Ajax\ServicesListController::class,
     'action' => 'getServicesList',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -541,7 +541,7 @@ $router->add('ajax/settlements/get-services-options-list', [
 ]);
 
 $router->add('ajax/settlements/get-meter-types', [
-    'controller' =>  app\controllers\Ajax\MeterTypesController::class,
+    'controller' =>  app\Controllers\Ajax\MeterTypesController::class,
     'action' => 'getMeterTypes',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -555,7 +555,7 @@ $router->add('ajax/settlements/get-meter-types-options', [
 ]);
 
 $router->add('ajax/settlements/get-meter-sources', [
-    'controller' =>  app\controllers\Ajax\MeterReadingSourceController::class,
+    'controller' =>  app\Controllers\Ajax\MeterReadingSourceController::class,
     'action' => 'getMeterTypes',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -569,14 +569,14 @@ $router->add('ajax/validation/services', [
 ]);
 
 $router->add('ajax/settlements/get-deposit-items', [
-    'controller' => app\controllers\Ajax\DepositListsController::class,
+    'controller' => app\Controllers\Ajax\DepositListsController::class,
     'action' => 'getItems',
     'view' => null,
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('ajax/settlements/get-rent-finish-reasons', [
-    'controller' => app\controllers\Ajax\DepositListsController::class,
+    'controller' => app\Controllers\Ajax\DepositListsController::class,
     'action' => 'getRentFinishReasons',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -597,7 +597,7 @@ $router->add('ajax/validation/total', [
 ]);
 
 $router->add('ajax/settlements/get-calculation-types', [
-    'controller' => app\controllers\Ajax\CalculationTypesController::class,
+    'controller' => app\Controllers\Ajax\CalculationTypesController::class,
     'action' => 'getTypes',
     'view' => null,
     'middleware' =>[ Auth::class ],
@@ -682,7 +682,7 @@ $router->add('tenants/destroy', [
 $router->add('admins', [
     'controller' => AdminsController::class,
     'action' => 'index',
-    'view' => 'Admins/index',
+    'view' => 'admins/index',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -696,14 +696,14 @@ $router->add('admins/get-admin-list', [
 $router->add('admins/(?P<id>\d+)', [
     'controller' => AdminsController::class,
     'action' => 'show',
-    'view' => 'Admins/show',
+    'view' => 'admins/show',
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('admins/create', [
     'controller' => AdminsController::class,
     'action' => 'create',
-    'view' => 'Admins/create',
+    'view' => 'admins/create',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -724,7 +724,7 @@ $router->add('admins/save-modal', [
 $router->add('admins/(?P<id>\d+)/edit', [
     'controller' => AdminsController::class,
     'action' => 'edit',
-    'view' => 'Admins/edit',
+    'view' => 'admins/edit',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -747,7 +747,7 @@ $router->add('admins/destroy', [
 $router->add('elsuppliers', [
     'controller' => ElsuppliersController::class,
     'action' => 'index',
-    'view' => 'Elsuppliers/index',
+    'view' => 'elsuppliers/index',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -761,14 +761,14 @@ $router->add('elsuppliers/get-elsupplier-list', [
 $router->add('elsuppliers/(?P<id>\d+)', [
     'controller' => ElsuppliersController::class,
     'action' => 'show',
-    'view' => 'Elsuppliers/show',
+    'view' => 'elsuppliers/show',
     'middleware' =>[ Auth::class ],
 ]);
 
 $router->add('elsuppliers/create', [
     'controller' => ElsuppliersController::class,
     'action' => 'create',
-    'view' => 'Elsuppliers/create',
+    'view' => 'elsuppliers/create',
     'middleware' =>[ Auth::class ],
 ]);
 
@@ -782,7 +782,7 @@ $router->add('elsuppliers/store', [
 $router->add('elsuppliers/(?P<id>\d+)/edit', [
     'controller' => ElsuppliersController::class,
     'action' => 'edit',
-    'view' => 'Elsuppliers/edit',
+    'view' => 'elsuppliers/edit',
     'middleware' =>[ Auth::class ],
 ]);
 

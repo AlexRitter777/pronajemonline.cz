@@ -90,7 +90,7 @@ class View
 
             if (!empty($includes)) {
                 foreach ($includes as $include) {
-                    $includeFile = APP . "/views/Includes/{$include}.php";
+                    $includeFile = APP . "/views/includes/{$include}.php";
                     if (is_file($includeFile)) {
                         ob_start();
                         require_once $includeFile;

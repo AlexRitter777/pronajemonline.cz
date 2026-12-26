@@ -1,6 +1,6 @@
 <?php
 
-namespace app\services\Calculations;
+namespace app\Services\Calculations;
 
 use pronajem\libs\CSRF;
 
