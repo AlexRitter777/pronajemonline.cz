@@ -22,8 +22,9 @@ class SettlementCopyController extends Controller
         $formAction = '/settlements/store';
         $tokenInput = CSRF::createCsrfInput();
         $isEdit = false;
+        $isCopy = true;
 
         $this->setMeta($settlementType->label() . ' – kopie');
-        $this->set(compact('settlementFormPath', 'formType', 'formAction', 'tokenInput', 'data', 'isEdit'));
+        $this->set(compact('settlementFormPath', 'formType', 'formAction', 'tokenInput', 'data', 'isEdit', 'isCopy'));
     }
 }

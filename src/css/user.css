@@ -692,14 +692,16 @@ table{
     color: #991b1b;
 }
 
-/* Submit */
-.btn-submit {
+/* Submit and restore */
+.btn-submit,
+.btn-restore {
     background-color: var(--btn-bg);
     color: var(--btn-fg);
     border: 1px solid var(--table-border);
 }
 
-.btn-submit:hover {
+.btn-submit:hover,
+.btn-restore:hover {
     background-color: var(--btn-bg-hover);
     color: var(--color-accent-hover);
 }

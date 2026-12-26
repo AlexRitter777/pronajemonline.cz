@@ -44,16 +44,7 @@
         </div>
         <!--End Validation errors-->
 
-        <!--Buttons-->
-        <div class="submit_button_div">
-            <input type="submit" class="form-btn btn-submit btn-calc-submit" id="btn_submit" value="<?= $isEdit ? 'Uložit změny' : 'Spočítat' ?>" />
-            <?php if($isEdit): ?>
-                <a class="form-btn btn-reset" href="/settlements/<?= $settlementId ?>?type=<?= $formType ?>">Zpět</a>
-            <?php else: ?>
-                <input type="button" class="form-btn btn-reset" id="btn_clear" value="Vymazat" />
-            <?php endif; ?>
-        </div>
-        <!--End Buttons-->
+        <?php require __DIR__ . '/partials/form-buttons.php'; ?>
 
         <input type="hidden" name="formType" value="<?= $formType ?>">
         <?= $tokenInput ?>

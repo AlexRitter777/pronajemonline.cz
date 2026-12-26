@@ -101,8 +101,9 @@ class SettlementController extends Controller
         $tokenInput = CSRF::createCsrfInput();
         $data = [];
         $isEdit = false;
+        $isCopy = false;
 
-        $this->set(compact('settlementFormPath', 'formType', 'formAction', 'tokenInput', 'data', 'isEdit'));
+        $this->set(compact('settlementFormPath', 'formType', 'formAction', 'tokenInput', 'data', 'isEdit', 'isCopy'));
 
 
     }
@@ -150,6 +151,7 @@ class SettlementController extends Controller
         $formAction = "/settlements/{$settlementId}/update?type={$formType}";
         $tokenInput = CSRF::createCsrfInput();
         $isEdit = true;
+        $isCopy = false;
 
         $this->setMeta($settlementType->label() . ' – úprava');
         $this->set(compact(
@@ -159,6 +161,7 @@ class SettlementController extends Controller
             'tokenInput',
             'data',
             'isEdit',
+            'isCopy',
             'settlementId'
         ));
     }

@@ -26,8 +26,9 @@ $(document).ready(function (){
 
     $('.resend-form').on('submit', loaderSpinnerOn);
 
-    // "Vymazat" button: load the page again to drop everything entered in the form
-    $('#btn_clear').on('click', function () {
+    // Load the page again to drop everything entered in the form:
+    // "Vymazat" leaves a new form empty, "Obnovit" returns a copy to the values of the original
+    $('#btn_clear, #btn_restore').on('click', function () {
         window.location.href = window.location.href;
     });
 
