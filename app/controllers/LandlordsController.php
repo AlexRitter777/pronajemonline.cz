@@ -62,11 +62,9 @@ class LandlordsController extends Controller {
 
         $landlordProp = $this->accountModel->personProps('landlord');
 
-        $accountModel = $this->accountModel;
-
         $token = CSRF::createCsrfToken();
 
-        $this->set(compact('landlords', 'landlordProp', 'pagination', 'accountModel', 'token'));
+        $this->set(compact('landlords', 'landlordProp', 'pagination', 'token'));
 
     }
 

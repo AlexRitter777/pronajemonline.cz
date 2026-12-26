@@ -64,9 +64,7 @@ class TenantsController extends Controller
 
         $token = CSRF::createCsrfToken();
 
-        $accountModel = $this->accountModel;
-
-        $this->set(compact('tenants', 'tenantProp', 'pagination', 'accountModel', 'token'));
+        $this->set(compact('tenants', 'tenantProp', 'pagination', 'token'));
 
     }
 
