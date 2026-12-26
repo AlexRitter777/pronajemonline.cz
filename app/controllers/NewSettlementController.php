@@ -2,7 +2,9 @@
 
 namespace app\controllers;
 
-class NewSettlementController extends AppController
+use pronajem\base\Controller;
+
+class NewSettlementController extends Controller
 {
 
     public function index()

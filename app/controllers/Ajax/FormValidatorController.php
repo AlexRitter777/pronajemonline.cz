@@ -2,7 +2,6 @@
 
 namespace app\controllers\Ajax;
 
-use app\controllers\AppController;
 use app\Support\validation\Validation;
 use pronajem\base\Controller;
 

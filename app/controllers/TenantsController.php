@@ -14,10 +14,10 @@ use app\Support\Account;
 use app\validation\Core\ErrorBag;
 use app\validation\Validators\TenantValidator;
 use DI\Attribute\Inject;
+use pronajem\base\Controller;
 use pronajem\libs\CSRF;
-use pronajem\libs\PaginationSetParams;
 
-class TenantsController extends AppController
+class TenantsController extends Controller
 {
 
     #[Inject]

@@ -1131,9 +1131,7 @@ table{
     justify-content: space-between;
 }
 
-.tenant-add-buttons a, .tenant-add-buttons input,
-.property-add-buttons a, .property-add-buttons input,
-.uploads-buttons a, .uploads-buttons input{
+.tenant-add-buttons a, .tenant-add-buttons input, .property-add-buttons a, .property-add-buttons input{
     text-decoration: none;
     border: 2px solid var(--color-accent);
     border-radius: 3px;
@@ -1146,8 +1144,7 @@ table{
 }
 
 .tenant-add-buttons input:hover,
-.property-add-buttons input:hover,
-.uploads-buttons input:hover{
+.property-add-buttons input:hover{
     cursor: pointer;
 }
 .new-item-btn-container
@@ -1409,9 +1406,7 @@ table{
     justify-content: space-around;
 }
 
-.modal_confirm_btn:hover, .modal_cancel_btn:hover,
-.modal_confirm_btn_ajax:hover, .modal_cancel_btn_ajax:hover,
-.index_delete_btn:hover {
+.modal_confirm_btn:hover, .modal_cancel_btn:hover, .modal_confirm_btn_ajax:hover, .modal_cancel_btn_ajax:hover {
 
     cursor: pointer;
     text-decoration: underline;
@@ -1779,177 +1774,7 @@ table{
 }
 
 
-/*------------------------Admin Posts page--------------------------------*/
 
-.admin-posts-table .col-1 {
-    width: 25%;
-
-}
-
-.admin-posts-table .col-2 {
-    width: 25%;
-
-}
-
-.admin-posts-table .col-3 {
-    width: 20%;
-    text-align: center;
-}
-
-.admin-posts-table .col-4 {
-    width: 5%;
-    text-align: center;
-}
-
-.admin-posts-table .col-5 {
-    width: 10%;
-    text-align: right;
-}
-
-.admin-posts-table .col-6 {
-    width: 10%;
-    text-align: right;
-}
-
-.admin-posts-table .col-7 {
-    text-align: right;
-}
-
-.index_delete_btn{
-    border: none;
-    background-color: unset;
-    box-shadow: none;
-    padding: 0;
-    margin: 0;
-    height: unset;
-    color: var(--color-accent);
-    font-weight: 600;
-}
-
-/*------------------------Admin Categories page--------------------------------*/
-
-
-.input-category-title {
-    margin-bottom: 50px;
-}
-
-/*-------------------------Create Post Page ------------------------------------*/
-
-.post-image-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-
-.post-image-name {
-    display: flex;
-    margin-bottom: 10px;
-}
-
-.post-image-name p {
-    margin-bottom: 0;
-    margin-right: 5px;
-    color: var(--color-accent);
-    font-weight: 700;
-}
-
-.post-image-wrapper img {
-    margin-right: 10px;
-}
-
-.post-image-wrapper button {
-    display: block;
-    border: none;
-    font-weight: 700;
-    margin: 0;
-    padding: 2px;
-    color: var(--color-accent);
-    background: #fff;
-    cursor: pointer;
-    font-size: 1em;
-}
-
-.post-image-error {
-    color: red;
-    font-weight: 700;
-    margin-right: 10px;
-}
-
-
-/*-----------------------------Edit Post Page ------------------------------------*/
-
-.post-submit-buttons {
-    width: 40%!important;
-}
-
-
-/*-----------------------------Uploads Page -------------------------------------*/
-.uploads-form{
-    margin: 0 auto 30px;
-    width: 85%;
-}
-
-.uploads-form-fields-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.uploads-form-fields {
-    display: flex;
-    width: 100%;
-}
-
-.uploads-form-field {
-    width: 50%;
-}
-
-.uploads-form-field input {
-    margin-right: 0;
-}
-
-.upload-file-title {
-    font-size: 1.2rem!important;
-    padding-bottom: 0!important;
-    margin-bottom: 10px!important;
-}
-
-.uploads-buttons {
-    margin: 20px auto 0;
-    width: 60%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.errors_field_uploads {
-    width: 70%;
-}
-
-.admin-uploads-table .col-1 {
-    width: 40%;
-
-}
-.admin-uploads-table .col-2 {
-    width: 40%;
-
-}
-.admin-uploads-table .col-3 {
-    width: 10%;
-}
-.admin-uploads-table .col-4 {
-    text-align: right;
-
-}
-
-.admin-uploads-table .item_delete_button {
-    cursor: default;
-}
-
-.admin-uploads-table .item_delete_button:hover{
-    cursor: pointer;
-}
 
 /*-------------------------------Responsive design-------------------------------*/
 /*-------------------------------------------------------------------------------*/
@@ -2256,7 +2081,6 @@ table{
 
         .user-landlords-table,
         .user-tenants-table,
-        .user-admins-table,
         .user-elsuppliers-table{
             width: 95%;
         }
@@ -2264,21 +2088,6 @@ table{
 
 
 
-/*-----------------------------Edit Post Page ------------------------------------*/
-
-        .post-submit-buttons{
-            width: 65%!important;
-        }
-
-/*-----------------------------Admin Posts Page ------------------------------------*/
-
-        .admin-posts-table .col-2 {
-            display: none;
-        }
-
-        .admin-posts-table .col-7 {
-            width: 5%;
-        }
     }
 
 
@@ -2714,22 +2523,6 @@ table{
         width: 80%;
     }
 
-
-    /*-----------------------------Edit Post Page ------------------------------------*/
-
-    .post-submit-buttons{
-        width: 90%!important;
-    }
-
-    /*-----------------------------Admin Posts Page ------------------------------------*/
-
-    .admin-posts-table .col-3 {
-        display: none;
-    }
-
-    .admin-posts-table .col-1 {
-        width: 40%;
-    }
 
     /*---------------- Services form calculation ----------------------*/
     .add_field{

@@ -100,23 +100,6 @@ class AppModel extends Model {
         'userPassword' => '',
         'userPasswordRepeat' => '',
 
-        //Posts
-        'post_title' => '',
-        'post_description' => '',
-        'post_content' => '',
-        'post_category' => '',
-        'post_image' => [],
-        'is_published' => null,
-
-        //Categories
-        'category_title' => '',
-        'category_id' => '',
-
-        //Uploads
-        'file_description' => '',
-        'file_file' => [],
-        'file_name' => ''
-
     ];
 
 

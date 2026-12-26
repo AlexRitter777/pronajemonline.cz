@@ -4,7 +4,6 @@ namespace app\Support;
 
 
 use RedBeanPHP\R;
-use RedBeanPHP\RedException\SQL;
 
 class Account
 {
@@ -93,30 +92,6 @@ class Account
         return false;
     }
 
-    /**
-     * Extract and return part of uri between two slashes without last letter s.
-     *
-     * user/admins/save => admin
-     *
-     * @return string
-     */
-    public function getFormName() : string{
-
-        $url = $_SERVER['QUERY_STRING'];
-
-        $positionLeft = strpos($url, "/");
-
-        $withoutLeftPart = substr($url, $positionLeft+1);
-
-        $positionRight = strpos($withoutLeftPart, "/");
-
-        $withoutRightPart = substr($withoutLeftPart, 0, $positionRight);
-
-        return substr($withoutRightPart, 0,-1);
-
-
-    }
-
     public function cutLeftPart(string $string, string $symbol) : string
     {
         $positionLeft = strpos($string, $symbol);
@@ -141,62 +116,6 @@ class Account
         return $string;
     }
 
-
-    /**
-     * Method receives data from form in array, table name and current user id.
-     * Finds table columns titles, compares every data key name with table column name
-     * and save data values in case if data key name is matches with column name and value
-     * is exists in data array.
-     * Returns ID of new row in database
-     *
-     * @param string $table
-     * @param array $data
-     * @param int $userID
-     * @return int
-     * @throws SQL
-     * @throws \Exception
-     */
-    public function saveData(string $table, array $data, int $userID) : int
-    {
-        //get columns titles
-        $columnsNames = R::inspect($table);
-
-        $bean = R::dispense($table);
-        $bean->user_id = $userID;
-
-        foreach ($data as $name => $value){
-            //cut column name before "_"
-            $columnName = $this->cutLeftPart($name,"_");
-
-            //chek if column with this name exists
-            if ($columnsNames[$columnName]){
-
-                //pass value to column, if value exists
-                if($value) $bean->$columnName = strip_tags($value);
-
-            } else throw new \Exception("Column with name '$name' was not found!", 404);
-
-
-        }
-
-        if (!($recordId = R::store($bean))) throw new \Exception('Chyba zápisu do DB!', 500);
-
-        return $recordId;
-    }
-
-
-    /**
-     * @param int $id
-     * @param string $table
-     * @param int $userID
-     * @return \RedBeanPHP\OODBBean|NULL
-     */
-    public function getRecordById(int $id, string $table, int $userID)
-    {
-
-        return R::findOne($table, 'id=? AND user_id=?',[$id, $userID]);
-
-    }
 
     /**
      * Check if calculation with specific name is exists in specific table for specific User

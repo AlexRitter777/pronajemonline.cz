@@ -4,14 +4,10 @@
  * Register routes for the application.
  *
  * Each route is defined by a regular expression pattern that the Router will match
- * against the URL. Routes can specify a controller, an action, and an optional prefix.
- * The prefix is used to group routes under a common namespace, making it easier to
- * organize routes for different sections of the application, such as admin and user areas.
+ * against the URL. Routes can specify a controller, an action, a view and middleware.
  */
 
 
-//Admin routes
-// These routes use the 'admin' prefix to direct requests to controllers in the 'admin' namespace.
 use app\controllers\Ajax\FormValidatorController;
 use app\controllers\Ajax\MeterTypesOptionsListController;
 use app\controllers\Ajax\ServicesOptionsListController;
@@ -32,18 +28,6 @@ use app\Middleware\Auth;
 use app\Middleware\CsrfMiddleware;
 use app\Middleware\Guest;
 use app\Middleware\PostMiddleware;
-
-//$router->add('^admin$', ['controller' => 'Main', 'action' => 'index', 'prefix' => 'admin']);
-//$router->add('^admin/?(?P<controller>[a-z-]+)/?(?P<action>[a-z-]+)?$', ['prefix' => 'admin']);
-//$router->add('^admin/users$', ['controller' => 'Users', 'action' => 'index', 'prefix' => 'admin']);
-//$router->add('^admin/admins$', ['controller' => 'Admins', 'action' => 'index', 'prefix' => 'admin']);
-
-
-
-
-
-
-
 
 
 //*** New routes ***//
@@ -69,6 +53,7 @@ $router->add('settlements/new', [
     'controller' => NewSettlementController::class,
     'action' => 'index',
     'view' => 'new-settlement/index',
+    'middleware' => [ Auth::class ],
 ]);
 
 $router->add('settlements/(?P<id>\d+)/edit', [
