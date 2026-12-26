@@ -62,12 +62,14 @@ abstract class Calculator
         $result = 0;
         foreach ($names as $name) {
             if (preg_match("/{$utility->label()}/", $name)) {
-                $result = $result + ($endValues[$i] - $initialValues[$i]);
+                $diff = $endValues[$i] - $initialValues[$i];
+                // Heating meters are rounded one by one, so the sum equals the rows shown to the tenant
+                $result += $utility === MeterType::HEATING ? round($diff * $coefficient, 2) : $diff;
             }
             $i++;
         }
         if ($utility === MeterType::HEATING){
-            $result = round(($result * $coefficient),  2);
+            $result = round($result, 2);
         }
         return $result;
 
@@ -247,7 +249,7 @@ abstract class Calculator
             $result['noCoeff'][$i] = $endValues[$i] - $initialValues[$i];
             if (preg_match("/{$heatingMeter}/", $meters[$i])) {
                 $result['coeff'][$i] = $coefficient;
-                $result['coeffView'][$i] = number($coefficient);
+                $result['coeffView'][$i] = $this->coefficientView($coefficient);
             } else {
                 $result['coeff'][$i] = 1.0;
                 $result['coeffView'][$i] = '—';
@@ -256,6 +258,12 @@ abstract class Calculator
         }
 
         return $result;
+    }
+
+    /** The coefficient is calculated with three decimals: 0,935, but 0,72 and 1,00. */
+    private function coefficientView(float $coefficient): string
+    {
+        return preg_replace('/(,\d{2})0$/', '$1', number_format($coefficient, 3, ',', ' '));
     }
 
 }

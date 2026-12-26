@@ -6,6 +6,7 @@ namespace Calculators;
 
 use PHPUnit\Framework\TestCase;
 use app\DTO\ServicesSettlementData;
+use app\DTO\ServicesSettlementResult;
 use app\Support\Calculators\ServicesSettlementCalculator;
 
 final class ServicesSettlementCalculatorTest extends TestCase
@@ -266,6 +267,51 @@ final class ServicesSettlementCalculatorTest extends TestCase
     }
 
 
+
+    /** The heating sum must equal the sum of the rounded rows: 9,44 + 9,44 = 18,88, not 18,89. */
+    public function test_heating_sum_equals_sum_of_rounded_rows(): void
+    {
+        $result = $this->calculateHeating([0, 0], [10.1, 10.1], [0.85, 1.1]);
+
+        $this->assertSame([9.44, 9.44], $result->diffMetersValues['final']);
+        $this->assertSame(18.88, $result->heatingSum);
+        $this->assertSame(1888.0, $result->heatingVarTotal); // 18.88 × 100
+    }
+
+    /** @dataProvider coefficients */
+    public function test_heating_coefficient_is_shown_as_calculated(array $coefficients, string $view): void
+    {
+        $result = $this->calculateHeating([0], [100], $coefficients);
+
+        $this->assertSame([$view], $result->diffMetersValues['coeffView']);
+    }
+
+    public static function coefficients(): array
+    {
+        return [
+            'three decimals' => [[0.85, 1.1], '0,935'],
+            'two decimals' => [[0.8, 0.9], '0,72'],
+            'one' => [[], '1,00'],
+        ];
+    }
+
+    /** Settlement with heating meters only, price 100 Kč per unit. */
+    private function calculateHeating(array $initial, array $end, array $coefficients): ServicesSettlementResult
+    {
+        return (new ServicesSettlementCalculator())->calculate(ServicesSettlementData::fromArray([
+            'landlordName' => 'x', 'landlordAddress' => 'x',
+            'propertyAddress' => 'x', 'propertyType' => 'x',
+            'tenantName' => 'x', 'tenantAddress' => 'x',
+            'calcStartDate' => '2025-01-01', 'calcFinishDate' => '2025-12-31',
+            'rentStartDate' => '2025-01-01', 'rentFinishDate' => '2025-12-31',
+            'pausalniNaklad' => ['Odpad'], 'servicesCost' => [1200],
+            'appMeters' => array_fill(0, count($initial), 'ÚT (Ústřední topení)'),
+            'initialValue' => $initial, 'endValue' => $end,
+            'meterNumber' => array_fill(0, count($initial), '1'),
+            'coefficientValue' => $coefficients,
+            'heatingPrice' => 100,
+        ]));
+    }
 
     /** Per-element float comparison with tolerance, to avoid rounding-representation flakiness. */
     private function assertFloatArray(array $expected, array $actual, float $delta = 0.01): void
