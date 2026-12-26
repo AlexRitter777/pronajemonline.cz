@@ -15,6 +15,6 @@ class MeterReadingSourceController
             default => 'meter_reading_source',
         };
 
-        echo json_encode(config("pronajemonline.{$key}"));
+        echo json_encode(config("vyuctovano.{$key}"));
     }
 }

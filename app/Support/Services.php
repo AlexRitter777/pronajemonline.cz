@@ -10,7 +10,7 @@ class Services
 
     public function __construct()
     {
-        $this->services = config('pronajemonline');
+        $this->services = config('vyuctovano');
     }
 
     public $rentFinishReasons = array(

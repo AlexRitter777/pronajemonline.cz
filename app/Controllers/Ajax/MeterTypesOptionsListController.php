@@ -14,7 +14,7 @@ class MeterTypesOptionsListController
 
     public function getMeterTypesOptionsList() : never
     {
-        $data = config('pronajemonline.meter_types');
+        $data = config('vyuctovano.meter_types');
         $this->services->getSimplyList($data);
         exit();
     }
