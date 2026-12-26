@@ -117,28 +117,6 @@ class Account
     }
 
 
-    /**
-     * Check if calculation with specific name is exists in specific table for specific User
-     *
-     * @param string $calcName
-     * @param string $table
-     * @return bool
-     */
-    public function isCalculationExist(string $calcName, string $table) : bool
-    {
-        $userId = $_SESSION['user_id'];
-        $calculation = R::findOne($table, 'calculation_name = ? AND user_id =?', [$calcName, $userId]);
-        if ($calculation) {
-            return true;
-        }
-
-        return false;
-
-    }
-
-
-
-
     public function filterQueryMaker(array $conditions, string $table): array
     {
 

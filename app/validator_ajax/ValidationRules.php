@@ -115,24 +115,6 @@ class ValidationRules
 
         ],
 
-        'calculation' => [
-
-            'calculation_name' => [
-                'required',
-                'max_length:70',
-                'chars',
-                'calc_exists'// make only for specific user
-            ],
-
-            'calculation_description' => [
-                'max_length:250',
-                'chars'
-            ],
-
-
-
-        ],
-
         'elsupplier' => [
 
             'elsupplier_name' => [

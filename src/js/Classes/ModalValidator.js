@@ -246,9 +246,5 @@ export class ModalValidator{
         console.log(this.formData);
     }
 
-    addData(name, value){
-        this.formData[name] = value;
-    }
-
 
 }

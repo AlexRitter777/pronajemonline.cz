@@ -1658,17 +1658,6 @@ table{
     left: unset;
 }
 
-    /*------ Save calculation modal window ------------*/
-
-.save-calculation .col-1 {
-    width: 30%;
-}
-.save-calculation textarea {
-    height: 4rem;
-}
-
-
-
 /*------ Login modal window (form Calculation) ------------*/
 
 .login-calculation .col-1 {

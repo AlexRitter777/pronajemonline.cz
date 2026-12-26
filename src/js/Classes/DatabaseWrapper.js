@@ -8,7 +8,7 @@ export class DatabaseWrapper{
     constructor(formName) {
         // const $form = $(form);
         // const formName = $form.attr('name'); //form -> attr "name" value
-        this.formData = this.getInputValues(formName); //in case of save calculation this method is not working (no inputs to save)
+        this.formData = this.getInputValues(formName);
         this.formName = formName;
         this.token = $('meta[name="csrf-token"]').attr('content');
     }
@@ -41,27 +41,6 @@ export class DatabaseWrapper{
     }
 
 
-
-    /*saveCalcToDatabase(){
-
-        return new Promise(async (resolve) => {
-
-            let saveResult = await this.sendAjaxRequest(this.formName).catch((e) => {
-                console.error(e);
-                this.getServerErrorMessage();
-                return false;
-            })
-
-            if(!saveResult){
-                resolve(false);
-
-            }
-
-            resolve(saveResult);
-
-        } )
-
-    }*/
 
 
     sendAjaxRequest(name){
@@ -173,10 +152,6 @@ export class DatabaseWrapper{
 
         return result;
 
-    }
-
-    addData(name, value){
-        this.formData[name] = value;
     }
 
 

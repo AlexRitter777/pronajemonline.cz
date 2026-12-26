@@ -2,7 +2,6 @@
 
 namespace app\validator_ajax;
 
-use app\Support\Account;
 use app\Support\AppModel;
 use Exception;
 
@@ -225,26 +224,5 @@ class Validator
 
         }
     }
-
-    /**
-     * @param string $name
-     *
-     * Checks if calculation with specific name is exists in database for specific calculation type
-     *
-     */
-    public function calc_exists(string $name) : void {
-
-        if($_POST['calculation_type']) {
-            $calc_type = $_POST['calculation_type'] . 'calc';
-            $account = new Account();
-            if($account->isCalculationExist($this->data[$name][0], $calc_type)){
-                $this->errors[$name] = "Kalkulace \"{$this->data[$name][0]}\" už existuje!";
-            }
-
-        }
-
-
-    }
-
 
 }
