@@ -28,9 +28,11 @@ Alpine.start();
 
 sidebar();
 
-// Open the record when a row of a list is clicked
+// Open the record when a row of a list is clicked, links inside the row keep their own target
 $(document).ready(function () {
-    $('.row-click').on('click', function () {
+    $('.row-click').on('click', function (e) {
+        if ($(e.target).closest('a').length) return;
+
         window.location = $(this).data('href');
     });
 });

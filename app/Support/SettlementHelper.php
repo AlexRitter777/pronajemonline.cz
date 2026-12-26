@@ -14,6 +14,7 @@ use app\Models\SimpleServicesSettlement;
 use app\Models\TotalSettlement;
 use app\Models\UniversalSettlement;
 use app\Support\Calculators\CalculatorFactory;
+use DateTimeInterface;
 use wolfy\base\Model;
 
 /** Finds and calculates a saved settlement for controllers. When nothing is found, redirects to the list. */
@@ -51,6 +52,21 @@ final class SettlementHelper
         $data = (new SettlementDataResolver())->fromDatabase($type, $settlement);
 
         return CalculatorFactory::create($type->value)->calculate($data);
+    }
+
+    /**
+     * Values for the settlement form, dates in the format of date inputs.
+     *
+     * @param array $settlement database row from find()
+     */
+    public static function formData(SettlementType $type, array $settlement): array
+    {
+        $data = (new SettlementDataResolver())->fromDatabase($type, $settlement)->toArray();
+
+        return array_map(
+            static fn(mixed $value): mixed => $value instanceof DateTimeInterface ? $value->format('Y-m-d') : $value,
+            $data
+        );
     }
 
     private static function model(SettlementType $type): Model

@@ -53,3 +53,19 @@
 }
 
 
+/* ========== Icons in the last column of a table ============ */
+
+.table-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.table-action-copy {
+    color: inherit;
+}
+
+.table-action-copy:hover {
+    color: var(--color-accent-hover);
+}

@@ -3,7 +3,6 @@
 namespace app\Controllers;
 
 use app\DTO\SettlementDataResolver;
-use app\DTO\Contracts\SettlementData;
 use app\Enums\SettlementType;
 use app\Enums\SortOrder;
 use app\Models\DepositSettlement;
@@ -16,7 +15,6 @@ use app\Services\Calculations\SaveCalculationService;
 use app\Support\Calculators\CalculatorFactory;
 use app\Support\SettlementHelper;
 use DI\Attribute\Inject;
-use DateTimeInterface;
 use wolfy\base\Controller;
 use wolfy\libs\CSRF;
 
@@ -145,9 +143,8 @@ class SettlementController extends Controller
     {
         $settlementType = SettlementHelper::resolveType();
         $settlement = SettlementHelper::find($settlementType, $settlementId, (int) $_SESSION['user_id']);
-        $settlementData = $this->dataResolver->fromDatabase($settlementType, $settlement);
 
-        $data = $this->prepareFormData($settlementData);
+        $data = SettlementHelper::formData($settlementType, $settlement);
         $formType = $settlementType->value;
         $settlementFormPath = "/forms/{$formType}-form.php";
         $formAction = "/settlements/{$settlementId}/update?type={$formType}";
@@ -245,19 +242,4 @@ class SettlementController extends Controller
         }
 
     }
-
-    private function prepareFormData(SettlementData $settlementData): array
-    {
-        $data = $settlementData->toArray();
-
-        foreach ($data as $key => $value) {
-            if ($value instanceof DateTimeInterface) {
-                $data[$key] = $value->format('Y-m-d');
-            }
-        }
-
-        return $data;
-    }
-
-
 }

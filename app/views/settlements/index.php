@@ -85,11 +85,19 @@
                     <td class="col-5"><?= date("d.m.Y", strtotime($settlement->created_at));?></td>
                     <td class="col-6"><?= date("d.m.Y", strtotime($settlement->updated_at));?></td>
                     <td class="col-7 relative">
-                        <?=componet('delete-modal-form', [
-                            'entityId' => $settlementType->value . ':' . $settlement->id,
-                            'entityName' => 'settlement',
-                            'token' => $token
-                        ]);?>
+                        <div class="table-actions">
+                            <a
+                                href="/settlements/<?= $settlement->id; ?>/copy?type=<?= $settlementType->value; ?>"
+                                class="table-action-copy"
+                                title="Kopírovat"
+                                aria-label="Kopírovat vyúčtování"
+                            ><i class="fa-regular fa-copy"></i></a>
+                            <?=componet('delete-modal-form', [
+                                'entityId' => $settlementType->value . ':' . $settlement->id,
+                                'entityName' => 'settlement',
+                                'token' => $token
+                            ]);?>
+                        </div>
                     </td>
 
                 </tr>

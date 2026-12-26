@@ -19,6 +19,7 @@ use app\Controllers\NewSettlementController;
 use app\Controllers\PropertiesController;
 use app\Controllers\SettingsController;
 use app\Controllers\SettlementController;
+use app\Controllers\SettlementCopyController;
 use app\Controllers\SettlementPdfController;
 use app\Controllers\AdminsController;
 use app\Controllers\ElsuppliersController;
@@ -61,6 +62,14 @@ $router->add('settlements/(?P<id>\d+)/edit', [
     'controller' => SettlementController::class,
     'action' => 'edit',
     'view' => 'settlements/edit',
+    'middleware' => [ Auth::class ],
+]);
+
+// Create form filled from a saved settlement, sent to settlements/store
+$router->add('settlements/(?P<id>\d+)/copy', [
+    'controller' => SettlementCopyController::class,
+    'action' => 'create',
+    'view' => 'settlements/create',
     'middleware' => [ Auth::class ],
 ]);
 
