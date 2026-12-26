@@ -668,12 +668,6 @@ table{
 
 
 
-/*============== Calculations Index Page =================*/
-
-.filter-btn {
-    min-width: 60px!important;
-}
-
 /*============== Calculations =================*/
 
 .main-container {
@@ -1345,32 +1339,6 @@ table{
 .title-filter polygon{
     fill: var(--color-accent)!important;
 }
-
-
-.filter-list-item {
-    display: flex;
-    margin-bottom: 5px;
-}
-
-.filter-list-item input {
-    padding: 0;
-    margin: 0 10px 0 0 ;
-    height: unset;
-    box-shadow: unset;
-}
-
-.filter-list-item label {
-    font-size: 0.9em;
-}
-
-#filter_calc_form .submit_button_modal{
-    width: unset;
-}
-
-#filter_calc_form button{
-    width: unset;
-}
-
 
 .empty-data {
     color: var(--color-accent);
